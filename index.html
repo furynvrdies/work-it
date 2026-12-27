@@ -1,0 +1,2837 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#070709" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Work It — Minimalist Work Tracker</title>
+
+  <!-- Google Fonts: Montserrat, Plus Jakarta Sans, Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            brand: ['Montserrat', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       WORK IT — VISIONOS / iOS FROSTED OBSIDIAN DESIGN SYSTEM (STRICT ZERO-RGB)
+       ========================================================================== */
+    :root {
+      --bg-obsidian: #070709;
+      --glass-bg: rgba(255, 255, 255, 0.038);
+      --glass-bg-elevated: rgba(255, 255, 255, 0.055);
+      --glass-border: rgba(255, 255, 255, 0.09);
+      --glass-border-hover: rgba(255, 255, 255, 0.18);
+      --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 10px 30px -10px rgba(0, 0, 0, 0.65);
+      --ios-spring: cubic-bezier(0.32, 0.72, 0, 1);
+      --ios-bounce: cubic-bezier(0.34, 1.48, 0.64, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    input, textarea, select {
+      user-select: text;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-obsidian);
+      color: #f5f5f7;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      min-height: 100%;
+      /* Mathematically crisp, fixed viewport dot-matrix */
+      background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.085) 1px, transparent 0);
+      background-size: 20px 20px;
+      background-position: 0 0;
+      background-attachment: fixed;
+    }
+
+    /* Subtle non-patterned top radial ambient sheen (3% monochrome white) */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 360px;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255, 255, 255, 0.035) 0%, transparent 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* ==========================================================================
+       CENTERED MOBILE-FIRST CONTAINER (440px, 8px GRID)
+       ========================================================================== */
+    .app-shell {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 440px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ==========================================================================
+       RAZOR-SHARP VISIONOS FROSTED GLASS SURFACES & NESTED RADIUS HARMONY
+       ========================================================================== */
+    .glass-card {
+      position: relative;
+      background: var(--glass-bg);
+      background-clip: padding-box;
+      backdrop-filter: blur(24px) saturate(130%);
+      -webkit-backdrop-filter: blur(24px) saturate(130%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      border-radius: 24px;
+      transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.22s var(--ios-spring);
+    }
+
+    .glass-card-interactive:hover {
+      border-color: var(--glass-border-hover);
+    }
+
+    .glass-nested {
+      background: rgba(255, 255, 255, 0.032);
+      background-clip: padding-box;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+      border-radius: 16px;
+      transition: border-color 0.22s ease, background-color 0.22s ease;
+    }
+
+    .glass-pill-btn {
+      background: var(--glass-bg);
+      background-clip: padding-box;
+      backdrop-filter: blur(24px) saturate(130%);
+      -webkit-backdrop-filter: blur(24px) saturate(130%);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      border-radius: 9999px;
+      transition: border-color 0.22s ease, background-color 0.22s ease, transform 0.2s var(--ios-spring);
+    }
+    .glass-pill-btn:hover {
+      border-color: var(--glass-border-hover);
+      background: rgba(255, 255, 255, 0.065);
+    }
+    .glass-pill-btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-pearl {
+      background: linear-gradient(180deg, #ffffff 0%, #e5e5ea 100%);
+      color: #070709;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 8px 24px -6px rgba(255, 255, 255, 0.18), inset 0 1px 0 #ffffff;
+      border-radius: 9999px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      transition: transform 0.22s var(--ios-spring), opacity 0.2s ease;
+    }
+    .btn-pearl:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+    .btn-pearl:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .tactile {
+      transition: transform 0.2s var(--ios-spring), opacity 0.2s ease, border-color 0.2s ease;
+    }
+    .tactile:active {
+      transform: scale(0.96);
+    }
+
+    /* Crisp Inputs (16px nested radius) */
+    .wi-input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.038);
+      background-clip: padding-box;
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #f5f5f7;
+      outline: none;
+      transition: border-color 0.22s ease, background-color 0.22s ease;
+    }
+    .wi-input:focus {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    .wi-input::placeholder {
+      color: rgba(255, 255, 255, 0.32);
+    }
+
+    /* ==========================================================================
+       REUSABLE iPHONE-STYLE SPRING-SLIDING PILL CONTROL
+       ========================================================================== */
+    .sliding-pill-group {
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding: 4px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.038);
+      background-clip: padding-box;
+      backdrop-filter: blur(24px) saturate(130%);
+      -webkit-backdrop-filter: blur(24px) saturate(130%);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 8px 24px -8px rgba(0, 0, 0, 0.6);
+    }
+
+    .sliding-pill-indicator {
+      position: absolute;
+      top: 4px;
+      left: 0;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 4px 12px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+      z-index: 0;
+      will-change: transform, width;
+      transition: transform 0.38s var(--ios-spring), width 0.38s var(--ios-spring);
+    }
+
+    .sliding-pill-group.solid-indicator .sliding-pill-indicator {
+      background: linear-gradient(180deg, #ffffff 0%, #e5e5ea 100%);
+      border-color: #ffffff;
+      box-shadow: 0 4px 14px rgba(255, 255, 255, 0.16);
+    }
+
+    .sliding-pill-item {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 9999px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.50);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.28s ease;
+    }
+    .sliding-pill-item.active {
+      color: #ffffff;
+    }
+    .sliding-pill-group.solid-indicator .sliding-pill-item.active {
+      color: #070709;
+    }
+
+    /* ==========================================================================
+       iOS SLIDING TOGGLE SWITCH
+       ========================================================================== */
+    .ios-switch {
+      width: 46px;
+      height: 26px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 2px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.28s ease, border-color 0.28s ease;
+    }
+    .ios-switch.on {
+      background: #ffffff;
+      border-color: #ffffff;
+    }
+    .ios-switch-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      transition: transform 0.34s var(--ios-spring), background-color 0.24s ease;
+    }
+    .ios-switch.on .ios-switch-thumb {
+      transform: translateX(20px);
+      background: #070709;
+    }
+
+    /* ==========================================================================
+       PRIVACY BLUR MODE
+       ========================================================================== */
+    body.privacy-blur .sensitive-text {
+      filter: blur(7px);
+      opacity: 0.72;
+    }
+    .sensitive-text {
+      transition: filter 0.24s ease, opacity 0.24s ease;
+    }
+
+    /* ==========================================================================
+       SCREEN & TAB TRANSITIONS (MINIMAL 8PX SETTLE)
+       ========================================================================== */
+    .view-panel {
+      display: none;
+    }
+    .view-panel.active {
+      display: block;
+      animation: minimalEnter 0.32s var(--ios-spring) forwards;
+    }
+    @keyframes minimalEnter {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       TASK COMPLETION MICRO-ANIMATIONS (MINIMAL & HIGH-FUNCTION)
+       ========================================================================== */
+    .task-card {
+      overflow: hidden;
+    }
+    .task-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 75%;
+      height: 100%;
+      background: linear-gradient(112deg, transparent 0%, rgba(255, 255, 255, 0.16) 50%, transparent 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .task-card.shimmer-run::after {
+      animation: glassShimmer 0.65s var(--ios-spring) forwards;
+    }
+    @keyframes glassShimmer {
+      from { left: -130%; }
+      to { left: 150%; }
+    }
+
+    .task-check-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.26);
+      background: rgba(255, 255, 255, 0.03);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.28s var(--ios-bounce);
+    }
+    .task-check-btn.checked {
+      background: #ffffff;
+      border-color: #ffffff;
+      transform: scale(1.04);
+      animation: checkPop 0.38s var(--ios-bounce);
+    }
+    @keyframes checkPop {
+      0% { transform: scale(1); }
+      35% { transform: scale(0.82); }
+      70% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+    .task-check-btn svg path {
+      stroke-dasharray: 24;
+      stroke-dashoffset: 24;
+      transition: stroke-dashoffset 0.32s var(--ios-spring) 0.05s;
+    }
+    .task-check-btn.checked svg path {
+      stroke-dashoffset: 0;
+    }
+
+    .task-title-text {
+      background-image: linear-gradient(rgba(255, 255, 255, 0.48), rgba(255, 255, 255, 0.48));
+      background-position: 0% 54%;
+      background-repeat: no-repeat;
+      background-size: 0% 1.25px;
+      transition: background-size 0.36s var(--ios-spring), color 0.25s ease;
+    }
+    .task-card.is-done .task-title-text {
+      background-size: 100% 1.25px;
+      color: rgba(255, 255, 255, 0.42);
+    }
+    .task-card.is-done {
+      background: rgba(255, 255, 255, 0.022);
+      border-color: rgba(255, 255, 255, 0.06);
+    }
+
+    /* ==========================================================================
+       BOTTOM FLOATING DOCK
+       ========================================================================== */
+    .floating-dock {
+      position: fixed;
+      bottom: max(16px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 408px;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .floating-dock > * {
+      pointer-events: auto;
+    }
+
+    .nav-pill-dock {
+      flex: 1;
+      background: rgba(14, 14, 18, 0.82);
+    }
+
+    .ai-mic-fab {
+      width: 52px;
+      height: 52px;
+      border-radius: 9999px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #ffffff 0%, #e5e5ea 100%);
+      color: #070709;
+      border: 1px solid #ffffff;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.72), 0 0 18px rgba(255, 255, 255, 0.14);
+      cursor: pointer;
+      transition: transform 0.25s var(--ios-spring);
+    }
+    .ai-mic-fab:active {
+      transform: scale(0.92);
+    }
+
+    /* ==========================================================================
+       BOTTOM SHEETS & CENTER MODALS (iOS SPRING RISE)
+       ========================================================================== */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.68);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.26s ease;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .sheet-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sheet-content {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(16, 16, 20, 0.94);
+      backdrop-filter: blur(32px) saturate(130%);
+      -webkit-backdrop-filter: blur(32px) saturate(130%);
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      border-left: 1px solid rgba(255, 255, 255, 0.08);
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 28px 28px 0 0;
+      padding: 12px 20px calc(24px + env(safe-area-inset-bottom)) 20px;
+      box-shadow: 0 -20px 50px rgba(0, 0, 0, 0.85);
+      transform: translateY(100%);
+      transition: transform 0.38s var(--ios-spring);
+      max-height: 88dvh;
+      overflow-y: auto;
+    }
+    .sheet-backdrop.open .sheet-content {
+      transform: translateY(0);
+    }
+
+    /* Password Strength Bar */
+    .str-bar {
+      height: 4px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.09);
+      transition: background-color 0.28s ease;
+    }
+    .str-bar.s1 { background: rgba(255, 255, 255, 0.35); }
+    .str-bar.s2 { background: rgba(255, 255, 255, 0.58); }
+    .str-bar.s3 { background: rgba(255, 255, 255, 0.80); }
+    .str-bar.s4 { background: #ffffff; }
+
+    /* Voice Waveform */
+    .wave-bars {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      height: 24px;
+    }
+    .wave-bar {
+      width: 3px;
+      height: 5px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.85);
+    }
+    .wave-bars.listening .wave-bar {
+      animation: waveBounce 0.78s ease-in-out infinite alternate;
+    }
+    .wave-bars.listening .wave-bar:nth-child(2) { animation-delay: 0.1s; }
+    .wave-bars.listening .wave-bar:nth-child(3) { animation-delay: 0.2s; }
+    .wave-bars.listening .wave-bar:nth-child(4) { animation-delay: 0.3s; }
+    .wave-bars.listening .wave-bar:nth-child(5) { animation-delay: 0.15s; }
+    .wave-bars.listening .wave-bar:nth-child(6) { animation-delay: 0.05s; }
+    @keyframes waveBounce {
+      from { height: 5px; opacity: 0.35; }
+      to { height: 22px; opacity: 1; }
+    }
+
+    /* Live Pulsing Online Dot */
+    @keyframes pulseDot {
+      0% { transform: scale(1); opacity: 0.85; }
+      75% { transform: scale(2.3); opacity: 0; }
+      100% { transform: scale(2.3); opacity: 0; }
+    }
+    .live-dot {
+      position: relative;
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background: #ffffff;
+    }
+    .live-dot::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.7);
+      animation: pulseDot 1.8s ease-out infinite;
+    }
+
+    /* Toast */
+    .toast-pill {
+      position: fixed;
+      top: max(16px, env(safe-area-inset-top));
+      left: 50%;
+      transform: translate(-50%, -150%);
+      z-index: 95;
+      min-width: 240px;
+      max-width: calc(100% - 32px);
+      padding: 10px 16px;
+      border-radius: 9999px;
+      background: rgba(20, 20, 24, 0.94);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.38s var(--ios-spring), opacity 0.25s ease;
+    }
+    .toast-pill.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #particleCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+    }
+
+    .svg-ring {
+      transition: stroke-dashoffset 0.7s var(--ios-spring);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Minimal Monochrome Micro-Dot Burst Canvas -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- Floating Toast -->
+  <div id="toastPill" class="toast-pill">
+    <span id="toastText" class="text-xs font-medium text-white/95">Ready</span>
+    <button id="toastUndoBtn" class="hidden text-[11px] font-semibold uppercase tracking-wider text-[#070709] bg-white px-2.5 py-1 rounded-full tactile">Undo</button>
+  </div>
+
+  <!-- ========================================================================
+       1. FULL-SCREEN AUTH GATE ("Work It")
+       ======================================================================== -->
+  <div id="authScreen" class="app-shell px-5 py-8 justify-center">
+    <div class="w-full my-auto">
+      <!-- Brand Header -->
+      <div class="text-center mb-6">
+        <div class="w-14 h-14 mx-auto mb-3.5 rounded-[18px] glass-card flex items-center justify-center">
+          <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M4 7l4 10 4-7 4 7 4-10" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h1 class="font-brand text-2xl font-bold tracking-[0.14em] text-white uppercase">Work It</h1>
+        <p class="text-[11px] font-medium tracking-[0.18em] uppercase text-white/40 mt-1">Minimal Work Tracker</p>
+      </div>
+
+      <!-- Auth Glass Card -->
+      <div class="glass-card p-5">
+        <!-- iPhone Sliding Pill Switcher: Sign In | Create Account -->
+        <div id="authModePill" class="sliding-pill-group solid-indicator mb-5">
+          <div class="sliding-pill-indicator"></div>
+          <button type="button" data-value="signin" class="sliding-pill-item active">Sign In</button>
+          <button type="button" data-value="signup" class="sliding-pill-item">Create Account</button>
+        </div>
+
+        <!-- Feedback / Lockout Banner -->
+        <div id="authBanner" class="hidden mb-4 px-3.5 py-2.5 rounded-2xl text-xs font-medium bg-white/10 border border-white/15 text-white"></div>
+
+        <form id="authForm" class="space-y-3.5">
+          <!-- Optional Profile Picture (Create Account only) -->
+          <div id="signupAvatarRow" class="hidden flex items-center gap-3.5 pb-1">
+            <label for="signupPhotoInput" class="relative w-14 h-14 rounded-full glass-nested flex items-center justify-center overflow-hidden cursor-pointer shrink-0 group">
+              <img id="signupAvatarPreview" class="hidden w-full h-full object-cover" alt="Preview" />
+              <span id="signupAvatarFallback" class="text-xs font-semibold text-white/50">Photo</span>
+              <div class="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              </div>
+            </label>
+            <input id="signupPhotoInput" type="file" accept="image/*" class="hidden" />
+            <div class="min-w-0">
+              <p class="font-display text-xs font-semibold text-white">Profile Picture</p>
+              <p class="text-[11px] text-white/45 mt-0.5">Optional • Auto-cropped to 160×160</p>
+            </div>
+          </div>
+
+          <!-- Full Name / Username (Create Account only) -->
+          <div id="signupNameGroup" class="hidden">
+            <label class="block text-[11px] font-medium text-white/50 mb-1.5">Full Name / Username</label>
+            <input id="authUsername" type="text" placeholder="e.g., Alex Mercer" class="wi-input" autocomplete="username" />
+          </div>
+
+          <!-- Email -->
+          <div>
+            <label class="block text-[11px] font-medium text-white/50 mb-1.5">Email Address</label>
+            <input id="authEmail" type="email" required placeholder="you@domain.com" class="wi-input" autocomplete="email" />
+          </div>
+
+          <!-- Password -->
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="text-[11px] font-medium text-white/50">Password</label>
+              <div class="flex items-center gap-3">
+                <button type="button" id="genStrongPassBtn" class="hidden text-[11px] font-semibold text-white/80 hover:text-white underline underline-offset-2">Generate Strong</button>
+                <button type="button" id="openForgotBtn" class="text-[11px] font-medium text-white/55 hover:text-white">Forgot password?</button>
+              </div>
+            </div>
+            <div class="relative">
+              <input id="authPassword" type="password" required placeholder="Enter password" class="wi-input pr-11" autocomplete="current-password" />
+              <button type="button" class="toggle-pw-btn absolute right-3 top-1/2 -translate-y-1/2 text-white/45 hover:text-white p-1" data-target="authPassword" aria-label="Show password">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Strong Password Meter & 5-Rule Checklist (Create Account only) -->
+          <div id="signupStrengthBox" class="hidden pt-1 space-y-2">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-white/45 font-medium">Password Strength</span>
+              <span id="authStrengthLabel" class="font-semibold text-white/70">Weak</span>
+            </div>
+            <div class="grid grid-cols-4 gap-1.5">
+              <div id="sBar1" class="str-bar"></div>
+              <div id="sBar2" class="str-bar"></div>
+              <div id="sBar3" class="str-bar"></div>
+              <div id="sBar4" class="str-bar"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5 text-[10.5px] text-white/45 pt-0.5">
+              <div id="chkLen" class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-white/25"></span>8+ chars</div>
+              <div id="chkUp" class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-white/25"></span>Uppercase</div>
+              <div id="chkLow" class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-white/25"></span>Lowercase</div>
+              <div id="chkNum" class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-white/25"></span>Number</div>
+              <div id="chkSym" class="flex items-center gap-1.5 col-span-2"><span class="w-1.5 h-1.5 rounded-full bg-white/25"></span>Symbol (!@#$%^&*)</div>
+            </div>
+          </div>
+
+          <button type="submit" id="authSubmitBtn" class="w-full btn-pearl py-3.5 text-xs font-bold uppercase tracking-wider mt-2">
+            <span id="authSubmitText">Sign In</span>
+          </button>
+        </form>
+      </div>
+
+      <p id="cloudStatusFooter" class="text-center text-[10.5px] text-white/35 mt-5 tracking-widest uppercase">Initializing Sync...</p>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       2. REGULAR USER APPLICATION SHELL
+       ======================================================================== -->
+  <div id="userAppShell" class="app-shell hidden px-5 pt-5 pb-28">
+    <!-- Top Header -->
+    <header class="flex items-center justify-between gap-3 mb-6">
+      <div class="flex items-center gap-3 min-w-0">
+        <!-- User Profile Avatar -->
+        <button id="headerAvatarBtn" class="relative w-11 h-11 rounded-full glass-nested overflow-hidden flex items-center justify-center shrink-0 tactile" aria-label="Profile">
+          <img id="headerAvatarImg" class="hidden w-full h-full object-cover" alt="Profile" />
+          <span id="headerAvatarInitials" class="font-brand text-xs font-bold text-white">WI</span>
+        </button>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="font-display text-base font-bold text-white truncate">Hello, <span id="headerUsername">User</span></h1>
+            <span id="headerSyncDot" class="w-2 h-2 rounded-full bg-white shrink-0" title="Synced"></span>
+          </div>
+          <p id="headerDate" class="text-xs text-white/45 truncate mt-0.5">Today</p>
+        </div>
+      </div>
+
+      <!-- Right Controls: Privacy Blur + Quick Add -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="privacyBlurBtn" class="glass-pill-btn w-10 h-10 flex items-center justify-center text-white/70 hover:text-white" title="Privacy Blur" aria-label="Toggle Privacy Blur">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="1" y1="1" x2="23" y2="23" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button id="quickAddBtn" class="glass-pill-btn w-10 h-10 flex items-center justify-center text-white" title="Add Task" aria-label="Add Task">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path d="M12 5v14M5 12h14" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ======================================================================
+         USER TAB 1: TASKS
+         ====================================================================== -->
+    <section id="uTab-tasks" class="view-panel active">
+      <!-- Daily Hero Summary Card -->
+      <div class="glass-card p-5 mb-5">
+        <div class="flex items-center justify-between gap-4">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 mb-1.5">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-white/45">Daily Progress</span>
+              <span class="px-2 py-0.5 rounded-[10px] bg-white/10 border border-white/10 text-[10px] font-semibold text-white tabular-nums"><span id="heroStreak">1</span>d Streak</span>
+            </div>
+            <div class="flex items-baseline gap-2">
+              <span id="heroDone" class="font-brand text-3xl font-bold text-white tabular-nums">0</span>
+              <span class="text-xs text-white/45 font-medium tabular-nums">/ <span id="heroTotal">0</span> tasks</span>
+            </div>
+          </div>
+
+          <!-- Animated SVG Progress Ring -->
+          <div class="relative w-16 h-16 flex items-center justify-center shrink-0">
+            <svg class="w-16 h-16 -rotate-90" viewBox="0 0 64 64">
+              <circle cx="32" cy="32" r="26" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="4.5" />
+              <circle id="heroRing" class="svg-ring" cx="32" cy="32" r="26" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="163.36" />
+            </svg>
+            <span id="heroPct" class="absolute font-brand text-xs font-bold text-white tabular-nums">0%</span>
+          </div>
+        </div>
+        <!-- Quick Progress Bar -->
+        <div class="mt-4 h-1.5 rounded-full bg-white/10 overflow-hidden">
+          <div id="heroBar" class="h-full rounded-full bg-white transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Search Input -->
+      <div class="relative mb-3.5">
+        <svg class="w-4 h-4 text-white/40 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3" stroke-linecap="round"/>
+        </svg>
+        <input id="taskSearchInput" type="text" placeholder="Search tasks, notes, categories..." class="wi-input !rounded-full !pl-10 !pr-9 !py-2.5 !text-xs" />
+        <button id="clearTaskSearch" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-white/45 hover:text-white">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <!-- iPhone Sliding Pill Filter: All | Active | Done | High -->
+      <div id="taskFilterPill" class="sliding-pill-group solid-indicator mb-5">
+        <div class="sliding-pill-indicator"></div>
+        <button type="button" data-value="all" class="sliding-pill-item active !text-[11.5px] !py-2">All</button>
+        <button type="button" data-value="active" class="sliding-pill-item !text-[11.5px] !py-2">Active</button>
+        <button type="button" data-value="done" class="sliding-pill-item !text-[11.5px] !py-2">Done</button>
+        <button type="button" data-value="high" class="sliding-pill-item !text-[11.5px] !py-2">High</button>
+      </div>
+
+      <!-- Task List -->
+      <div id="taskListContainer" class="space-y-3"></div>
+
+      <!-- Empty State -->
+      <div id="taskEmptyState" class="hidden glass-card p-8 text-center">
+        <div class="w-12 h-12 mx-auto mb-3 rounded-2xl glass-nested flex items-center justify-center text-white/70">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path d="M9 11l3 3L22 4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="font-display text-sm font-bold text-white">All Clear</h3>
+        <p class="text-xs text-white/45 mt-1">Tap + to add a task or use the Voice AI Mic below.</p>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         USER TAB 2: CHARTS
+         ====================================================================== -->
+    <section id="uTab-charts" class="view-panel">
+      <div class="mb-4">
+        <p class="text-[11px] font-semibold uppercase tracking-wider text-white/40">Analytics</p>
+        <h2 class="font-display text-xl font-bold text-white">Performance</h2>
+      </div>
+
+      <!-- Insights Row -->
+      <div class="grid grid-cols-3 gap-2.5 mb-5">
+        <div class="glass-card p-3.5 text-center">
+          <p class="text-[10px] font-medium uppercase tracking-wider text-white/45">Best Day</p>
+          <p id="insBestDay" class="font-brand text-base font-bold text-white mt-1 tabular-nums">—</p>
+        </div>
+        <div class="glass-card p-3.5 text-center">
+          <p class="text-[10px] font-medium uppercase tracking-wider text-white/45">Completion</p>
+          <p id="insAvgRate" class="font-brand text-base font-bold text-white mt-1 tabular-nums">0%</p>
+        </div>
+        <div class="glass-card p-3.5 text-center">
+          <p class="text-[10px] font-medium uppercase tracking-wider text-white/45">Focus</p>
+          <p id="insFocusMins" class="font-brand text-base font-bold text-white mt-1 tabular-nums">0m</p>
+        </div>
+      </div>
+
+      <!-- iPhone Sliding Pill Switcher: 7 Days | Categories | Heatmap -->
+      <div id="chartsModePill" class="sliding-pill-group solid-indicator mb-5">
+        <div class="sliding-pill-indicator"></div>
+        <button type="button" data-value="7days" class="sliding-pill-item active !text-[11.5px] !py-2">7 Days</button>
+        <button type="button" data-value="categories" class="sliding-pill-item !text-[11.5px] !py-2">Categories</button>
+        <button type="button" data-value="heatmap" class="sliding-pill-item !text-[11.5px] !py-2">Heatmap</button>
+      </div>
+
+      <!-- Chart Panels -->
+      <div id="chartPanel-7days" class="glass-card p-5">
+        <h3 class="font-display text-sm font-bold text-white mb-1">7-Day Productivity</h3>
+        <p class="text-xs text-white/45 mb-4">Tasks completed per day</p>
+        <div class="relative h-52 w-full">
+          <canvas id="weeklyBarCanvas"></canvas>
+        </div>
+      </div>
+
+      <div id="chartPanel-categories" class="hidden glass-card p-5">
+        <h3 class="font-display text-sm font-bold text-white mb-1">Category Breakdown</h3>
+        <p class="text-xs text-white/45 mb-4">Distribution across areas</p>
+        <div class="flex items-center gap-5">
+          <div class="relative w-36 h-36 shrink-0">
+            <canvas id="categoryDonutCanvas"></canvas>
+          </div>
+          <div id="categoryLegendList" class="flex-1 space-y-2.5"></div>
+        </div>
+      </div>
+
+      <div id="chartPanel-heatmap" class="hidden glass-card p-5">
+        <h3 class="font-display text-sm font-bold text-white mb-1">14-Day Activity Heatmap</h3>
+        <p class="text-xs text-white/45 mb-4">Daily consistency intensity</p>
+        <div id="heatmapContainer" class="grid grid-cols-7 gap-2"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         USER TAB 3: FOCUS
+         ====================================================================== -->
+    <section id="uTab-focus" class="view-panel">
+      <div class="mb-4">
+        <p class="text-[11px] font-semibold uppercase tracking-wider text-white/40">Deep Work</p>
+        <h2 class="font-display text-xl font-bold text-white">Focus Timer</h2>
+      </div>
+
+      <!-- iPhone Sliding Pill Mode Switcher: Focus 25m | Short 5m | Long 15m -->
+      <div id="focusModePill" class="sliding-pill-group solid-indicator mb-5">
+        <div class="sliding-pill-indicator"></div>
+        <button type="button" data-value="25" class="sliding-pill-item active !text-[11.5px] !py-2">Focus 25m</button>
+        <button type="button" data-value="5" class="sliding-pill-item !text-[11.5px] !py-2">Short 5m</button>
+        <button type="button" data-value="15" class="sliding-pill-item !text-[11.5px] !py-2">Long 15m</button>
+      </div>
+
+      <div class="glass-card p-6 flex flex-col items-center mb-4">
+        <!-- Circular SVG Countdown -->
+        <div class="relative w-52 h-52 flex items-center justify-center mb-6">
+          <svg class="w-52 h-52 -rotate-90" viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="88" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="5" />
+            <circle id="focusSvgRing" class="svg-ring" cx="100" cy="100" r="88" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-dasharray="552.92" stroke-dashoffset="0" />
+          </svg>
+          <div class="absolute text-center">
+            <p id="focusTimeDisplay" class="font-brand text-4xl font-bold text-white tabular-nums">25:00</p>
+            <p id="focusStateLabel" class="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-white/45 mt-1">Ready</p>
+          </div>
+        </div>
+
+        <!-- Link to Task -->
+        <div class="w-full mb-5">
+          <label class="block text-[11px] font-medium text-white/45 text-center mb-1.5">Link Active Task</label>
+          <select id="focusTaskSelect" class="wi-input !rounded-full !py-2.5 !text-xs text-center appearance-none cursor-pointer">
+            <option value="" class="bg-[#0e0e12]">No task linked</option>
+          </select>
+        </div>
+
+        <!-- Controls -->
+        <div class="flex items-center gap-3">
+          <button id="focusResetBtn" class="glass-pill-btn w-12 h-12 flex items-center justify-center text-white/75" aria-label="Reset">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M3 3v5h5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button id="focusToggleBtn" class="btn-pearl px-8 py-3.5 text-xs font-bold uppercase tracking-wider">
+            <span id="focusToggleText">Start Session</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="glass-card p-4 flex items-center justify-between">
+        <div>
+          <p class="font-display text-xs font-bold text-white">Total Focus Logged</p>
+          <p class="text-[11px] text-white/45">Saved to your profile</p>
+        </div>
+        <p class="font-brand text-lg font-bold text-white tabular-nums"><span id="focusLoggedTotal">0</span><span class="text-xs font-medium text-white/50 ml-1">min</span></p>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         USER TAB 4: PROFILE
+         ====================================================================== -->
+    <section id="uTab-profile" class="view-panel">
+      <div class="mb-4">
+        <p class="text-[11px] font-semibold uppercase tracking-wider text-white/40">Account</p>
+        <h2 class="font-display text-xl font-bold text-white">Profile & Preferences</h2>
+      </div>
+
+      <!-- Profile Identity & Photo Card -->
+      <div class="glass-card p-5 mb-4">
+        <div class="flex items-center gap-4 mb-5">
+          <button id="openPhotoSheetBtn" class="relative w-16 h-16 rounded-full glass-nested overflow-hidden flex items-center justify-center shrink-0 tactile group">
+            <img id="profileAvatarImg" class="hidden w-full h-full object-cover" alt="Profile" />
+            <span id="profileAvatarInitials" class="font-brand text-lg font-bold text-white">WI</span>
+            <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+              <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            </div>
+          </button>
+          <div class="min-w-0 flex-1">
+            <p id="profileDisplayEmail" class="text-xs text-white/55 truncate">user@domain.com</p>
+            <button id="changePhotoTextBtn" class="text-xs font-semibold text-white underline underline-offset-2 mt-1">Edit Profile Picture</button>
+          </div>
+        </div>
+
+        <label class="block text-[11px] font-medium text-white/45 mb-1.5">Username</label>
+        <div class="flex gap-2">
+          <input id="profileNameInput" type="text" class="wi-input !py-2.5 !text-xs flex-1" />
+          <button id="saveProfileNameBtn" class="btn-pearl px-4 text-xs font-bold">Save</button>
+        </div>
+      </div>
+
+      <!-- Daily Task Goal Stepper -->
+      <div class="glass-card p-5 mb-4 flex items-center justify-between">
+        <div>
+          <p class="font-display text-xs font-bold text-white">Daily Task Goal</p>
+          <p class="text-[11px] text-white/45">Target completions per day</p>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button id="goalMinusBtn" class="glass-pill-btn w-8 h-8 flex items-center justify-center text-sm font-bold text-white">−</button>
+          <span id="dailyGoalVal" class="font-brand text-sm font-bold text-white w-6 text-center tabular-nums">5</span>
+          <button id="goalPlusBtn" class="glass-pill-btn w-8 h-8 flex items-center justify-center text-sm font-bold text-white">+</button>
+        </div>
+      </div>
+
+      <!-- Preferences (iOS Sliding Switches) -->
+      <div class="glass-card p-5 mb-4 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="font-display text-xs font-bold text-white">Completion Sounds</p>
+            <p class="text-[11px] text-white/45">Subtle crystal chime</p>
+          </div>
+          <div id="swSound" class="ios-switch on" role="switch" aria-checked="true"><div class="ios-switch-thumb"></div></div>
+        </div>
+        <div class="flex items-center justify-between border-t border-white/10 pt-4">
+          <div>
+            <p class="font-display text-xs font-bold text-white">Haptic Feedback</p>
+            <p class="text-[11px] text-white/45">Tactile Android vibration</p>
+          </div>
+          <div id="swHaptic" class="ios-switch on" role="switch" aria-checked="true"><div class="ios-switch-thumb"></div></div>
+        </div>
+        <div class="flex items-center justify-between border-t border-white/10 pt-4">
+          <div>
+            <p class="font-display text-xs font-bold text-white">Privacy Blur</p>
+            <p class="text-[11px] text-white/45">Mask task titles in public</p>
+          </div>
+          <div id="swPrivacy" class="ios-switch" role="switch" aria-checked="false"><div class="ios-switch-thumb"></div></div>
+        </div>
+      </div>
+
+      <!-- Data & Sign Out -->
+      <div class="glass-card p-4 space-y-2.5">
+        <button id="exportBackupBtn" class="w-full glass-pill-btn py-3 px-4 text-xs font-semibold text-white flex items-center justify-between">
+          <span>Export Tasks (JSON Backup)</span>
+          <svg class="w-4 h-4 text-white/60" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button id="userSignOutBtn" class="w-full glass-pill-btn py-3 px-4 text-xs font-semibold text-white flex items-center justify-between">
+          <span>Sign Out</span>
+          <svg class="w-4 h-4 text-white/75" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- User Floating Bottom Pill Dock + Voice AI Mic Button -->
+    <div class="floating-dock">
+      <nav id="userBottomNav" class="sliding-pill-group nav-pill-dock" aria-label="Main Navigation">
+        <div class="sliding-pill-indicator"></div>
+        <button type="button" data-value="tasks" class="sliding-pill-item active flex-col !gap-1 !py-2 !text-[10px]">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Tasks</span>
+        </button>
+        <button type="button" data-value="charts" class="sliding-pill-item flex-col !gap-1 !py-2 !text-[10px]">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Charts</span>
+        </button>
+        <button type="button" data-value="focus" class="sliding-pill-item flex-col !gap-1 !py-2 !text-[10px]">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Focus</span>
+        </button>
+        <button type="button" data-value="profile" class="sliding-pill-item flex-col !gap-1 !py-2 !text-[10px]">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>Profile</span>
+        </button>
+      </nav>
+
+      <!-- Voice AI Goal Agent FAB -->
+      <button id="openAiSheetBtn" class="ai-mic-fab" aria-label="Voice AI Goal Agent" title="AI Goal Agent">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3M8 22h8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       3. DEDICATED ADMIN-ONLY PORTAL (ZERO USER FEATURES EXPOSED)
+       ======================================================================== -->
+  <div id="adminPortalShell" class="app-shell hidden px-5 pt-5 pb-28">
+    <!-- Admin Header -->
+    <header class="flex items-center justify-between gap-3 mb-6">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-11 h-11 rounded-[16px] glass-card flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="font-brand text-sm font-bold text-white uppercase tracking-wider truncate">Work It Admin</h1>
+            <span class="live-dot shrink-0"></span>
+          </div>
+          <p class="text-[11px] text-white/45 truncate mt-0.5">priyanshuy0308@gmail.com</p>
+        </div>
+      </div>
+
+      <button id="adminSignOutBtn" class="glass-pill-btn px-3.5 py-2 text-xs font-semibold text-white shrink-0">Sign Out</button>
+    </header>
+
+    <!-- ADMIN TAB 1: OVERVIEW -->
+    <section id="aTab-overview" class="view-panel active">
+      <!-- Live KPI Cards -->
+      <div class="grid grid-cols-2 gap-3 mb-5">
+        <div class="glass-card p-4">
+          <div class="flex items-center gap-2 mb-1.5">
+            <span class="live-dot"></span>
+            <span class="text-[10px] font-semibold uppercase tracking-wider text-white/50">Live Online</span>
+          </div>
+          <p id="admLiveOnline" class="font-brand text-3xl font-bold text-white tabular-nums">0</p>
+        </div>
+        <div class="glass-card p-4">
+          <p class="text-[10px] font-semibold uppercase tracking-wider text-white/50 mb-1.5">Total Users</p>
+          <p id="admTotalUsers" class="font-brand text-3xl font-bold text-white tabular-nums">0</p>
+        </div>
+        <div class="glass-card p-4">
+          <p class="text-[10px] font-semibold uppercase tracking-wider text-white/50 mb-1.5">Platform Tasks</p>
+          <p id="admTotalTasks" class="font-brand text-2xl font-bold text-white tabular-nums">0</p>
+        </div>
+        <div class="glass-card p-4">
+          <p class="text-[10px] font-semibold uppercase tracking-wider text-white/50 mb-1.5">Global Done %</p>
+          <p id="admGlobalRate" class="font-brand text-2xl font-bold text-white tabular-nums">0%</p>
+        </div>
+      </div>
+
+      <!-- Platform Analytics Chart -->
+      <div class="glass-card p-5 mb-4">
+        <h3 class="font-display text-sm font-bold text-white mb-1">Platform Activity</h3>
+        <p class="text-xs text-white/45 mb-4">Live users, accounts & task output</p>
+        <div class="relative h-48 w-full">
+          <canvas id="adminOverviewChart"></canvas>
+        </div>
+      </div>
+
+      <!-- System Health -->
+      <div class="glass-card p-4 flex items-center justify-between">
+        <div>
+          <p class="font-display text-xs font-bold text-white">System Health</p>
+          <p id="admSyncModeText" class="text-[11px] text-white/45 mt-0.5">Cloud Firestore Real-Time Sync</p>
+        </div>
+        <span class="px-2.5 py-1 rounded-[10px] bg-white text-[#070709] text-[10px] font-bold uppercase tracking-wider">Operational</span>
+      </div>
+    </section>
+
+    <!-- ADMIN TAB 2: USERS -->
+    <section id="aTab-users" class="view-panel">
+      <div class="relative mb-4">
+        <svg class="w-4 h-4 text-white/40 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3" stroke-linecap="round"/>
+        </svg>
+        <input id="adminUserSearchInput" type="text" placeholder="Search users by name or email..." class="wi-input !rounded-full !pl-10 !py-2.5 !text-xs" />
+      </div>
+
+      <div id="adminUserDirectory" class="space-y-3"></div>
+    </section>
+
+    <!-- ADMIN TAB 3: AUDIT LOGS -->
+    <section id="aTab-logs" class="view-panel">
+      <div id="adminLogFilterPill" class="sliding-pill-group solid-indicator mb-4">
+        <div class="sliding-pill-indicator"></div>
+        <button type="button" data-value="all" class="sliding-pill-item active !text-[11.5px] !py-2">All</button>
+        <button type="button" data-value="auth" class="sliding-pill-item !text-[11.5px] !py-2">Auth</button>
+        <button type="button" data-value="security" class="sliding-pill-item !text-[11.5px] !py-2">Security</button>
+      </div>
+
+      <div id="adminAuditList" class="glass-card p-4 space-y-2.5"></div>
+    </section>
+
+    <!-- Admin Floating Bottom Pill Navigation (ONLY 3 Tabs) -->
+    <div class="floating-dock">
+      <nav id="adminBottomNav" class="sliding-pill-group nav-pill-dock" aria-label="Admin Navigation">
+        <div class="sliding-pill-indicator"></div>
+        <button type="button" data-value="overview" class="sliding-pill-item active flex-col !gap-1 !py-2 !text-[10.5px]">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Overview</span>
+        </button>
+        <button type="button" data-value="users" class="sliding-pill-item flex-col !gap-1 !py-2 !text-[10.5px]">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Users</span>
+        </button>
+        <button type="button" data-value="logs" class="sliding-pill-item flex-col !gap-1 !py-2 !text-[10.5px]">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Logs</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       BOTTOM SHEET: FORGOT PASSWORD (NO PIN — VERIFY EMAIL + USERNAME)
+       ======================================================================== -->
+  <div id="forgotSheet" class="sheet-backdrop">
+    <div class="sheet-content">
+      <div class="w-10 h-1 rounded-full bg-white/20 mx-auto mb-4"></div>
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="font-display text-base font-bold text-white">Reset Password</h2>
+        <button id="closeForgotSheet" class="glass-pill-btn w-8 h-8 flex items-center justify-center text-white/60">✕</button>
+      </div>
+      <div id="forgotBanner" class="hidden mb-3 px-3.5 py-2.5 rounded-2xl text-xs bg-white/10 border border-white/15 text-white"></div>
+      <form id="forgotForm" class="space-y-3.5">
+        <div>
+          <label class="block text-[11px] font-medium text-white/50 mb-1">Registered Email</label>
+          <input id="fpEmail" type="email" required placeholder="you@domain.com" class="wi-input" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-medium text-white/50 mb-1">Registered Username</label>
+          <input id="fpUsername" type="text" required placeholder="Your account username" class="wi-input" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-medium text-white/50 mb-1">New Strong Password</label>
+          <input id="fpNewPass" type="password" required placeholder="8+ chars, A-z, 0-9, symbol" class="wi-input" />
+        </div>
+        <button type="submit" class="w-full btn-pearl py-3.5 text-xs font-bold uppercase tracking-wider mt-1">Update Password</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       BOTTOM SHEET: ADD / EDIT TASK (WITH SUBTASKS & PRIORITY SLIDING PILL)
+       ======================================================================== -->
+  <div id="taskSheet" class="sheet-backdrop">
+    <div class="sheet-content">
+      <div class="w-10 h-1 rounded-full bg-white/20 mx-auto mb-4"></div>
+      <div class="flex items-center justify-between mb-4">
+        <h2 id="taskSheetHeading" class="font-display text-base font-bold text-white">New Task</h2>
+        <button id="closeTaskSheet" class="glass-pill-btn w-8 h-8 flex items-center justify-center text-white/60">✕</button>
+      </div>
+
+      <form id="taskForm" class="space-y-4">
+        <input type="hidden" id="editTaskId" />
+        <div>
+          <label class="block text-[11px] font-medium text-white/50 mb-1.5">Title</label>
+          <input id="tfTitle" type="text" required placeholder="e.g., Ship v2 release notes" class="wi-input" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-medium text-white/50 mb-1.5">Description (Optional)</label>
+          <textarea id="tfNote" rows="2" placeholder="Additional context..." class="wi-input resize-none"></textarea>
+        </div>
+
+        <!-- Category Chips -->
+        <div>
+          <label class="block text-[11px] font-medium text-white/50 mb-1.5">Category</label>
+          <div class="flex flex-wrap gap-2" id="tfCategoryGroup">
+            <button type="button" data-cat="Work" class="tf-cat-btn glass-pill-btn px-3.5 py-1.5 text-xs font-semibold">Work</button>
+            <button type="button" data-cat="Study" class="tf-cat-btn glass-pill-btn px-3.5 py-1.5 text-xs font-semibold">Study</button>
+            <button type="button" data-cat="Personal" class="tf-cat-btn glass-pill-btn px-3.5 py-1.5 text-xs font-semibold">Personal</button>
+            <button type="button" data-cat="Urgent" class="tf-cat-btn glass-pill-btn px-3.5 py-1.5 text-xs font-semibold">Urgent</button>
+            <button type="button" data-cat="Health" class="tf-cat-btn glass-pill-btn px-3.5 py-1.5 text-xs font-semibold">Health</button>
+          </div>
+        </div>
+
+        <!-- Priority iPhone Sliding Pill: Low | Medium | High -->
+        <div>
+          <label class="block text-[11px] font-medium text-white/50 mb-1.5">Priority</label>
+          <div id="taskPriorityPill" class="sliding-pill-group solid-indicator">
+            <div class="sliding-pill-indicator"></div>
+            <button type="button" data-value="low" class="sliding-pill-item !py-2">Low</button>
+            <button type="button" data-value="medium" class="sliding-pill-item active !py-2">Medium</button>
+            <button type="button" data-value="high" class="sliding-pill-item !py-2">High</button>
+          </div>
+        </div>
+
+        <!-- Due & Daily Recurring -->
+        <div class="grid grid-cols-2 gap-3 items-end">
+          <div>
+            <label class="block text-[11px] font-medium text-white/50 mb-1.5">Due / Time</label>
+            <input id="tfDue" type="text" placeholder="Today, 5:00 PM" class="wi-input !py-2.5 !text-xs" />
+          </div>
+          <div class="glass-nested px-3.5 py-2.5 flex items-center justify-between">
+            <span class="text-xs font-medium text-white/75">Daily</span>
+            <div id="tfRecurringSwitch" class="ios-switch" role="switch" aria-checked="false"><div class="ios-switch-thumb"></div></div>
+          </div>
+        </div>
+
+        <!-- Subtasks Builder -->
+        <div>
+          <label class="block text-[11px] font-medium text-white/50 mb-1.5">Subtasks</label>
+          <div class="flex gap-2 mb-2">
+            <input id="tfSubtaskInput" type="text" placeholder="Add a mini step..." class="wi-input !py-2 !text-xs flex-1" />
+            <button type="button" id="tfAddSubtaskBtn" class="glass-pill-btn px-3.5 text-xs font-semibold text-white">Add</button>
+          </div>
+          <div id="tfSubtaskList" class="space-y-1.5"></div>
+        </div>
+
+        <button type="submit" class="w-full btn-pearl py-3.5 text-xs font-bold uppercase tracking-wider">Save Task</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       BOTTOM SHEET: VOICE AI GOAL AGENT
+       ======================================================================== -->
+  <div id="aiSheet" class="sheet-backdrop">
+    <div class="sheet-content">
+      <div class="w-10 h-1 rounded-full bg-white/20 mx-auto mb-4"></div>
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h2 class="font-display text-base font-bold text-white">Work It AI Agent</h2>
+          <p class="text-[11px] text-white/45">Speak or type a goal to split into tasks</p>
+        </div>
+        <button id="closeAiSheet" class="glass-pill-btn w-8 h-8 flex items-center justify-center text-white/60">✕</button>
+      </div>
+
+      <div class="glass-nested p-4 mb-4">
+        <div class="flex items-center justify-center gap-4 mb-3.5">
+          <button type="button" id="aiMicBtn" class="glass-pill-btn w-14 h-14 flex items-center justify-center text-white" aria-label="Speak Goal">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3M8 22h8" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <div>
+            <p id="aiMicLabel" class="font-display text-xs font-semibold text-white">Tap mic to speak</p>
+            <div id="aiWave" class="wave-bars mt-1">
+              <span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span>
+              <span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span>
+            </div>
+          </div>
+        </div>
+
+        <textarea id="aiGoalTextarea" rows="2" placeholder="e.g., Prepare my portfolio and apply to 5 design roles this week" class="wi-input !text-xs resize-none mb-3"></textarea>
+        <button type="button" id="aiGenerateBtn" class="w-full btn-pearl py-3 text-xs font-bold uppercase tracking-wider">
+          <span id="aiGenText">Generate Action Plan</span>
+        </button>
+      </div>
+
+      <div id="aiResultsBox" class="hidden space-y-2.5">
+        <div id="aiPreviewList" class="space-y-2 max-h-52 overflow-y-auto no-scrollbar"></div>
+        <button type="button" id="aiAddAllBtn" class="w-full btn-pearl py-3.5 text-xs font-bold uppercase tracking-wider">Add All to Work It</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       BOTTOM SHEET: PROFILE PICTURE EDITOR (UPLOAD + 4 PRESETS + REMOVE)
+       ======================================================================== -->
+  <div id="photoSheet" class="sheet-backdrop">
+    <div class="sheet-content">
+      <div class="w-10 h-1 rounded-full bg-white/20 mx-auto mb-4"></div>
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="font-display text-base font-bold text-white">Profile Picture</h2>
+        <button id="closePhotoSheet" class="glass-pill-btn w-8 h-8 flex items-center justify-center text-white/60">✕</button>
+      </div>
+
+      <label for="profilePhotoUpload" class="w-full btn-pearl py-3 text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer mb-4">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Upload Photo</span>
+      </label>
+      <input id="profilePhotoUpload" type="file" accept="image/*" class="hidden" />
+
+      <p class="text-[11px] font-medium text-white/45 mb-2.5">Or choose a monochrome preset</p>
+      <div id="avatarPresetsGrid" class="grid grid-cols-4 gap-3 mb-4"></div>
+
+      <button type="button" id="removePhotoBtn" class="w-full glass-pill-btn py-2.5 text-xs font-semibold text-white/70">Remove Photo (Use Initials)</button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       APPLICATION LOGIC
+       ======================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInWithCustomToken, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /* ------------------------------------------------------------------------
+       1. REUSABLE iPHONE-STYLE SPRING-SLIDING PILL CONTROLLER
+       ------------------------------------------------------------------------ */
+    function initSlidingPill(containerEl, onChange) {
+      const indicator = containerEl.querySelector('.sliding-pill-indicator');
+      const items = Array.from(containerEl.querySelectorAll('.sliding-pill-item'));
+
+      function updateIndicator(activeBtn, instant = false) {
+        if (!activeBtn || !indicator) return;
+        const left = activeBtn.offsetLeft;
+        const width = activeBtn.offsetWidth;
+        const height = activeBtn.offsetHeight;
+        if (width === 0) return;
+        if (instant) indicator.style.transition = 'none';
+        indicator.style.width = `${width}px`;
+        indicator.style.height = `${height}px`;
+        indicator.style.transform = `translate3d(${left}px, 0, 0)`;
+        if (instant) {
+          void indicator.offsetWidth;
+          indicator.style.transition = '';
+        }
+      }
+
+      function setValue(val, triggerCallback = false) {
+        const target = items.find(b => b.dataset.value === String(val)) || items[0];
+        items.forEach(b => b.classList.toggle('active', b === target));
+        updateIndicator(target);
+        if (triggerCallback && onChange) onChange(target.dataset.value);
+      }
+
+      items.forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (btn.classList.contains('active')) return;
+          items.forEach(b => b.classList.toggle('active', b === btn));
+          updateIndicator(btn);
+          if (onChange) onChange(btn.dataset.value);
+        });
+      });
+
+      const ro = new ResizeObserver(() => {
+        const active = containerEl.querySelector('.sliding-pill-item.active');
+        updateIndicator(active, true);
+      });
+      ro.observe(containerEl);
+
+      requestAnimationFrame(() => {
+        const active = containerEl.querySelector('.sliding-pill-item.active') || items[0];
+        updateIndicator(active, true);
+      });
+
+      return { setValue, refresh: () => updateIndicator(containerEl.querySelector('.sliding-pill-item.active'), true) };
+    }
+
+    /* ------------------------------------------------------------------------
+       2. CONSTANTS, CRYPTO & IMAGE COMPRESSION (160x160 CENTER CROP)
+       ------------------------------------------------------------------------ */
+    const ADMIN_EMAIL = 'priyanshuy0308@gmail.com';
+    const ADMIN_PASS = 'Pri@12300';
+
+    const LS_USERS = 'workit_v4_users';
+    const LS_TASKS = 'workit_v4_tasks';
+    const LS_PRESENCE = 'workit_v4_presence';
+    const LS_LOGS = 'workit_v4_logs';
+    const LS_SESSION = 'workit_v4_session';
+    const LS_LOCKOUT = 'workit_v4_lockout';
+
+    function generateSalt(len = 16) {
+      const a = new Uint8Array(len);
+      crypto.getRandomValues(a);
+      return Array.from(a, b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function hashStr(str, salt) {
+      const text = `${salt}::workit::${str}`;
+      if (window.crypto && window.crypto.subtle) {
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+      let h = 0x811c9dc5;
+      for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+      return ('00000000' + (h >>> 0).toString(16)).slice(-8);
+    }
+
+    function escapeHtml(s) {
+      const d = document.createElement('div');
+      d.textContent = s == null ? '' : String(s);
+      return d.innerHTML;
+    }
+
+    function copyTextSafe(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function compressAvatarFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const size = 160;
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            const minDim = Math.min(img.width, img.height);
+            const sx = (img.width - minDim) / 2;
+            const sy = (img.height - minDim) / 2;
+            ctx.drawImage(img, sx, sy, minDim, minDim, 0, 0, size, size);
+            resolve(canvas.toDataURL('image/jpeg', 0.8));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // 4 Crisp Monochrome Geometric Avatar Presets (Canvas-rendered JPEG data URLs)
+    function createPresetAvatar(type) {
+      const c = document.createElement('canvas');
+      c.width = 160; c.height = 160;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#111115';
+      ctx.fillRect(0, 0, 160, 160);
+      ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+      ctx.fillStyle = 'rgba(255,255,255,0.85)';
+      ctx.lineWidth = 4;
+      if (type === 0) {
+        ctx.beginPath(); ctx.arc(80, 80, 44, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.arc(80, 80, 18, 0, Math.PI * 2); ctx.fill();
+      } else if (type === 1) {
+        ctx.beginPath(); ctx.moveTo(80, 32); ctx.lineTo(128, 80); ctx.lineTo(80, 128); ctx.lineTo(32, 80); ctx.closePath(); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(80, 56); ctx.lineTo(104, 80); ctx.lineTo(80, 104); ctx.lineTo(56, 80); ctx.closePath(); ctx.fill();
+      } else if (type === 2) {
+        for (let i = 0; i < 4; i++) {
+          ctx.strokeRect(32 + i * 12, 32 + i * 12, 96 - i * 24, 96 - i * 24);
+        }
+      } else {
+        ctx.beginPath(); ctx.moveTo(80, 34); ctx.lineTo(126, 116); ctx.lineTo(34, 116); ctx.closePath(); ctx.stroke();
+        ctx.beginPath(); ctx.arc(80, 88, 12, 0, Math.PI * 2); ctx.fill();
+      }
+      return c.toDataURL('image/jpeg', 0.85);
+    }
+    const AVATAR_PRESETS = [0, 1, 2, 3].map(createPresetAvatar);
+
+    /* ------------------------------------------------------------------------
+       3. FIREBASE TRANSPORT & STATE
+       ------------------------------------------------------------------------ */
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'workit-v4';
+    let db = null;
+    let transportUser = null;
+    let cloudAvailable = false;
+
+    let allUsers = [];
+    let allTasks = [];
+    let allPresence = [];
+    let allLogs = [];
+
+    let currentUser = null;
+    let isAdminSession = false;
+    let signupAvatarData = '';
+
+    let userTab = 'tasks';
+    let taskFilter = 'all';
+    let taskSearch = '';
+    let chartMode = '7days';
+    let adminTab = 'overview';
+    let adminLogFilter = 'all';
+
+    let tfCategory = 'Work';
+    let tfPriority = 'medium';
+    let tfRecurring = false;
+    let tfSubtasks = [];
+
+    let lastDeletedTask = null;
+    let toastTimer = null;
+    let heartbeatTimer = null;
+
+    // Focus
+    let focusTotalSecs = 25 * 60;
+    let focusLeftSecs = 25 * 60;
+    let focusTimerId = null;
+    let focusActive = false;
+
+    // Charts
+    let weeklyBarChart = null;
+    let categoryDonutChart = null;
+    let adminChart = null;
+
+    // AI
+    let aiSuggestions = [];
+    let recognition = null;
+    let isListening = false;
+
+    function loadLocal() {
+      try {
+        allUsers = JSON.parse(localStorage.getItem(LS_USERS) || '[]');
+        allTasks = JSON.parse(localStorage.getItem(LS_TASKS) || '[]');
+        allPresence = JSON.parse(localStorage.getItem(LS_PRESENCE) || '[]');
+        allLogs = JSON.parse(localStorage.getItem(LS_LOGS) || '[]');
+      } catch (e) {}
+    }
+
+    function saveLocal() {
+      try {
+        localStorage.setItem(LS_USERS, JSON.stringify(allUsers));
+        localStorage.setItem(LS_TASKS, JSON.stringify(allTasks));
+        localStorage.setItem(LS_PRESENCE, JSON.stringify(allPresence));
+        localStorage.setItem(LS_LOGS, JSON.stringify(allLogs.slice(0, 120)));
+      } catch (e) {}
+    }
+
+    async function initCloud() {
+      loadLocal();
+      try {
+        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+          const app = initializeApp(JSON.parse(__firebase_config));
+          const auth = getAuth(app);
+          db = getFirestore(app);
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            transportUser = (await signInWithCustomToken(auth, __initial_auth_token)).user;
+          } else {
+            transportUser = (await signInAnonymously(auth)).user;
+          }
+          cloudAvailable = !!transportUser;
+        }
+      } catch (err) {
+        cloudAvailable = false;
+      }
+
+      document.getElementById('cloudStatusFooter').textContent = cloudAvailable ? 'Cloud Sync Connected' : 'Local Vault Active';
+      if (cloudAvailable) startCloudListeners();
+      restoreSession();
+    }
+
+    function startCloudListeners() {
+      if (!cloudAvailable || !db || !transportUser) return;
+
+      onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'wi_users'), (snap) => {
+        const arr = [];
+        snap.forEach(d => arr.push({ id: d.id, ...d.data() }));
+        allUsers = arr;
+        saveLocal();
+        if (currentUser && !isAdminSession) {
+          const fresh = allUsers.find(u => u.id === currentUser.id);
+          if (fresh) {
+            if (fresh.suspended) { logout('Account suspended by Administrator'); return; }
+            if (fresh.resetSessionAt && fresh.resetSessionAt > (currentUser.loginAt || 0)) { logout('Session reset by Administrator'); return; }
+            currentUser = { ...currentUser, ...fresh };
+            refreshUserUI();
+          }
+        }
+        if (isAdminSession) renderAdminPortal();
+      }, () => {});
+
+      onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'wi_tasks'), (snap) => {
+        const arr = [];
+        snap.forEach(d => arr.push({ id: d.id, ...d.data() }));
+        allTasks = arr;
+        saveLocal();
+        if (currentUser && !isAdminSession) {
+          renderTasks();
+          updateHeroStats();
+          if (userTab === 'charts') renderCharts();
+        }
+        if (isAdminSession) renderAdminPortal();
+      }, () => {});
+
+      onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'wi_presence'), (snap) => {
+        const arr = [];
+        snap.forEach(d => arr.push({ id: d.id, ...d.data() }));
+        allPresence = arr;
+        saveLocal();
+        if (isAdminSession) renderAdminPortal();
+      }, () => {});
+
+      onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'wi_logs'), (snap) => {
+        const arr = [];
+        snap.forEach(d => arr.push({ id: d.id, ...d.data() }));
+        arr.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+        allLogs = arr;
+        saveLocal();
+        if (isAdminSession) renderAdminPortal();
+      }, () => {});
+    }
+
+    async function writeUser(u) {
+      const i = allUsers.findIndex(x => x.id === u.id);
+      if (i >= 0) allUsers[i] = u; else allUsers.push(u);
+      saveLocal();
+      if (cloudAvailable && db && transportUser) {
+        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'wi_users', u.id), u, { merge: true });
+      }
+    }
+
+    async function writeTask(t) {
+      const i = allTasks.findIndex(x => x.id === t.id);
+      if (i >= 0) allTasks[i] = t; else allTasks.unshift(t);
+      saveLocal();
+      if (cloudAvailable && db && transportUser) {
+        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'wi_tasks', t.id), t, { merge: true });
+      }
+    }
+
+    async function removeTask(id) {
+      allTasks = allTasks.filter(t => t.id !== id);
+      saveLocal();
+      if (cloudAvailable && db && transportUser) {
+        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'wi_tasks', id));
+      }
+    }
+
+    async function recordLog(category, type, email, detail) {
+      const entry = {
+        id: 'log_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        category, // 'auth' | 'security'
+        type,
+        email: email || 'system',
+        detail,
+        timestamp: Date.now()
+      };
+      allLogs.unshift(entry);
+      saveLocal();
+      if (cloudAvailable && db && transportUser) {
+        setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'wi_logs', entry.id), entry).catch(() => {});
+      }
+    }
+
+    async function sendHeartbeat(status = 'online') {
+      if (!currentUser || isAdminSession) return;
+      const p = {
+        id: currentUser.id,
+        username: currentUser.username,
+        email: currentUser.email,
+        status,
+        lastSeen: Date.now()
+      };
+      const i = allPresence.findIndex(x => x.id === p.id);
+      if (i >= 0) allPresence[i] = p; else allPresence.push(p);
+      saveLocal();
+      if (cloudAvailable && db && transportUser) {
+        setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'wi_presence', p.id), p, { merge: true }).catch(() => {});
+      }
+    }
+
+    /* ------------------------------------------------------------------------
+       4. TOAST, SOUND CHIME & MINIMAL MONOCHROME MICRO-DOT BURST
+       ------------------------------------------------------------------------ */
+    function showToast(msg, undo = false) {
+      clearTimeout(toastTimer);
+      document.getElementById('toastText').textContent = msg;
+      document.getElementById('toastUndoBtn').classList.toggle('hidden', !undo);
+      document.getElementById('toastPill').classList.add('show');
+      toastTimer = setTimeout(() => document.getElementById('toastPill').classList.remove('show'), undo ? 4000 : 2400);
+    }
+
+    document.getElementById('toastUndoBtn').addEventListener('click', async () => {
+      if (!lastDeletedTask) return;
+      const restore = lastDeletedTask;
+      lastDeletedTask = null;
+      await writeTask(restore);
+      document.getElementById('toastPill').classList.remove('show');
+      renderTasks();
+      updateHeroStats();
+    });
+
+    let audioCtx = null;
+    function playChime() {
+      if (currentUser && currentUser.soundEnabled === false) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(880, now);
+        osc.frequency.exponentialRampToValueAtTime(1318.5, now + 0.07);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.06, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+        osc.start(now); osc.stop(now + 0.23);
+      } catch (e) {}
+    }
+
+    function vibrateTap(ms = 18) {
+      if (currentUser && currentUser.hapticEnabled === false) return;
+      if (navigator.vibrate) try { navigator.vibrate(ms); } catch (e) {}
+    }
+
+    const pCanvas = document.getElementById('particleCanvas');
+    const pCtx = pCanvas.getContext('2d');
+    let dots = [];
+    let pFrame = null;
+
+    function resizeCanvas() { pCanvas.width = window.innerWidth; pCanvas.height = window.innerHeight; }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function burstPearlDots(x, y) {
+      for (let i = 0; i < 16; i++) {
+        const a = (Math.PI * 2 * i) / 16 + (Math.random() - 0.5) * 0.3;
+        const spd = 1.6 + Math.random() * 2.8;
+        dots.push({ x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd - 0.5, r: 1.5 + Math.random() * 1.6, alpha: 1, decay: 0.032 });
+      }
+      if (!pFrame) animateDots();
+    }
+
+    function animateDots() {
+      pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+      dots = dots.filter(d => d.alpha > 0.02);
+      for (const d of dots) {
+        d.x += d.vx; d.y += d.vy; d.vy += 0.08; d.vx *= 0.96; d.alpha -= d.decay;
+        pCtx.globalAlpha = Math.max(0, d.alpha);
+        pCtx.fillStyle = '#ffffff';
+        pCtx.beginPath(); pCtx.arc(d.x, d.y, d.r, 0, Math.PI * 2); pCtx.fill();
+      }
+      pCtx.globalAlpha = 1;
+      pFrame = dots.length ? requestAnimationFrame(animateDots) : null;
+    }
+
+    /* ------------------------------------------------------------------------
+       5. INITIALIZE ALL 7+ iPHONE SLIDING PILLS
+       ------------------------------------------------------------------------ */
+    let authMode = 'signin';
+    const authModePill = initSlidingPill(document.getElementById('authModePill'), (val) => {
+      authMode = val;
+      const isUp = val === 'signup';
+      document.getElementById('signupAvatarRow').classList.toggle('hidden', !isUp);
+      document.getElementById('signupNameGroup').classList.toggle('hidden', !isUp);
+      document.getElementById('signupStrengthBox').classList.toggle('hidden', !isUp);
+      document.getElementById('genStrongPassBtn').classList.toggle('hidden', !isUp);
+      document.getElementById('openForgotBtn').classList.toggle('hidden', isUp);
+      document.getElementById('authUsername').required = isUp;
+      document.getElementById('authSubmitText').textContent = isUp ? 'Create Account' : 'Sign In';
+      document.getElementById('authBanner').classList.add('hidden');
+    });
+
+    const userBottomNav = initSlidingPill(document.getElementById('userBottomNav'), (val) => {
+      userTab = val;
+      document.querySelectorAll('#userAppShell .view-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById(`uTab-${val}`).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (val === 'charts') { chartsModePill.refresh(); renderCharts(); }
+      if (val === 'focus') { focusModePill.refresh(); populateFocusSelect(); }
+      if (val === 'tasks') taskFilterPill.refresh();
+    });
+
+    const taskFilterPill = initSlidingPill(document.getElementById('taskFilterPill'), (val) => {
+      taskFilter = val;
+      renderTasks();
+    });
+
+    const chartsModePill = initSlidingPill(document.getElementById('chartsModePill'), (val) => {
+      chartMode = val;
+      ['7days', 'categories', 'heatmap'].forEach(k => {
+        document.getElementById(`chartPanel-${k}`).classList.toggle('hidden', k !== val);
+      });
+      renderCharts();
+    });
+
+    const focusModePill = initSlidingPill(document.getElementById('focusModePill'), (val) => {
+      stopFocus();
+      focusTotalSecs = parseInt(val, 10) * 60;
+      focusLeftSecs = focusTotalSecs;
+      document.getElementById('focusStateLabel').textContent = 'Ready';
+      updateFocusDisplay();
+    });
+
+    const taskPriorityPill = initSlidingPill(document.getElementById('taskPriorityPill'), (val) => {
+      tfPriority = val;
+    });
+
+    const adminBottomNav = initSlidingPill(document.getElementById('adminBottomNav'), (val) => {
+      adminTab = val;
+      document.querySelectorAll('#adminPortalShell .view-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById(`aTab-${val}`).classList.add('active');
+      if (val === 'logs') adminLogFilterPill.refresh();
+      renderAdminPortal();
+    });
+
+    const adminLogFilterPill = initSlidingPill(document.getElementById('adminLogFilterPill'), (val) => {
+      adminLogFilter = val;
+      renderAdminLogs();
+    });
+
+    /* ------------------------------------------------------------------------
+       6. STRONG PASSWORD CHECKER, AUTH & FORGOT PASSWORD (NO PIN)
+       ------------------------------------------------------------------------ */
+    function checkPassword(pw) {
+      const c = {
+        len: pw.length >= 8,
+        up: /[A-Z]/.test(pw),
+        low: /[a-z]/.test(pw),
+        num: /[0-9]/.test(pw),
+        sym: /[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?]/.test(pw)
+      };
+      const score = Object.values(c).filter(Boolean).length;
+      return { c, score, strong: score === 5 };
+    }
+
+    function updatePasswordMeter(pw) {
+      const { c, score } = checkPassword(pw);
+      const setChk = (id, met) => {
+        const el = document.getElementById(id);
+        el.classList.toggle('text-white', met);
+        el.querySelector('span').style.background = met ? '#ffffff' : 'rgba(255,255,255,0.25)';
+      };
+      setChk('chkLen', c.len); setChk('chkUp', c.up); setChk('chkLow', c.low); setChk('chkNum', c.num); setChk('chkSym', c.sym);
+      const bars = [1, 2, 3, 4].map(i => document.getElementById(`sBar${i}`));
+      bars.forEach(b => b.className = 'str-bar');
+      const lbl = document.getElementById('authStrengthLabel');
+      if (!pw) { lbl.textContent = 'Weak'; return; }
+      if (score <= 2) { bars[0].classList.add('s1'); lbl.textContent = 'Weak'; }
+      else if (score === 3) { bars[0].classList.add('s2'); bars[1].classList.add('s2'); lbl.textContent = 'Fair'; }
+      else if (score === 4) { bars[0].classList.add('s3'); bars[1].classList.add('s3'); bars[2].classList.add('s3'); lbl.textContent = 'Good'; }
+      else { bars.forEach(b => b.classList.add('s4')); lbl.textContent = 'Strong'; }
+    }
+
+    document.getElementById('authPassword').addEventListener('input', (e) => updatePasswordMeter(e.target.value));
+
+    document.getElementById('genStrongPassBtn').addEventListener('click', () => {
+      const sets = ['ABCDEFGHJKLMNPQRSTUVWXYZ', 'abcdefghijkmnopqrstuvwxyz', '23456789', '!@#$%^&*'];
+      const pick = (s) => { const b = new Uint32Array(1); crypto.getRandomValues(b); return s[b[0] % s.length]; };
+      const all = sets.join('');
+      const arr = sets.map(pick);
+      for (let i = 0; i < 8; i++) arr.push(pick(all));
+      const pw = arr.sort(() => Math.random() - 0.5).join('');
+      const inp = document.getElementById('authPassword');
+      inp.value = pw; inp.type = 'text';
+      updatePasswordMeter(pw);
+      copyTextSafe(pw);
+      showToast('Strong password generated & copied');
+      setTimeout(() => inp.type = 'password', 3500);
+    });
+
+    document.querySelectorAll('.toggle-pw-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const el = document.getElementById(btn.dataset.target);
+        if (el) el.type = el.type === 'password' ? 'text' : 'password';
+      });
+    });
+
+    document.getElementById('signupPhotoInput').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      signupAvatarData = await compressAvatarFile(file);
+      const img = document.getElementById('signupAvatarPreview');
+      img.src = signupAvatarData; img.classList.remove('hidden');
+      document.getElementById('signupAvatarFallback').classList.add('hidden');
+    });
+
+    let lockoutInterval = null;
+    function checkLockout() {
+      const lock = JSON.parse(localStorage.getItem(LS_LOCKOUT) || '{"fails":0,"until":0}');
+      if (lock.until > Date.now()) {
+        const btn = document.getElementById('authSubmitBtn');
+        const banner = document.getElementById('authBanner');
+        btn.disabled = true;
+        clearInterval(lockoutInterval);
+        const tick = () => {
+          const left = Math.ceil((lock.until - Date.now()) / 1000);
+          if (left <= 0) {
+            clearInterval(lockoutInterval);
+            btn.disabled = false;
+            banner.classList.add('hidden');
+            localStorage.setItem(LS_LOCKOUT, JSON.stringify({ fails: 0, until: 0 }));
+          } else {
+            banner.textContent = `Too many failed attempts. Try again in ${left}s.`;
+            banner.classList.remove('hidden');
+          }
+        };
+        tick();
+        lockoutInterval = setInterval(tick, 500);
+        return true;
+      }
+      return false;
+    }
+
+    document.getElementById('authForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (checkLockout()) return;
+
+      const banner = document.getElementById('authBanner');
+      banner.classList.add('hidden');
+      const email = document.getElementById('authEmail').value.trim().toLowerCase();
+      const pw = document.getElementById('authPassword').value;
+
+      // DEDICATED ADMIN LOGIN CHECK
+      if (authMode === 'signin' && email === ADMIN_EMAIL && pw === ADMIN_PASS) {
+        localStorage.setItem(LS_LOCKOUT, JSON.stringify({ fails: 0, until: 0 }));
+        await recordLog('auth', 'ADMIN_LOGIN', email, 'Admin portal accessed');
+        enterAdminPortal();
+        return;
+      }
+
+      if (authMode === 'signup') {
+        const username = document.getElementById('authUsername').value.trim();
+        if (!username) { banner.textContent = 'Please enter a username.'; banner.classList.remove('hidden'); return; }
+        if (email === ADMIN_EMAIL) { banner.textContent = 'This email is reserved.'; banner.classList.remove('hidden'); return; }
+        if (!checkPassword(pw).strong) { banner.textContent = 'Password must meet all 5 strength rules.'; banner.classList.remove('hidden'); return; }
+        if (allUsers.some(u => u.email === email)) { banner.textContent = 'Account already exists. Please Sign In.'; banner.classList.remove('hidden'); return; }
+
+        const salt = generateSalt();
+        const passwordHash = await hashStr(pw, salt);
+        const uid = 'u_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+        const user = {
+          id: uid,
+          username,
+          email,
+          avatar: signupAvatarData || '',
+          salt,
+          passwordHash,
+          dailyGoal: 5,
+          focusMinutes: 0,
+          streak: 1,
+          soundEnabled: true,
+          hapticEnabled: true,
+          suspended: false,
+          history14: [0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          createdAt: Date.now(),
+          lastLoginAt: Date.now()
+        };
+        await writeUser(user);
+        await recordLog('auth', 'SIGN_UP', email, `New user registered (${username})`);
+        await writeTask({
+          id: 't_' + Date.now(),
+          userId: uid,
+          title: 'Welcome to Work It',
+          note: 'Tap the checkbox to experience the minimal glass shimmer, or expand subtasks below.',
+          category: 'Work',
+          priority: 'high',
+          due: 'Today',
+          recurring: false,
+          subtasks: [{ id: 's1', text: 'Try the iPhone sliding pills', done: false }, { id: 's2', text: 'Test the Voice AI Mic agent', done: false }],
+          completed: false,
+          createdAt: Date.now()
+        });
+        signupAvatarData = '';
+        enterUserApp(user);
+        showToast(`Welcome, ${username}`);
+      } else {
+        const user = allUsers.find(u => u.email === email);
+        let ok = false;
+        if (user) {
+          if (user.suspended) { banner.textContent = 'This account is suspended.'; banner.classList.remove('hidden'); return; }
+          ok = (await hashStr(pw, user.salt)) === user.passwordHash;
+        }
+        if (!ok) {
+          const lock = JSON.parse(localStorage.getItem(LS_LOCKOUT) || '{"fails":0,"until":0}');
+          lock.fails += 1;
+          await recordLog('security', 'FAILED_LOGIN', email, `Failed sign-in (${lock.fails}/5)`);
+          if (lock.fails >= 5) {
+            lock.until = Date.now() + 30000;
+            localStorage.setItem(LS_LOCKOUT, JSON.stringify(lock));
+            await recordLog('security', 'LOCKOUT', email, '30s brute-force lockout triggered');
+            checkLockout();
+          } else {
+            localStorage.setItem(LS_LOCKOUT, JSON.stringify(lock));
+            banner.textContent = `Invalid credentials (${5 - lock.fails} attempts left).`;
+            banner.classList.remove('hidden');
+          }
+          return;
+        }
+        localStorage.setItem(LS_LOCKOUT, JSON.stringify({ fails: 0, until: 0 }));
+        user.lastLoginAt = Date.now();
+        await writeUser(user);
+        await recordLog('auth', 'SIGN_IN', email, `Signed in (${user.username})`);
+        enterUserApp(user);
+      }
+    });
+
+    // Forgot Password Sheet (Email + Username Verification — NO PIN)
+    const forgotSheet = document.getElementById('forgotSheet');
+    document.getElementById('openForgotBtn').addEventListener('click', () => {
+      document.getElementById('forgotForm').reset();
+      document.getElementById('forgotBanner').classList.add('hidden');
+      forgotSheet.classList.add('open');
+    });
+    document.getElementById('closeForgotSheet').addEventListener('click', () => forgotSheet.classList.remove('open'));
+    forgotSheet.addEventListener('click', (e) => { if (e.target === forgotSheet) forgotSheet.classList.remove('open'); });
+
+    document.getElementById('forgotForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fb = document.getElementById('forgotBanner');
+      fb.classList.add('hidden');
+      const email = document.getElementById('fpEmail').value.trim().toLowerCase();
+      const uname = document.getElementById('fpUsername').value.trim().toLowerCase();
+      const newPw = document.getElementById('fpNewPass').value;
+
+      const user = allUsers.find(u => u.email === email && (u.username || '').toLowerCase() === uname);
+      if (!user) { fb.textContent = 'No matching email & username found.'; fb.classList.remove('hidden'); return; }
+      if (!checkPassword(newPw).strong) { fb.textContent = 'New password must be 8+ chars with upper, lower, number & symbol.'; fb.classList.remove('hidden'); return; }
+
+      const newSalt = generateSalt();
+      user.salt = newSalt;
+      user.passwordHash = await hashStr(newPw, newSalt);
+      await writeUser(user);
+      await recordLog('security', 'PASSWORD_RESET', email, 'Password reset via email & username verification');
+      forgotSheet.classList.remove('open');
+      showToast('Password updated! Please sign in.');
+    });
+
+    /* ------------------------------------------------------------------------
+       7. SESSION ROUTING: USER APP VS DEDICATED ADMIN PORTAL
+       ------------------------------------------------------------------------ */
+    function enterUserApp(user) {
+      isAdminSession = false;
+      currentUser = { ...user, loginAt: Date.now() };
+      localStorage.setItem(LS_SESSION, JSON.stringify({ role: 'user', id: user.id, loginAt: currentUser.loginAt }));
+
+      document.getElementById('authScreen').classList.add('hidden');
+      document.getElementById('adminPortalShell').classList.add('hidden');
+      document.getElementById('userAppShell').classList.remove('hidden');
+
+      refreshUserUI();
+      renderTasks();
+      updateHeroStats();
+      userBottomNav.setValue('tasks', true);
+      taskFilterPill.refresh();
+
+      clearInterval(heartbeatTimer);
+      sendHeartbeat('online');
+      heartbeatTimer = setInterval(() => sendHeartbeat('online'), 15000);
+    }
+
+    function enterAdminPortal() {
+      isAdminSession = true;
+      currentUser = { email: ADMIN_EMAIL, role: 'admin' };
+      localStorage.setItem(LS_SESSION, JSON.stringify({ role: 'admin', email: ADMIN_EMAIL }));
+
+      document.getElementById('authScreen').classList.add('hidden');
+      document.getElementById('userAppShell').classList.add('hidden');
+      document.getElementById('adminPortalShell').classList.remove('hidden');
+
+      adminBottomNav.setValue('overview', true);
+      renderAdminPortal();
+    }
+
+    function restoreSession() {
+      try {
+        const s = JSON.parse(localStorage.getItem(LS_SESSION) || 'null');
+        if (!s) return;
+        if (s.role === 'admin' && s.email === ADMIN_EMAIL) { enterAdminPortal(); return; }
+        if (s.role === 'user' && s.id) {
+          const found = allUsers.find(u => u.id === s.id);
+          if (found && !found.suspended) enterUserApp(found);
+        }
+      } catch (e) {}
+    }
+
+    async function logout(msg = 'Signed out') {
+      if (currentUser && !isAdminSession) await sendHeartbeat('offline');
+      clearInterval(heartbeatTimer);
+      currentUser = null;
+      isAdminSession = false;
+      localStorage.removeItem(LS_SESSION);
+      document.body.classList.remove('privacy-blur');
+      document.getElementById('userAppShell').classList.add('hidden');
+      document.getElementById('adminPortalShell').classList.add('hidden');
+      document.getElementById('authScreen').classList.remove('hidden');
+      document.getElementById('authForm').reset();
+      authModePill.setValue('signin', true);
+      showToast(msg);
+    }
+
+    document.getElementById('userSignOutBtn').addEventListener('click', () => logout('Signed out'));
+    document.getElementById('adminSignOutBtn').addEventListener('click', () => logout('Admin signed out'));
+    window.addEventListener('beforeunload', () => { if (currentUser && !isAdminSession) sendHeartbeat('offline'); });
+
+    /* ------------------------------------------------------------------------
+       8. USER PROFILE, AVATAR UPLOAD & PRESETS
+       ------------------------------------------------------------------------ */
+    function setAvatarElement(imgEl, initEl, user) {
+      const initials = (user.username || 'WI').split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2);
+      initEl.textContent = initials;
+      if (user.avatar) {
+        imgEl.src = user.avatar;
+        imgEl.classList.remove('hidden');
+        initEl.classList.add('hidden');
+      } else {
+        imgEl.classList.add('hidden');
+        initEl.classList.remove('hidden');
+      }
+    }
+
+    function refreshUserUI() {
+      if (!currentUser || isAdminSession) return;
+      document.getElementById('headerUsername').textContent = currentUser.username || 'User';
+      document.getElementById('profileDisplayEmail').textContent = currentUser.email || '';
+      document.getElementById('profileNameInput').value = currentUser.username || '';
+      document.getElementById('dailyGoalVal').textContent = currentUser.dailyGoal || 5;
+      document.getElementById('focusLoggedTotal').textContent = currentUser.focusMinutes || 0;
+      document.getElementById('swSound').classList.toggle('on', currentUser.soundEnabled !== false);
+      document.getElementById('swHaptic').classList.toggle('on', currentUser.hapticEnabled !== false);
+      setAvatarElement(document.getElementById('headerAvatarImg'), document.getElementById('headerAvatarInitials'), currentUser);
+      setAvatarElement(document.getElementById('profileAvatarImg'), document.getElementById('profileAvatarInitials'), currentUser);
+    }
+
+    const photoSheet = document.getElementById('photoSheet');
+    const openPhoto = () => photoSheet.classList.add('open');
+    document.getElementById('openPhotoSheetBtn').addEventListener('click', openPhoto);
+    document.getElementById('changePhotoTextBtn').addEventListener('click', openPhoto);
+    document.getElementById('headerAvatarBtn').addEventListener('click', () => userBottomNav.setValue('profile', true));
+    document.getElementById('closePhotoSheet').addEventListener('click', () => photoSheet.classList.remove('open'));
+    photoSheet.addEventListener('click', (e) => { if (e.target === photoSheet) photoSheet.classList.remove('open'); });
+
+    document.getElementById('avatarPresetsGrid').innerHTML = AVATAR_PRESETS.map((src, i) => `
+      <button type="button" data-preset="${i}" class="preset-avatar-btn aspect-square rounded-2xl overflow-hidden border border-white/15 hover:border-white/50 tactile">
+        <img src="${src}" class="w-full h-full object-cover" alt="Preset ${i + 1}" />
+      </button>
+    `).join('');
+
+    document.querySelectorAll('.preset-avatar-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        if (!currentUser) return;
+        currentUser.avatar = AVATAR_PRESETS[parseInt(btn.dataset.preset, 10)];
+        await writeUser(currentUser);
+        refreshUserUI();
+        photoSheet.classList.remove('open');
+        showToast('Profile picture updated');
+      });
+    });
+
+    document.getElementById('profilePhotoUpload').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file || !currentUser) return;
+      currentUser.avatar = await compressAvatarFile(file);
+      await writeUser(currentUser);
+      refreshUserUI();
+      photoSheet.classList.remove('open');
+      showToast('Profile picture uploaded');
+    });
+
+    document.getElementById('removePhotoBtn').addEventListener('click', async () => {
+      if (!currentUser) return;
+      currentUser.avatar = '';
+      await writeUser(currentUser);
+      refreshUserUI();
+      photoSheet.classList.remove('open');
+      showToast('Reverted to initials');
+    });
+
+    document.getElementById('saveProfileNameBtn').addEventListener('click', async () => {
+      const val = document.getElementById('profileNameInput').value.trim();
+      if (!val || !currentUser) return;
+      currentUser.username = val;
+      await writeUser(currentUser);
+      refreshUserUI();
+      showToast('Username saved');
+    });
+
+    document.getElementById('goalMinusBtn').addEventListener('click', async () => {
+      if (!currentUser) return;
+      currentUser.dailyGoal = Math.max(1, (currentUser.dailyGoal || 5) - 1);
+      await writeUser(currentUser);
+      refreshUserUI();
+    });
+    document.getElementById('goalPlusBtn').addEventListener('click', async () => {
+      if (!currentUser) return;
+      currentUser.dailyGoal = Math.min(30, (currentUser.dailyGoal || 5) + 1);
+      await writeUser(currentUser);
+      refreshUserUI();
+    });
+
+    document.getElementById('swSound').addEventListener('click', async () => {
+      if (!currentUser) return;
+      currentUser.soundEnabled = currentUser.soundEnabled === false;
+      await writeUser(currentUser);
+      refreshUserUI();
+      if (currentUser.soundEnabled) playChime();
+    });
+
+    document.getElementById('swHaptic').addEventListener('click', async () => {
+      if (!currentUser) return;
+      currentUser.hapticEnabled = currentUser.hapticEnabled === false;
+      await writeUser(currentUser);
+      refreshUserUI();
+      if (currentUser.hapticEnabled) vibrateTap(15);
+    });
+
+    function togglePrivacyBlur() {
+      const on = document.body.classList.toggle('privacy-blur');
+      document.getElementById('swPrivacy').classList.toggle('on', on);
+      showToast(on ? 'Privacy Blur on' : 'Privacy Blur off');
+    }
+    document.getElementById('privacyBlurBtn').addEventListener('click', togglePrivacyBlur);
+    document.getElementById('swPrivacy').addEventListener('click', togglePrivacyBlur);
+
+    document.getElementById('exportBackupBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify({ app: 'Work It', user: currentUser?.username, tasks: getMyTasks() }, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = `workit-backup-${Date.now()}.json`; a.click();
+      URL.revokeObjectURL(url);
+      showToast('JSON backup downloaded');
+    });
+
+    /* ------------------------------------------------------------------------
+       9. TASKS, SUBTASKS & ADD/EDIT SHEET
+       ------------------------------------------------------------------------ */
+    function getMyTasks() {
+      if (!currentUser) return [];
+      return allTasks.filter(t => t.userId === currentUser.id).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    }
+
+    function updateHeroStats() {
+      const list = getMyTasks();
+      const total = list.length;
+      const done = list.filter(t => t.completed).length;
+      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+      document.getElementById('heroDone').textContent = done;
+      document.getElementById('heroTotal').textContent = total;
+      document.getElementById('heroPct').textContent = `${pct}%`;
+      document.getElementById('heroStreak').textContent = currentUser?.streak || 1;
+      document.getElementById('heroBar').style.width = `${pct}%`;
+      const circ = 2 * Math.PI * 26;
+      document.getElementById('heroRing').style.strokeDashoffset = circ - (pct / 100) * circ;
+      if (currentUser && Array.isArray(currentUser.history14)) {
+        currentUser.history14[currentUser.history14.length - 1] = done;
+      }
+    }
+
+    function renderTasks() {
+      const list = getMyTasks().filter(t => {
+        if (taskFilter === 'active' && t.completed) return false;
+        if (taskFilter === 'done' && !t.completed) return false;
+        if (taskFilter === 'high' && t.priority !== 'high') return false;
+        if (taskSearch) {
+          const q = taskSearch.toLowerCase();
+          return (t.title || '').toLowerCase().includes(q) || (t.note || '').toLowerCase().includes(q) || (t.category || '').toLowerCase().includes(q);
+        }
+        return true;
+      });
+
+      const container = document.getElementById('taskListContainer');
+      const empty = document.getElementById('taskEmptyState');
+      container.innerHTML = '';
+      if (!list.length) { empty.classList.remove('hidden'); return; }
+      empty.classList.add('hidden');
+
+      list.forEach(task => {
+        const subs = Array.isArray(task.subtasks) ? task.subtasks : [];
+        const subDone = subs.filter(s => s.done).length;
+        const prioDot = task.priority === 'high' ? 'bg-white' : (task.priority === 'medium' ? 'bg-white/55' : 'bg-white/25');
+
+        const card = document.createElement('div');
+        card.className = `task-card glass-card glass-card-interactive p-4 ${task.completed ? 'is-done' : ''}`;
+        card.innerHTML = `
+          <div class="flex items-start gap-3">
+            <button class="task-check-btn mt-0.5 ${task.completed ? 'checked' : ''}" aria-label="Complete task">
+              <svg class="w-3.5 h-3.5 text-[#070709]" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
+                <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <div class="flex-1 min-w-0 sensitive-text">
+              <div class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full ${prioDot} shrink-0"></span>
+                <h3 class="task-title-text font-display text-[14px] font-semibold text-white truncate">${escapeHtml(task.title)}</h3>
+              </div>
+              ${task.note ? `<p class="text-xs text-white/45 mt-1 line-clamp-2">${escapeHtml(task.note)}</p>` : ''}
+              <div class="flex items-center flex-wrap gap-1.5 mt-2.5">
+                <span class="px-2.5 py-0.5 rounded-[10px] bg-white/10 border border-white/10 text-[10px] font-semibold text-white/80">${escapeHtml(task.category || 'Work')}</span>
+                ${task.due ? `<span class="text-[10.5px] text-white/45">${escapeHtml(task.due)}</span>` : ''}
+                ${task.recurring ? `<span class="px-2 py-0.5 rounded-[10px] bg-white/5 border border-white/10 text-[9.5px] font-medium text-white/65">Daily</span>` : ''}
+                ${subs.length ? `<button class="toggle-sub-btn px-2 py-0.5 rounded-[10px] bg-white/5 border border-white/10 text-[10px] font-semibold text-white/75 tabular-nums">${subDone}/${subs.length} steps</button>` : ''}
+              </div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button class="edit-t-btn glass-pill-btn w-7 h-7 flex items-center justify-center text-white/50 hover:text-white" aria-label="Edit">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+              </button>
+              <button class="del-t-btn glass-pill-btn w-7 h-7 flex items-center justify-center text-white/45 hover:text-white" aria-label="Delete">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </div>
+          ${subs.length ? `
+            <div class="subtasks-drawer hidden mt-3 pt-3 border-t border-white/10 space-y-2 pl-9">
+              ${subs.map((s, si) => `
+                <label class="flex items-center gap-2.5 text-xs cursor-pointer">
+                  <input type="checkbox" data-si="${si}" class="sub-cb accent-white w-3.5 h-3.5 rounded" ${s.done ? 'checked' : ''} />
+                  <span class="${s.done ? 'line-through text-white/35' : 'text-white/80'}">${escapeHtml(s.text)}</span>
+                </label>
+              `).join('')}
+            </div>
+          ` : ''}
+        `;
+
+        const cb = card.querySelector('.task-check-btn');
+        cb.addEventListener('click', async () => {
+          task.completed = !task.completed;
+          cb.classList.toggle('checked', task.completed);
+          card.classList.toggle('is-done', task.completed);
+          if (task.completed) {
+            card.classList.remove('shimmer-run'); void card.offsetWidth; card.classList.add('shimmer-run');
+            const r = cb.getBoundingClientRect();
+            burstPearlDots(r.left + r.width / 2, r.top + r.height / 2);
+            playChime();
+            vibrateTap(18);
+          }
+          updateHeroStats();
+          await writeTask(task);
+          if (currentUser) await writeUser(currentUser);
+        });
+
+        const toggleSub = card.querySelector('.toggle-sub-btn');
+        if (toggleSub) {
+          toggleSub.addEventListener('click', () => card.querySelector('.subtasks-drawer').classList.toggle('hidden'));
+        }
+        card.querySelectorAll('.sub-cb').forEach(scb => {
+          scb.addEventListener('change', async (e) => {
+            task.subtasks[parseInt(e.target.dataset.si, 10)].done = e.target.checked;
+            await writeTask(task);
+            renderTasks();
+          });
+        });
+
+        card.querySelector('.edit-t-btn').addEventListener('click', () => openTaskSheet(task));
+        card.querySelector('.del-t-btn').addEventListener('click', async () => {
+          lastDeletedTask = { ...task };
+          await removeTask(task.id);
+          renderTasks();
+          updateHeroStats();
+          showToast('Task deleted', true);
+        });
+
+        container.appendChild(card);
+      });
+    }
+
+    document.getElementById('taskSearchInput').addEventListener('input', (e) => {
+      taskSearch = e.target.value.trim();
+      document.getElementById('clearTaskSearch').classList.toggle('hidden', !taskSearch);
+      renderTasks();
+    });
+    document.getElementById('clearTaskSearch').addEventListener('click', () => {
+      document.getElementById('taskSearchInput').value = '';
+      taskSearch = '';
+      document.getElementById('clearTaskSearch').classList.add('hidden');
+      renderTasks();
+    });
+
+    // Task Sheet
+    const taskSheet = document.getElementById('taskSheet');
+    function renderTfCategories() {
+      document.querySelectorAll('.tf-cat-btn').forEach(b => {
+        const on = b.dataset.cat === tfCategory;
+        b.style.background = on ? '#ffffff' : '';
+        b.style.color = on ? '#070709' : 'rgba(255,255,255,0.6)';
+      });
+    }
+    document.querySelectorAll('.tf-cat-btn').forEach(b => b.addEventListener('click', () => { tfCategory = b.dataset.cat; renderTfCategories(); }));
+
+    document.getElementById('tfRecurringSwitch').addEventListener('click', () => {
+      tfRecurring = !tfRecurring;
+      document.getElementById('tfRecurringSwitch').classList.toggle('on', tfRecurring);
+    });
+
+    function renderTfSubtasks() {
+      document.getElementById('tfSubtaskList').innerHTML = tfSubtasks.map((s, i) => `
+        <div class="glass-nested px-3 py-1.5 flex items-center justify-between text-xs">
+          <span class="text-white/80 truncate">${escapeHtml(s.text)}</span>
+          <button type="button" data-i="${i}" class="rm-sub-btn text-white/45 hover:text-white ml-2">✕</button>
+        </div>
+      `).join('');
+      document.querySelectorAll('.rm-sub-btn').forEach(b => b.addEventListener('click', () => {
+        tfSubtasks.splice(parseInt(b.dataset.i, 10), 1);
+        renderTfSubtasks();
+      }));
+    }
+
+    document.getElementById('tfAddSubtaskBtn').addEventListener('click', () => {
+      const inp = document.getElementById('tfSubtaskInput');
+      const txt = inp.value.trim();
+      if (!txt) return;
+      tfSubtasks.push({ id: 's_' + Date.now(), text: txt, done: false });
+      inp.value = '';
+      renderTfSubtasks();
+    });
+
+    function openTaskSheet(task = null) {
+      if (task) {
+        document.getElementById('taskSheetHeading').textContent = 'Edit Task';
+        document.getElementById('editTaskId').value = task.id;
+        document.getElementById('tfTitle').value = task.title;
+        document.getElementById('tfNote').value = task.note || '';
+        document.getElementById('tfDue').value = task.due || '';
+        tfCategory = task.category || 'Work';
+        tfPriority = task.priority || 'medium';
+        tfRecurring = !!task.recurring;
+        tfSubtasks = Array.isArray(task.subtasks) ? task.subtasks.map(s => ({ ...s })) : [];
+      } else {
+        document.getElementById('taskSheetHeading').textContent = 'New Task';
+        document.getElementById('editTaskId').value = '';
+        document.getElementById('taskForm').reset();
+        document.getElementById('tfDue').value = 'Today';
+        tfCategory = 'Work';
+        tfPriority = 'medium';
+        tfRecurring = false;
+        tfSubtasks = [];
+      }
+      renderTfCategories();
+      renderTfSubtasks();
+      document.getElementById('tfRecurringSwitch').classList.toggle('on', tfRecurring);
+      taskSheet.classList.add('open');
+      setTimeout(() => taskPriorityPill.setValue(tfPriority), 60);
+    }
+
+    document.getElementById('quickAddBtn').addEventListener('click', () => openTaskSheet());
+    document.getElementById('closeTaskSheet').addEventListener('click', () => taskSheet.classList.remove('open'));
+    taskSheet.addEventListener('click', (e) => { if (e.target === taskSheet) taskSheet.classList.remove('open'); });
+
+    document.getElementById('taskForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+      const title = document.getElementById('tfTitle').value.trim();
+      if (!title) return;
+      const editId = document.getElementById('editTaskId').value;
+      const existing = allTasks.find(t => t.id === editId);
+      await writeTask({
+        id: existing ? existing.id : 't_' + Date.now(),
+        userId: currentUser.id,
+        title,
+        note: document.getElementById('tfNote').value.trim(),
+        category: tfCategory,
+        priority: tfPriority,
+        due: document.getElementById('tfDue').value.trim(),
+        recurring: tfRecurring,
+        subtasks: tfSubtasks,
+        completed: existing ? existing.completed : false,
+        createdAt: existing ? existing.createdAt : Date.now()
+      });
+      taskSheet.classList.remove('open');
+      renderTasks();
+      updateHeroStats();
+      playChime();
+      showToast(existing ? 'Task updated' : 'Task created');
+    });
+
+    /* ------------------------------------------------------------------------
+       10. CHARTS & FOCUS TIMER
+       ------------------------------------------------------------------------ */
+    function renderCharts() {
+      const list = getMyTasks();
+      const done = list.filter(t => t.completed).length;
+      const rate = list.length ? Math.round((done / list.length) * 100) : 0;
+      const hist = currentUser?.history14 || [0,0,0,0,0,0,0,0,0,0,0,0,0,done];
+      const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Today'];
+      const last7 = hist.slice(-7);
+      const maxVal = Math.max(...last7);
+      const bestIdx = last7.indexOf(maxVal);
+
+      document.getElementById('insBestDay').textContent = maxVal > 0 ? days[bestIdx] : 'Today';
+      document.getElementById('insAvgRate').textContent = `${rate}%`;
+      document.getElementById('insFocusMins').textContent = `${currentUser?.focusMinutes || 0}m`;
+
+      if (chartMode === '7days') {
+        const ctx = document.getElementById('weeklyBarCanvas').getContext('2d');
+        if (weeklyBarChart) weeklyBarChart.destroy();
+        weeklyBarChart = new Chart(ctx, {
+          type: 'bar',
+          data: { labels: days, datasets: [{ data: last7, backgroundColor: 'rgba(255,255,255,0.88)', borderRadius: 8, barThickness: 16 }] },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              x: { grid: { display: false }, ticks: { color: 'rgba(255,255,255,0.45)', font: { family: 'Inter', size: 10 } } },
+              y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.06)' }, ticks: { stepSize: 1, color: 'rgba(255,255,255,0.35)', font: { family: 'Inter', size: 10 } } }
+            }
+          }
+        });
+      } else if (chartMode === 'categories') {
+        const cats = ['Work', 'Study', 'Personal', 'Urgent', 'Health'];
+        const counts = cats.map(c => list.filter(t => t.category === c).length);
+        const shades = ['#ffffff', '#d4d4d8', '#a1a1aa', '#71717a', '#3f3f46'];
+        const ctx = document.getElementById('categoryDonutCanvas').getContext('2d');
+        if (categoryDonutChart) categoryDonutChart.destroy();
+        categoryDonutChart = new Chart(ctx, {
+          type: 'doughnut',
+          data: { labels: cats, datasets: [{ data: counts.some(v => v > 0) ? counts : [1,0,0,0,0], backgroundColor: shades, borderColor: '#070709', borderWidth: 3 }] },
+          options: { responsive: true, maintainAspectRatio: false, cutout: '72%', plugins: { legend: { display: false } } }
+        });
+        document.getElementById('categoryLegendList').innerHTML = cats.map((c, i) => `
+          <div class="flex items-center justify-between text-xs">
+            <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full" style="background:${shades[i]}"></span><span class="text-white/75">${c}</span></div>
+            <span class="font-brand font-bold text-white tabular-nums">${counts[i]}</span>
+          </div>
+        `).join('');
+      } else {
+        const mx = Math.max(...hist, 4);
+        document.getElementById('heatmapContainer').innerHTML = hist.map((v, i) => {
+          const a = v === 0 ? 0.05 : 0.18 + (v / mx) * 0.82;
+          return `<div class="aspect-square rounded-[10px] flex items-center justify-center font-brand text-[10px] font-bold tabular-nums" style="background:rgba(255,255,255,${a.toFixed(2)});color:${a > 0.55 ? '#070709' : 'rgba(255,255,255,0.65)'};border:1px solid ${i === hist.length - 1 ? 'rgba(255,255,255,0.8)' : 'rgba(255,255,255,0.08)'}">${v}</div>`;
+        }).join('');
+      }
+    }
+
+    // Focus Timer
+    const focusCirc = 2 * Math.PI * 88;
+    function updateFocusDisplay() {
+      const m = Math.floor(focusLeftSecs / 60);
+      const s = focusLeftSecs % 60;
+      document.getElementById('focusTimeDisplay').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      document.getElementById('focusSvgRing').style.strokeDashoffset = focusCirc * (1 - focusLeftSecs / focusTotalSecs);
+    }
+
+    function stopFocus() {
+      clearInterval(focusTimerId);
+      focusActive = false;
+      document.getElementById('focusToggleText').textContent = 'Start Session';
+    }
+
+    document.getElementById('focusToggleBtn').addEventListener('click', () => {
+      if (focusActive) { stopFocus(); document.getElementById('focusStateLabel').textContent = 'Paused'; }
+      else {
+        focusActive = true;
+        document.getElementById('focusToggleText').textContent = 'Pause';
+        document.getElementById('focusStateLabel').textContent = 'Focusing';
+        focusTimerId = setInterval(async () => {
+          if (focusLeftSecs > 0) { focusLeftSecs--; updateFocusDisplay(); }
+          else {
+            stopFocus();
+            document.getElementById('focusStateLabel').textContent = 'Done';
+            const mins = Math.round(focusTotalSecs / 60);
+            if (currentUser) {
+              currentUser.focusMinutes = (currentUser.focusMinutes || 0) + mins;
+              await writeUser(currentUser);
+              refreshUserUI();
+            }
+            playChime(); vibrateTap(25);
+            showToast(`+${mins}m focus logged`);
+          }
+        }, 1000);
+      }
+    });
+
+    document.getElementById('focusResetBtn').addEventListener('click', () => {
+      stopFocus(); focusLeftSecs = focusTotalSecs;
+      document.getElementById('focusStateLabel').textContent = 'Ready';
+      updateFocusDisplay();
+    });
+
+    function populateFocusSelect() {
+      const sel = document.getElementById('focusTaskSelect');
+      const prev = sel.value;
+      sel.innerHTML = `<option value="" class="bg-[#0e0e12]">No task linked</option>` +
+        getMyTasks().filter(t => !t.completed).map(t => `<option value="${t.id}" class="bg-[#0e0e12]">${escapeHtml(t.title)}</option>`).join('');
+      sel.value = prev;
+    }
+
+    /* ------------------------------------------------------------------------
+       11. VOICE AI GOAL AGENT (GEMINI + SMART OFFLINE FALLBACK)
+       ------------------------------------------------------------------------ */
+    const aiSheet = document.getElementById('aiSheet');
+    document.getElementById('openAiSheetBtn').addEventListener('click', () => aiSheet.classList.add('open'));
+    document.getElementById('closeAiSheet').addEventListener('click', () => { stopVoice(); aiSheet.classList.remove('open'); });
+    aiSheet.addEventListener('click', (e) => { if (e.target === aiSheet) { stopVoice(); aiSheet.classList.remove('open'); } });
+
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    function stopVoice() {
+      if (recognition && isListening) try { recognition.stop(); } catch (e) {}
+      isListening = false;
+      document.getElementById('aiWave').classList.remove('listening');
+      document.getElementById('aiMicLabel').textContent = 'Tap mic to speak';
+    }
+
+    document.getElementById('aiMicBtn').addEventListener('click', () => {
+      if (!SpeechRec) { document.getElementById('aiMicLabel').textContent = 'Mic unsupported — type below'; return; }
+      if (isListening) { stopVoice(); return; }
+      try {
+        recognition = new SpeechRec();
+        recognition.lang = 'en-US';
+        recognition.interimResults = true;
+        recognition.onstart = () => { isListening = true; document.getElementById('aiWave').classList.add('listening'); document.getElementById('aiMicLabel').textContent = 'Listening...'; };
+        recognition.onresult = (ev) => {
+          let txt = '';
+          for (let i = 0; i < ev.results.length; i++) txt += ev.results[i][0].transcript;
+          document.getElementById('aiGoalTextarea').value = txt;
+        };
+        recognition.onerror = () => stopVoice();
+        recognition.onend = () => stopVoice();
+        recognition.start();
+      } catch (e) { stopVoice(); }
+    });
+
+    async function breakdownGoal(goal) {
+      const apiKey = "";
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+      const payload = {
+        contents: [{ parts: [{ text: `Break this goal into 4-5 actionable tasks: "${goal}". Return JSON array with title, note, category (Work|Study|Personal|Urgent|Health), priority (high|medium|low), due.` }] }],
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: "ARRAY",
+            items: {
+              type: "OBJECT",
+              properties: { title: { type: "STRING" }, note: { type: "STRING" }, category: { type: "STRING" }, priority: { type: "STRING" }, due: { type: "STRING" } },
+              required: ["title", "category", "priority", "due"]
+            }
+          }
+        }
+      };
+      try {
+        const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        if (!res.ok) throw new Error('API');
+        const data = await res.json();
+        return JSON.parse(data.candidates[0].content.parts[0].text);
+      } catch (e) {
+        return [
+          { title: `Define scope for: ${goal.slice(0, 32)}`, note: 'Outline key deliverables and timeline', category: 'Work', priority: 'high', due: 'Today' },
+          { title: 'Research & gather required resources', note: 'Collect references and tools', category: 'Work', priority: 'medium', due: 'Today' },
+          { title: 'Execute core milestone 1', note: 'Focus block for primary progress', category: 'Work', priority: 'high', due: 'Tomorrow' },
+          { title: 'Review, refine & finalize', note: 'Quality check before completion', category: 'Personal', priority: 'medium', due: 'This Week' }
+        ];
+      }
+    }
+
+    document.getElementById('aiGenerateBtn').addEventListener('click', async () => {
+      const goal = document.getElementById('aiGoalTextarea').value.trim();
+      if (!goal) return showToast('Describe a goal first');
+      stopVoice();
+      const btn = document.getElementById('aiGenerateBtn');
+      btn.disabled = true;
+      document.getElementById('aiGenText').textContent = 'Planning...';
+      aiSuggestions = (await breakdownGoal(goal)).map(x => ({ ...x, selected: true }));
+      document.getElementById('aiPreviewList').innerHTML = aiSuggestions.map((t, i) => `
+        <div class="glass-nested p-3 flex items-start gap-2.5">
+          <input type="checkbox" data-i="${i}" class="ai-cb accent-white mt-0.5 w-4 h-4" checked />
+          <div class="flex-1 min-w-0">
+            <input type="text" data-i="${i}" value="${escapeHtml(t.title)}" class="ai-ti w-full bg-transparent text-xs font-semibold text-white focus:outline-none" />
+            <p class="text-[10px] text-white/45 mt-1">${escapeHtml(t.category)} • ${escapeHtml(t.priority)} • ${escapeHtml(t.due)}</p>
+          </div>
+        </div>
+      `).join('');
+      document.querySelectorAll('.ai-cb').forEach(c => c.addEventListener('change', e => aiSuggestions[e.target.dataset.i].selected = e.target.checked));
+      document.querySelectorAll('.ai-ti').forEach(inp => inp.addEventListener('input', e => aiSuggestions[e.target.dataset.i].title = e.target.value));
+      document.getElementById('aiResultsBox').classList.remove('hidden');
+      btn.disabled = false;
+      document.getElementById('aiGenText').textContent = 'Generate Action Plan';
+    });
+
+    document.getElementById('aiAddAllBtn').addEventListener('click', async () => {
+      if (!currentUser) return;
+      const chosen = aiSuggestions.filter(t => t.selected && t.title.trim());
+      for (let i = 0; i < chosen.length; i++) {
+        const it = chosen[i];
+        await writeTask({
+          id: 't_ai_' + Date.now() + '_' + i,
+          userId: currentUser.id,
+          title: it.title.trim(),
+          note: it.note || '',
+          category: ['Work','Study','Personal','Urgent','Health'].includes(it.category) ? it.category : 'Work',
+          priority: ['high','medium','low'].includes((it.priority || '').toLowerCase()) ? it.priority.toLowerCase() : 'medium',
+          due: it.due || 'Today',
+          recurring: false,
+          subtasks: [],
+          completed: false,
+          createdAt: Date.now() + i
+        });
+      }
+      aiSheet.classList.remove('open');
+      document.getElementById('aiResultsBox').classList.add('hidden');
+      document.getElementById('aiGoalTextarea').value = '';
+      renderTasks(); updateHeroStats(); playChime();
+      showToast(`Added ${chosen.length} tasks`);
+    });
+
+    /* ------------------------------------------------------------------------
+       12. DEDICATED ADMIN PORTAL RENDERING
+       ------------------------------------------------------------------------ */
+    function relTime(ts) {
+      if (!ts) return 'Never';
+      const s = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+      if (s < 60) return `${s}s ago`;
+      if (s < 3600) return `${Math.floor(s / 60)}m ago`;
+      if (s < 86400) return `${Math.floor(s / 3600)}h ago`;
+      return `${Math.floor(s / 86400)}d ago`;
+    }
+
+    function renderAdminPortal() {
+      const now = Date.now();
+      const onlineIds = new Set(allPresence.filter(p => p.status === 'online' && (now - (p.lastSeen || 0)) < 65000).map(p => p.id));
+      const totalTasks = allTasks.length;
+      const doneTasks = allTasks.filter(t => t.completed).length;
+      const rate = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
+
+      document.getElementById('admLiveOnline').textContent = onlineIds.size;
+      document.getElementById('admTotalUsers').textContent = allUsers.length;
+      document.getElementById('admTotalTasks').textContent = totalTasks;
+      document.getElementById('admGlobalRate').textContent = `${rate}%`;
+      document.getElementById('admSyncModeText').textContent = cloudAvailable ? 'Cloud Firestore Real-Time Sync' : 'Local Storage Mode';
+
+      if (adminTab === 'overview') {
+        const ctx = document.getElementById('adminOverviewChart').getContext('2d');
+        if (adminChart) adminChart.destroy();
+        adminChart = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: ['Users', 'Online', 'Tasks', 'Done'],
+            datasets: [{ data: [allUsers.length, onlineIds.size, totalTasks, doneTasks], backgroundColor: ['#ffffff', '#d4d4d8', '#8e8e98', '#52525b'], borderRadius: 8, barThickness: 28 }]
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              x: { grid: { display: false }, ticks: { color: 'rgba(255,255,255,0.55)', font: { family: 'Inter', size: 11 } } },
+              y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.06)' }, ticks: { stepSize: 1, color: 'rgba(255,255,255,0.35)', font: { family: 'Inter', size: 10 } } }
+            }
+          }
+        });
+      }
+
+      if (adminTab === 'users') {
+        const q = (document.getElementById('adminUserSearchInput').value || '').trim().toLowerCase();
+        const filtered = allUsers.filter(u => (u.username || '').toLowerCase().includes(q) || (u.email || '').toLowerCase().includes(q));
+        const dir = document.getElementById('adminUserDirectory');
+        dir.innerHTML = filtered.map(u => {
+          const isOn = onlineIds.has(u.id);
+          const uTasks = allTasks.filter(t => t.userId === u.id);
+          const uDone = uTasks.filter(t => t.completed).length;
+          const initials = (u.username || 'U').split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2);
+          return `
+            <div class="glass-card p-4 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-full glass-nested overflow-hidden flex items-center justify-center shrink-0">
+                  ${u.avatar ? `<img src="${u.avatar}" class="w-full h-full object-cover" alt="" />` : `<span class="font-brand text-xs font-bold text-white">${escapeHtml(initials)}</span>`}
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full ${isOn ? 'bg-white' : 'bg-white/25'} shrink-0"></span>
+                    <p class="font-display text-xs font-bold text-white truncate">${escapeHtml(u.username)} ${u.suspended ? '(Suspended)' : ''}</p>
+                  </div>
+                  <p class="text-[11px] text-white/45 truncate">${escapeHtml(u.email)}</p>
+                  <p class="text-[10px] text-white/35 mt-0.5 tabular-nums">${uDone}/${uTasks.length} tasks • ${relTime(u.lastLoginAt)}</p>
+                </div>
+              </div>
+              <div class="flex flex-col gap-1.5 shrink-0">
+                <button data-act="suspend" data-uid="${u.id}" class="adm-u-btn glass-pill-btn px-2.5 py-1 text-[10px] font-semibold text-white">${u.suspended ? 'Activate' : 'Suspend'}</button>
+                <button data-act="reset" data-uid="${u.id}" class="adm-u-btn glass-pill-btn px-2.5 py-1 text-[10px] font-semibold text-white/65">Reset</button>
+              </div>
+            </div>
+          `;
+        }).join('') || '<div class="glass-card p-6 text-center text-xs text-white/45">No users found.</div>';
+
+        dir.querySelectorAll('.adm-u-btn').forEach(b => {
+          b.addEventListener('click', async () => {
+            const u = allUsers.find(x => x.id === b.dataset.uid);
+            if (!u) return;
+            if (b.dataset.act === 'suspend') {
+              u.suspended = !u.suspended;
+              await writeUser(u);
+              await recordLog('security', u.suspended ? 'USER_SUSPENDED' : 'USER_ACTIVATED', u.email, `Admin ${u.suspended ? 'suspended' : 'activated'} ${u.username}`);
+              showToast(`${u.username} ${u.suspended ? 'suspended' : 'activated'}`);
+            } else {
+              u.resetSessionAt = Date.now();
+              await writeUser(u);
+              await recordLog('security', 'SESSION_RESET', u.email, `Admin reset session for ${u.username}`);
+              showToast(`Session reset for ${u.username}`);
+            }
+            renderAdminPortal();
+          });
+        });
+      }
+
+      if (adminTab === 'logs') renderAdminLogs();
+    }
+
+    function renderAdminLogs() {
+      const list = allLogs.filter(l => adminLogFilter === 'all' || l.category === adminLogFilter).slice(0, 40);
+      document.getElementById('adminAuditList').innerHTML = list.map(l => `
+        <div class="flex items-start justify-between gap-3 py-2 border-b border-white/10 last:border-none">
+          <div class="min-w-0">
+            <span class="px-2 py-0.5 rounded-[8px] bg-white/10 text-[9.5px] font-bold text-white mr-1.5">${escapeHtml(l.type)}</span>
+            <span class="text-xs text-white/80">${escapeHtml(l.detail)}</span>
+            <p class="text-[10.5px] text-white/40 truncate mt-0.5">${escapeHtml(l.email)}</p>
+          </div>
+          <span class="text-[10px] text-white/35 shrink-0 tabular-nums">${relTime(l.timestamp)}</span>
+        </div>
+      `).join('') || '<p class="text-xs text-white/45 text-center py-4">No audit logs yet.</p>';
+    }
+
+    document.getElementById('adminUserSearchInput').addEventListener('input', renderAdminPortal);
+
+    /* ------------------------------------------------------------------------
+       13. BOOTSTRAP
+       ------------------------------------------------------------------------ */
+    document.getElementById('headerDate').textContent = new Date().toLocaleDateString('en-US', {
+      weekday: 'long', month: 'short', day: 'numeric'
+    });
+    updateFocusDisplay();
+    initCloud();
+  </script>
+</body>
+</html>
