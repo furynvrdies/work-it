@@ -1,22 +1,47 @@
-WORK IT - STANDALONE WINDOWS .EXE BUILD KIT
-===========================================
+WORK IT 2.0
+Offline task planner for desktop and mobile browsers
 
-BEFORE YOU START:
-Save the HTML code from work_tracker_app.html as "index.html" and place it inside this folder (next to package.json and main.js).
+QUICK START
+Extract the whole ZIP. Open index.html in a modern browser. The separate
+Work-It.html download contains the same app. Choose one location and keep
+using it. Browser storage may change when you rename or move the file.
+First-time guest users can remove sample tasks below the list.
 
--------------------------------------------
-OPTION A: CLOUD BUILD (GET A DIRECT DOWNLOAD LINK, ZERO INSTALLS)
--------------------------------------------
-1. Create a new repository on GitHub (https://github.com/new).
-2. Upload all files from this folder (including the ".github" folder and your "index.html").
-3. Open the "Actions" tab in your GitHub repository.
-4. Wait ~2 minutes for "Build WorkIt EXE" to show a green checkmark.
-5. Click the workflow run -> scroll to "Artifacts" -> click "WorkIt-Windows-EXE" to download WorkIt.exe.
+WINDOWS x64
+Install Node.js LTS with npm. Extract to a writable folder on your PC.
+Double-click BUILD_LOCALLY.bat with internet access for the dependencies.
+The portable application will appear in dist as WorkIt.exe. It is unsigned.
+For development, run npm install and then npm start. Use node test.cjs
+for the simulated storage and task logic checks with Node 22 or newer.
+No compiled executable is included.
 
--------------------------------------------
-OPTION B: LOCAL BUILD ON WINDOWS PC
--------------------------------------------
-1. Install Node.js LTS from https://nodejs.org/
-2. Place your "index.html" inside this folder.
-3. Double-click "BUILD_LOCALLY.bat".
-4. When finished, the "dist" folder will open automatically with your portable "WorkIt.exe".
+CONTROLS
+N opens a new task, / searches, F opens Focus and Esc closes a sheet.
+Click a task title to edit. Click the checklist count to expand steps.
+Use the three dots for focus, duplicate or delete. Undo appears briefly.
+Completing a repeating task schedules one follow-up from its due date
+or today, whichever is later. Breaks do not add focus minutes.
+Insights count tasks still in the list with a recorded completion time.
+
+STORAGE AND MIGRATION
+Before upgrading, keep a copy of the old app and back up its browser
+or Electron profile. The app recognises the original workit_v4 local
+records when opened in the same storage context. Legacy sign-in upgrades
+the password record, so the old version may no longer accept that login.
+Free-text due dates are preserved in notes. Historical tasks without
+completion dates do not contribute to the daily graph.
+Profile > Export tasks saves a readable JSON file for the active profile.
+Use Import tasks in the destination profile. Matching IDs are skipped.
+Accounts, passwords, preferences and timer state are excluded from exports.
+Browser, guest, signed-in and Electron workspaces can be separate. Clearing
+local storage removes your data. Use one window at a time.
+
+LOCAL ACCOUNTS
+The first account on an empty installation manages local users. Existing
+installations with users and no owner keep their ordinary accounts. The
+old embedded administrator login and name-based password reset are disabled.
+There is no password recovery. Local profiles and privacy blur are convenience
+features. Device storage is unencrypted. Use OS accounts for isolation.
+This edition has no Firebase sync or hosted AI. Goal plans use category
+templates. Optional dictation may require an online browser speech service.
+The embedded DM Sans licence is included in index.html.

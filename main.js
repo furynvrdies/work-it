@@ -3,13 +3,13 @@ const path = require('path');
 
 function createWindow() {
   const win = new BrowserWindow({
-    width: 460,
+    width: 1180,
     height: 840,
-    minWidth: 380,
-    minHeight: 680,
+    minWidth: 360,
+    minHeight: 520,
     title: 'Work It',
     autoHideMenuBar: true,
-    backgroundColor: '#070709',
+    backgroundColor: '#111116',
     webPreferences: {
       contextIsolation: true,
       nodeIntegration: false,
@@ -17,12 +17,11 @@ function createWindow() {
     }
   });
 
-  // Allow microphone access for the built-in Voice AI Goal Agent
-  session.defaultSession.setPermissionRequestHandler((webContents, permission, callback) => {
-    if (permission === 'media' || permission === 'audioCapture') {
-      return callback(true);
-    }
-    callback(false);
+  win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+  win.webContents.on('will-navigate', event => event.preventDefault());
+  session.defaultSession.setPermissionRequestHandler((sender, permission, callback, details) => {
+    const audioOnly = details.mediaTypes?.length === 1 && details.mediaTypes[0] === 'audio';
+    callback(sender === win.webContents && permission === 'media' && audioOnly);
   });
 
   win.loadFile(path.join(__dirname, 'index.html'));

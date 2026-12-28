@@ -1,4 +1,5 @@
 @echo off
+cd /d "%~dp0" || exit /b 1
 title Work It - EXE Builder
 echo ============================================
 echo        Work It - Portable EXE Builder
@@ -7,7 +8,7 @@ echo.
 
 if not exist "index.html" (
     echo [ERROR] index.html was not found in this folder!
-    echo Please save your work_tracker_app.html code as "index.html" inside this folder, then run this script again.
+    echo Extract the entire ZIP before running this script.
     echo.
     pause
     exit /b 1
