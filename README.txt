@@ -1,9 +1,9 @@
-WORK IT 2.3
+WORK IT 2.4
 Offline task planner for desktop and mobile browsers
 
 QUICK START
 Extract the whole ZIP. Open index.html in a modern browser. Use the same file location for each session. Browser storage may change when you rename or move the file.
-First-time guest users can remove sample tasks below the list.
+New profiles start with an empty list. Edited starter tasks are kept.
 
 WINDOWS x64
 Install Node.js LTS with npm. Extract to a writable folder on your PC.
@@ -132,3 +132,9 @@ Android checks on resume and every 15 minutes in the foreground. Later
 snoozes the release for a day. Android requires installer confirmation.
 The web app checks for new service workers while open. A waiting worker
 can also activate normally after all old app windows close.
+
+VERSION 2.4
+Check a task in place. Its position is preserved unless the current
+filter excludes it. Use Done to see completed items. Stats compares
+today with yesterday by local completion date. Upload a photo in
+Profile and adjust its crop and zoom before saving it.
