@@ -1,6 +1,6 @@
 {
   "name": "work-it",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Work It - Offline task planner and focus timer",
   "main": "main.js",
   "scripts": {
@@ -18,7 +18,9 @@
       "main.js",
       "index.html",
       "package.json",
-      "icon.ico"
+      "icon.ico",
+      "fury.cjs",
+      "preload.cjs"
     ],
     "win": {
       "target": [
@@ -31,10 +33,17 @@
       ],
       "artifactName": "WorkIt.exe",
       "icon": "icon.ico"
-    }
+    },
+    "asarUnpack": [
+      "node_modules/onnxruntime-node/**",
+      "node_modules/@img/**"
+    ]
   },
   "devDependencies": {
     "electron": "^42.0.0",
     "electron-builder": "^26.0.0"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "3.7.2"
   }
 }

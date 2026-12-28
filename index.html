@@ -424,10 +424,62 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;background:var(-
 @supports not (inset:0){.toolbar>*+*,.spread .icon+.icon{margin-left:7px}.toolbar .pills{min-width:0}.authbox .brand{margin-bottom:24px}}
 @media(max-width:360px){.toolbar .pills button{font-size:10px;padding:7px 1px}.brand{letter-spacing:1px}.topbar .row{gap:6px}.topbar .mini{font-size:12px}.meta{row-gap:6px}}
 #strength{width:0}.gates .meter{margin-bottom:6px}
+body{background-color:var(--bg);background-image:radial-gradient(ellipse 85% 58% at 48% -15%,#ffffff0f,transparent),radial-gradient(circle,#aaaab331 .85px,transparent 1.1px);background-size:auto,18px 18px}
+.light body{background-image:radial-gradient(ellipse 75% 60% at 50% 8%,#fff9,transparent),radial-gradient(circle,#19192229 .8px,transparent 1.1px)}
+:root{--bg:#09090a;--panel:#151516;--line:#303033;--soft:#252526;--rail:#101011}
+.light{--bg:#f3f3f4;--panel:#fff;--line:#d5d5d8;--soft:#e7e7e9;--rail:#fafafa}
+.progressbox{background-image:radial-gradient(ellipse at 26% 0%,#8882,transparent 75%),radial-gradient(#92929a26 .85px,transparent 1px);background-size:auto,13px 13px}
+.gauge{box-shadow:inset 0 0 0 1px var(--edge),0 6px 24px #0002}
+.card,.box{border-color:var(--line)}
+nav,.pills{-webkit-user-select:none;user-select:none;touch-action:pan-y}
+.scrub .slider{transition:none!important;box-shadow:0 2px 16px #0004,inset 0 1px 2px #fff6}
+.scrub button{color:var(--muted)!important;background:transparent}
+.pills.scrub button.candidate{color:var(--ink)!important}
+nav.scrub button.candidate{color:var(--text)!important;transform:translateY(-2px)}
+nav.scrub .slider{background:var(--soft)}
+nav .slider,.pills .slider{transition:transform .35s cubic-bezier(.23,.94,.29,1.11),width .25s ease}
+nav button:hover,.pills button:hover{background:transparent}
+nav button:not(.selected):hover{color:var(--text)}
+.mic{position:relative}
+.furyLaunch{padding:8px 14px;border:1px solid var(--line);background:var(--panel);font-size:13px}
+#boot{position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:var(--bg);transition:opacity .2s}
+#boot.ready{opacity:0;pointer-events:none}
+#boot>div{width:min(370px,85vw);display:grid;justify-items:center;gap:16px}
+#boot i{display:block;height:46px;width:100%;border-radius:22px;background:linear-gradient(110deg,var(--panel) 30%,var(--line) 50%,var(--panel) 70%);background-size:240% 100%;animation:shimmer 1.3s linear infinite}
+#boot i:first-child{width:64px;height:64px}#boot i:nth-child(2){width:42%;height:20px;margin-bottom:24px}#boot i:last-child{width:70%}
+@keyframes shimmer{to{background-position:-240% 0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pending:before,.spinner{content:'';display:inline-block;flex:none;width:15px;height:15px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin .7s linear infinite}
+button.pending:disabled{opacity:.8;cursor:progress}
+@keyframes growbar{from{transform:scaleY(0)}}
+.weekBar{transform-origin:bottom;animation:growbar .45s var(--motion) backwards;background:linear-gradient(0deg,#4766e6,#94bbff)}
+.heatCell{color:white;background:#12473d}
+.donut{animation:floatup .45s var(--motion)}
+dialog:has(#speech),dialog:has(.routineItem){width:min(520px,96vw)}
+#speech{min-height:137px;line-height:1.55;font-size:15px}
+#speechStatus,.routineItem small{line-height:1.5}
+#record{min-width:120px}
+#record.live{background:var(--accent);color:var(--ink)}
+.routineItem{border:1px solid var(--line);border-radius:20px;padding:14px;background:var(--rail)}
+.routineItem input:not([type=checkbox]),.routineItem select{background:var(--panel);padding:10px}
+.fillPanel summary{cursor:pointer;color:var(--muted);font-size:13px}
+.fillPanel[open]>*{margin-bottom:10px}
+.routineItem label.row input[type=checkbox]{flex:none}
+.routineItem label.row span{flex:1}
+.routineItem summary{cursor:pointer;color:var(--muted);font-size:13px;padding:4px 0}
+.routineItem:has(input[type=checkbox]:not(:checked)){opacity:.68}
+.warning{color:var(--red)}
+.furyModes{flex:auto}
+#loadSummary{position:sticky;top:0;background:var(--panel);padding:8px 5px;border-radius:10px;z-index:2}
+dialog:has(.routineItem) .primary{position:sticky;bottom:0;z-index:3;box-shadow:0 0 0 5px var(--panel)}
+@media(max-width:760px){.furyLaunch{display:none}dialog:has(#speech),dialog:has(.routineItem){width:100%}}
+@media(max-width:390px){#record{min-width:98px;padding:10px}.furyModes button{padding:9px 4px}}
+
+
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .reduce *{animation:none!important;transition:none!important}
 </style>
-<body><aside></aside><main><div id=view></div></main><dialog></dialog><div id=notice role=status class=row hidden></div>
+<body><div id=boot role=status aria-label="Loading Work It"><div><i></i><i></i><i></i><i></i><i></i><i></i></div></div><aside></aside><main><div id=view></div></main><dialog></dialog><div id=notice role=status class=row hidden></div>
 <script>
 'use strict'
 const $=s=>document.querySelector(s), view=$('#view'), modal=$('dialog'), notice=$('#notice')
@@ -453,6 +505,7 @@ const dateLabel=d=>!d?'':d===day()?'Today':d===day(1)?'Tomorrow':new Date(d+'T12
 const categories=['Work','Study','Personal','Health','Urgent']
 const priorities=['high','medium','low'],cap=s=>s[0].toUpperCase()+s.slice(1)
 const read=(k,f)=>JSON.parse(localStorage.getItem('workit_v4_'+k)??JSON.stringify(f))
+window.addEventListener('error',()=>$('#boot')?.remove(),{once:true})
 function put(k,x){localStorage.setItem('workit_v4_'+k,JSON.stringify(x))}
 window.addEventListener('error',e=>{if(e.error?.name==='QuotaExceededError')alert('Storage full. Latest change was not saved. Export your tasks before closing.')})
 let users=read('users',[]),session=read('session',{}),guest={id:'local',username:'Guest',dailyGoal:5,...read('guest',{})}
@@ -510,11 +563,12 @@ let dateFilter='',authScreen=false
 function rail(){
  const previous=$('nav .slider')?.style.transform||''
  $('aside').innerHTML=`<div class="spread topbar">${brand()}<div class=row>
+ <button class=furyLaunch data-act=plan>${icon('plan',16)} Fury AI</button>
  ${me===guest?'<button data-act=login class=mini>Sign in</button>':''}
  ${btn('privacy','eye',privateMode?'Show details':'Privacy blur')}
  <button id=profile data-act="page:user" aria-label="Open profile">${avatar(me)}</button></div></div>
  <div class=dock><nav aria-label="Main navigation"><i class=slider style="width:24%;transform:${previous}"></i>${Object.entries({tasks:'Tasks',chart:'Stats',focus:'Focus',user:'Profile'}).map(([k,v])=>`<button data-act="page:${k}" class="${page===k?'selected':''}" aria-pressed="${page===k}">${icon(k,20)}<span id="nav${k}">${v}</span></button>`).join('')}</nav>
- ${btn('plan','mic','Voice goal planner','mic')}</div>`
+ ${btn('plan','mic','Fury AI · Plan a routine','mic')}</div>`
  $('nav .slider')?.getBoundingClientRect()
 }
 function header(label,actions=''){return `<header class=spread><div class="grow"><h1 class="cut">${label}</h1><small>${new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}</small></div><div class=row>${actions}</div></header>`}
@@ -591,11 +645,11 @@ function cards(){
 function sheet(title,fields,submit,fn){
  modal.scrollTop=0
  modal.innerHTML=`<form><div class=spread><h2>${title}</h2>${btn('close','close','Close','mini')}</div>${fields}<p class=danger id=error hidden></p>${submit?`<button class=primary>${submit}</button>`:''}</form>`
- if(!modal.open)modal.showModal();slide()
+ if(!modal.open)modal.showModal();modal.scrollTop=0;slide()
  $('dialog form').onsubmit=async e=>{
  e.preventDefault();if(!fn)return
- const b=$('dialog .primary');b.disabled=true
- try{if(await fn(Object.fromEntries(new FormData(e.target)))!==false)modal.close()}catch(err){$('#error').hidden=false;$('#error').textContent=err.message;b.disabled=false}
+ const b=$('dialog .primary');loading(b,true)
+ try{if(await fn(Object.fromEntries(new FormData(e.target)))!==false)modal.close()}catch(err){$('#error').hidden=false;$('#error').textContent=err.message;loading(b,false)}
  }
 }
 function editor(t){
@@ -699,12 +753,12 @@ function insights(){
  const {days,streak}=history(),done=tasks.filter(t=>t.completed)
  const dates=Array.from({length:14},(_,i)=>day(i-13))
  const max=Math.max(1,...dates.map(d=>days[d]||0))
- const shades=['#fafafa','#c8c8cc','#96969b','#656568','#3c3c40']
+ const shades=['#769cff','#ae8bff','#ffbf63','#3cc9ab','#fa788b']
  let cursor=0
  const counts=categories.map(c=>tasks.filter(t=>t.category===c).length)
  const gradient=counts.map((n,i)=>{const from=cursor;cursor+=n*100/(tasks.length||1);return shades[i]+' '+from+'% '+cursor+'%'}).join(',')
- const week=`<h2>Tasks completed</h2><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:10px;align-items:end;height:205px">${dates.slice(-7).map(d=>`<div style="display:grid;justify-items:center;gap:9px"><b>${days[d]||0}</b><div style="background:var(--accent);width:60%;height:${3+135*(days[d]||0)/max}px;border-radius:13px"></div><small>${new Date(d+'T12:00').toLocaleDateString('en',{weekday:'short'})}</small></div>`).join('')}</div>`
- const heat=`<h2>Last 14 days</h2><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px">${dates.map(d=>`<div style="text-align:center"><div class=chip title="${d}" style="background:var(--accent);color:var(--ink);opacity:${.38+.62*(days[d]||0)/max};width:100%;height:46px;border-radius:12px;justify-content:center">${days[d]||0}</div><small>${+d.slice(-2)}</small></div>`).join('')}</div>`
+ const week=`<h2>Tasks completed</h2><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:10px;align-items:end;height:205px">${dates.slice(-7).map(d=>`<div style="display:grid;justify-items:center;gap:9px"><b>${days[d]||0}</b><div class=weekBar style="width:60%;height:${3+135*(days[d]||0)/max}px;border-radius:13px"></div><small>${new Date(d+'T12:00').toLocaleDateString('en',{weekday:'short'})}</small></div>`).join('')}</div>`
+ const heat=`<h2>Last 14 days</h2><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px">${dates.map(d=>`<div style="text-align:center"><div class="chip heatCell" title="${d}" style="background:${days[d]?"hsl(165,55%,"+(18+43*days[d]/max)+"%)":"var(--soft)"};color:${days[d]?days[d]/max>.48?"#071710":"white":"var(--muted)"};width:100%;height:46px;border-radius:12px;justify-content:center">${days[d]||0}</div><small>${+d.slice(-2)}</small></div>`).join('')}</div>`
  const donut=`<h2>Tasks by category</h2><div class=donut style="background:${tasks.length?'conic-gradient('+gradient+')':'var(--line)'}"><b>${tasks.length}</b></div>${categories.map((c,i)=>`<button class=spread data-act="cat:${c}"><span class=row><i class=dot style="--c:${shades[i]}"></i>${c}</span>${counts[i]}</button>`).join('')}`
  view.innerHTML=header('Performance')+`<div class="box spread">${[[streak,'Day streak'],[done.length,'Done'],[me.focusMinutes||0,'Focus min']].map(([n,x])=>`<div><h2>${n}</h2><small>${x}</small></div>`).join('')}</div>
  ${pills(['7 days','Categories','Heatmap'],chartTab,'chart').replace('row pills','row pills chartmode')}
@@ -755,7 +809,7 @@ function gate(mode){
  slide()
  $('#access').onsubmit=async e=>{
  e.preventDefault()
- const b=$('#access .primary');b.disabled=true
+ const b=$('#access .primary');loading(b,true)
  try{
  const f=Object.fromEntries(new FormData(e.target))
  if((create||reset)&&!strength())throw Error('Use 10+ characters with upper and lower case, a number and a symbol.')
@@ -766,7 +820,7 @@ function gate(mode){
  gate('login');toast('Password updated. Create a new recovery code after signing in.');return
  }
  await authenticate(mode,f)
- }catch(err){$('#error').hidden=false;$('#error').textContent=err.message;b.disabled=false}
+ }catch(err){$('#error').hidden=false;$('#error').textContent=err.message;loading(b,false)}
  }
 }
 function recovery(){
@@ -875,11 +929,399 @@ async function authenticate(mode,f){
  if(update){logEvent('Password changed','security');toast('Password changed');return}
  put('logs',[{detail:(create?'Created account · ':'Signed in · ')+u.username,ts:now()},...read('logs',[])].slice(0,120));put('session',{role:'user',id:u.id,loginAt:now()});location.reload()
 }
+// Keep the thumb under the finger. Only commit a tab change on release.
+let drag=null,blockClick=null
+function movePill(event){
+ if(!drag||drag.id!==event.pointerId)return
+ const {rail,thumb,buttons}=drag
+ if(!drag.moved&&Math.abs(event.clientX-drag.start)<5)return
+ drag.moved=true
+ rail.classList.add('scrub')
+ const x=event.clientX-rail.getBoundingClientRect().left-rail.clientLeft
+ const target=buttons.reduce((a,b)=>Math.abs(x-a.offsetLeft-a.offsetWidth/2)<Math.abs(x-b.offsetLeft-b.offsetWidth/2)?a:b)
+ const width=target.offsetWidth
+ const left=Math.max(buttons[0].offsetLeft,Math.min(x-width/2,buttons.at(-1).offsetLeft+buttons.at(-1).offsetWidth-width))
+ thumb.style.width=width+'px'
+ thumb.style.transform='translate3d('+left+'px,0,0) scale(1.04,1.1)'
+ buttons.forEach(b=>b.classList.toggle('candidate',b===target))
+ if(drag.target!==target&&event.pointerType==='touch'&&me.hapticEnabled!==false)navigator.vibrate?.(8)
+ drag.target=target
+}
+function endPill(e){
+ if(!drag||e.pointerId!==drag.id)return
+ const {rail,buttons,target,moved}=drag;drag=null
+ rail.classList.remove('scrub')
+ buttons.forEach(b=>b.classList.remove('candidate'))
+ if(!moved){slide();return}
+ blockClick={rail,until:performance.now()+400}
+ const bounds=rail.getBoundingClientRect()
+ if(e.type==='pointerup'&&e.clientY>bounds.top-42&&e.clientY<bounds.bottom+42){
+  if(!target.classList.contains('selected'))target.click()
+ }
+ slide()
+}
+document.addEventListener('pointerdown',e=>{
+ const rail=e.target.closest('nav,.pills')
+ const origin=e.target.closest('button')
+ if(!rail||!origin||e.button!==0||!e.isPrimary||drag)return
+ blockClick=null
+ drag={rail,id:e.pointerId,start:e.clientX,buttons:[...rail.querySelectorAll('button')],target:origin,thumb:rail.querySelector('.slider')}
+ origin.setPointerCapture(e.pointerId)
+})
+document.addEventListener('pointermove',movePill)
+for(const type of ['pointerup','pointercancel','lostpointercapture'])document.addEventListener(type,endPill)
+document.addEventListener('keydown',e=>{
+ if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return
+ const rail=e.target.closest('nav,.pills')
+ if(!rail)return
+ e.preventDefault()
+ const list=[...rail.querySelectorAll('button')],i=list.indexOf(e.target)
+ const n=e.key==='Home'?0:e.key==='End'?list.length-1:(i+(e.key==='ArrowLeft'?-1:1)+list.length)%list.length
+ const action=list[n].dataset.act
+ list[n].click()
+ Array.from(document.querySelectorAll('button[data-act]')).find(b=>b.dataset.act===action)?.focus({preventScroll:true})
+})
+function loading(button,on){
+ if(!button)return
+ button.disabled=on
+ button.classList?.toggle('pending',on)
+ button.setAttribute?.('aria-busy',String(on))
+}
+
+
+// Fury's scheduling pass is deterministic. No model output can create tasks directly.
+const numberWords=['zero शून्य','one एक ek','two दो do','three तीन teen','four चार chaar char','five पाँच पांच paanch panch','six छह छः छे chhe chhah che','seven सात saat','eight आठ aath','nine नौ nau','ten दस das','eleven ग्यारह gyarah','twelve बारह barah','thirteen तेरह','fourteen चौदह','fifteen पंद्रह पन्द्रह pandrah','sixteen सोलह','seventeen सत्रह','eighteen अठारह','nineteen उन्नीस','twenty बीस bees','twenty-one','twenty-two','twenty-three']
+const numerals=new Map(numberWords.flatMap((s,n)=>s.split(' ').map(w=>[w,n])))
+for(const [w,n] of [['thirty',30],['तीस',30],['tees',30],['forty',40],['forty-five',45],['पैंतालीस',45],['sixty',60],['ninety',90]])numerals.set(w,n)
+const wordPattern=new RegExp('(^|[\\s,])('+[...numerals.keys()].sort((a,b)=>b.length-a.length).join('|')+')(?=\\s|$|[,.])','giu')
+const two=x=>String(x).padStart(2,'0')
+const fmtTime=n=>two(Math.floor(n/60)%24)+':'+two(n%60)
+const mins=t=>Number(t.slice(0,2))*60+Number(t.slice(3))
+const addDays=(date,n)=>day(n,new Date(date+'T12:00'))
+const segmentKey=s=>s.replace(/[\s|]+/gu,' ').trim().toLowerCase()
+function safeSegments(source,answer){
+ return typeof answer==='string'&&answer.includes('|')&&segmentKey(source)===segmentKey(answer)?answer:source
+}
+function tokeniseSpeech(text){
+ return text.normalize('NFC').replace(/[०-९]/g,c=>c.charCodeAt(0)-2406)
+ .replace(/\b(?:bje|bajay|bajey)\b/gi,'baje').replace(/\b(?:subha|savera)\b/gi,'subah')
+ .replace(/\b(?:aaj|आज)\s+se\s+roz\b/gi,'daily')
+ .replace(/\b(?:midday|dopahar ke 12)\b/gi,'12 pm')
+ .replace(/(\d{1,2})\s*(?:बजकर|bajkar)\s*(\d{1,2})\s*(?:मिनट|minutes?)/gi,(_,h,m)=>h+':'+two(m))
+ .replace(/([ap])\.\s*m\.?/gi,'$1m').replace(/(\d)\.(\d\d)(?!\d)/g,'$1:$2')
+ .replace(/डेढ़|डेढ़|dedh/gi,'1.5').replace(/ढाई|\bdhai\b/gi,'2.5')
+ .replace(/(?:an? |एक )?half (?:an? )?hour|आध[ाे] घंट[ाे]|aadha ghanta/gi,'30 min')
+ .replace(/(?:an? hour|एक घंटा|ek ghanta)/gi,'1 hour')
+ .replace(/(?:साढ़े|साढे|saadhe|sadhe|saade|half past)\s+([^\s,।]+)/giu,(_,w)=>(numerals.get(w.toLowerCase())??w)+':30')
+ .replace(/(?:सवा|sawa|sava|quarter past)\s+([^\s,।]+)/giu,(_,w)=>(numerals.get(w.toLowerCase())??w)+':15')
+ .replace(/\bnoon\b/gi,'12 pm').replace(/\bmidnight\b/gi,'12 am')
+ .replace(/\b(day after tomorrow)\b|परसों|parso[n]?/gi,' dayafter ')
+ .replace(/(^|\s)(सुबह|शाम|दोपहर|रात|subah|shaam|sham|raat|dopahar|morning|evening|night|afternoon)(?=\s|\d|$)(?:\s+(?:को|ko|at|के|ke)(?=\s))?\s*/gi,' $2 ')
+ .replace(/\b(?:every day|daily|roz|har din)\b|रोज़ाना|रोजाना|रोज़|रोज|हर दिन/giu,' daily ')
+ .replace(/\b(?:each week|every week|weekly)\b|हर हफ्ते|हर सप्ताह/giu,' weekly ')
+ .replace(/\b(?:then|after that|next up|uske baad|phir|fir)\b|उसके बाद|फिर|बाद में/giu,' | ')
+ .replace(/\s+(?:and|और|aur)\s+(?=(?:at\b|from\b|सुबह|शाम|दोपहर|रात|subah|shaam|raat|tomorrow|कल|kal\b|\d|.*?(?:बजे|baje)))/giu,' | ')
+ .replace(/\s+(?:and|और|aur)\s+(?=(?:study|revise|call|send|read|meet|go|finish|take|write|edit|work|walk|buy|do|prepare|play|attend|make|review|check|learn|start|watch|complete|have|eat|drink|sleep|wake)\b)/gi,' | ')
+ .replace(/\s*(?:[|;\n।!?]+|,(?!\d)|\.(?!\d))\s*/g,'|')
+ .split('|').map(x=>x.trim().replace(/^(?:(?:and|aur|then)\b|और)\s*/i,'')).filter(Boolean).flatMap(part=>{
+  const times=[...part.matchAll(/(?:^|\s)(?:(?:at|from|subah|सुबह|शाम|shaam|raat|रात|evening|morning)\s+)?\d{1,2}(?::\d\d)?\s*(?:[ap]m\b|बजे|baje\b|o'clock)/gi)]
+  let offset=0,parts=[]
+  for(const time of times.slice(1)){
+   const before=part.slice(offset,time.index).trim()
+   if(/(?:from|to|se|से|तक|until|[-–])$/i.test(before))continue
+   parts.push(before);offset=time.index
+  }
+  parts.push(part.slice(offset).trim())
+  return parts.filter(Boolean)
+ })
+}
+function routine(text,base=day(),fallback='Personal'){
+ let due=base,period='',repeat='never',lastEnd=null,carry=''
+ const rows=[]
+ for(let clause of tokeniseSpeech(text)){
+  const original=(carry+' '+clause).trim()
+  let s=' '+original+' '
+  const flags=[]
+  const date=s.match(/\s(today|tomorrow|dayafter|kal|aaj|आज|कल|monday|tuesday|wednesday|thursday|friday|saturday|sunday|सोमवार|मंगलवार|बुधवार|गुरुवार|शुक्रवार|शनिवार|रविवार)(?=\s)/i)
+  if(date){
+   const d=date[1].toLowerCase(),ix='sunday monday tuesday wednesday thursday friday saturday रविवार सोमवार मंगलवार बुधवार गुरुवार शुक्रवार शनिवार'.split(' ').indexOf(d)
+   due=addDays(base,ix>=0?(ix%7-new Date(base+'T12:00').getDay()+7)%7:d==='dayafter'?2:['kal','कल','tomorrow'].includes(d)?1:0)
+   s=s.replace(date[0],' ');period='';lastEnd=null
+  }
+  const rec=s.match(/\s(daily|weekly)\s/i)
+  if(rec){repeat=rec[1].toLowerCase();s=s.replace(rec[0],' ')}
+  const phase=s.match(/\s(morning|सुबह|subah|afternoon|evening|night|दोपहर|शाम|रात|dopahar|shaam|sham|raat)(?=\s)/i)
+  if(phase){period=/morning|सुबह|subah/i.test(phase[1])?'am':/night|रात|raat/i.test(phase[1])?'night':'pm';s=s.replace(phase[0],' ')}
+  s=s.replace(wordPattern,(m,pre,w,idx,whole)=>{
+   const before=whole.slice(0,idx),after=whole.slice(idx+m.length)
+   return (/(?:\bat|\bfrom|\bto|\bfor|\bse|से)\s*$/i.test(before)||/^\s*(?:बजे|baj[ey]|घंट|मिनट|minutes?|mins?|hours?|hrs?|am\b|pm\b|o'clock|से|se\b|तक|tak\b|thirty|fifteen)/i.test(after)||phase&&!before.trim())?pre+numerals.get(w.toLowerCase()):m
+  })
+  s=s.replace(/(\d{1,2})\s+(?:30|thirty|तीस|tees)(?=\s|$)/gi,'$1:30').replace(/(\d{1,2})\s+(?:15|fifteen)\b/gi,'$1:15')
+  let duration=0
+  s=s.replace(/(?:\bfor\s+)?(\d+(?:\.\d+)?)\s*(hours?\b|hrs?\b|h\b|minutes?\b|mins?\b|m\b|घंट[ाेों]+|मिनट|ghant[aeiy]+|minute)(?:\s*(?:के लिए|ke liye))?/gi,(_,n,u)=>{
+   duration+=Math.round(+n*(/^(h|घ|gh)/i.test(u)?60:1));return ' '
+  })
+  let time='',ambiguous=false
+  const re=/(?:^|\s)(?:(at|by|from|को|ko)\s+)?(\d{1,2})(?::(\d\d))?\s*(?:(am|pm)\b)?\s*(?:(बजे|बजकर|baje|bajey|o'clock))?(?:\s*(?:to\b|until\b|से|se\b|[-–])\s*(\d{1,2})(?::(\d\d))?\s*(am\b|pm\b)?\s*(?:बजे|baje)?(?:\s*(?:तक|tak))?)?(?=\s|$)/i
+  const candidates=[...s.matchAll(new RegExp(re.source,'gi'))]
+  const match=candidates.find(x=>x[1]||x[3]||x[4]||x[5]||x[6])||(phase?candidates[0]:null)
+  if(match&&(match[1]||match[3]||match[4]||match[5]||match[6]||phase)){
+   const [,prefix,h,m,ap,,eh,em,eap]=match
+   const convert=(hh,mm,unit)=>{
+    let hour=+hh
+    if(hour>23||+(mm||0)>59||(unit&&hour>12))return null
+    if(hour<=12&&hour>0){
+     const part=(unit||period).toLowerCase()
+     if(!part)ambiguous=true
+     if(part==='pm'||part==='night'&&hour>=5)hour=hour%12+12
+     else if(part)hour%=12
+    }
+    return hour*60+Number(mm||0)
+   }
+   const start=convert(h,m,ap||(!period&&eap&&+eh>+h?eap:null))
+   let end=eh?convert(eh,em,eap):null
+   if(start!==null&&(!eh||end!==null)){
+    time=fmtTime(start)
+    if(eh){
+     if(end<=start&&!eap&&+eh<=12&&end+720>start)end+=720
+     duration=(end-start+1440)%1440
+    }
+    s=s.replace(match[0],' ')
+    if(ap)period=ap.toLowerCase()
+    if(ambiguous&&+h<13&&!/^0/.test(h))flags.push('Check AM/PM')
+   }else flags.push('Check time')
+  }else if(phase)flags.push('Choose a time')
+  if(!time&&!phase&&lastEnd!==null&&duration&&lastEnd<1440){time=fmtTime(lastEnd);flags.push('Suggested start')}
+  s=s.replace(/^\s*(?:i (?:need|want|have) to|please|mujhe|मुझे|को|ko\b|at\b|from\b|in the\b|the\b)\s*/i,'').replace(/\s+(?:करना है|करनी है|करना|करूँगा|karna hai|karna|hai|है|के लिए|ke liye|और|and|aur|at|in the|from)\s*$/i,'').replace(/\s+/g,' ').trim()
+  if(!s){carry=original;continue}
+  carry=''
+  let cat=/study|class|revision|revise|exam|homework|physics|chemistry|biology|math|padh|पढ़|पढ|परीक्षा|क्लास|रिवीजन|फिजिक्स|केमिस्ट्री|बायोलॉजी/i.test(s)?'Study':/walk|gym|yoga|workout|run\b|exercise|जिम|योग|दौड़|वॉक|व्यायाम/i.test(s)?'Health':/office|report|meeting|edit|client|project|email|work|मीटिंग|ऑफिस|काम|वीडियो/i.test(s)?'Work':fallback
+  const priority=/urgent|important|high priority|जरूरी|ज़रूरी|अर्जेंट|zaruri/i.test(s)?'high':'medium'
+  lastEnd=time&&duration?mins(time)+duration:null
+  if(duration>1440){duration=0;flags.push('Check duration')}
+  rows.push({...make(s,cat,priority,due),time,estimate:duration||'',repeat,recurring:repeat!=='never',flags,source:original})
+ }
+ if(carry)rows.push({...make(carry,fallback,'medium',due),time:'',estimate:'',repeat:'never',flags:['Check task'],source:carry})
+ return rows
+}
+
+let speaking=null, draftSpeech='', speechLang=read('voiceLang','hi-IN')
+const desktop=window.furyDesktop
+function reportVoice(message){
+ const el=$('#speechStatus')
+ if(el)el.textContent=message
+}
+desktop?.onProgress(reportVoice)
+function finishSpeech(session,txt='',message=''){
+ if(speaking!==session)return
+ clearTimeout(session.timeout);clearInterval(session.clock)
+ session.stream?.getTracks().forEach(t=>t.stop())
+ speaking=null
+ if(!modal.open||!($('#speech')||$('#spokenGoal')))return
+ const box=$('#speech')||$('#spokenGoal')
+ box.readOnly=false
+ box.value=(session.before+' '+txt.trim()).trim()
+ if(box.id==='speech')draftSpeech=box.value
+ $('#record').innerHTML=icon('mic')+(box.value?'Record more':'Start recording')
+ $('#record').disabled=false;$('#record').classList.remove('live')
+ $('#voiceLang').disabled=false
+ $('dialog .primary').disabled=false
+ reportVoice(message||(txt?'Check the transcript before planning.':'No speech detected. Try again or type below.'))
+}
+function abortSpeech(){
+ const active=speaking;speaking=null
+ if(active){
+  clearTimeout(active.timeout);clearInterval(active.clock)
+  active.recognition?.abort()
+  active.stream?.getTracks().forEach(t=>t.stop())
+ }
+ if(active?.processing||analysing)desktop?.cancel()
+}
+async function record(){
+ if(speaking){speaking.stop?.();return}
+ const box=$('#speech')||$('#spokenGoal'),button=$('#record')
+ const session={before:box.value.trim(),start:Date.now()}
+ speaking=session
+ $('#voiceLang').disabled=true;box.readOnly=true;$('dialog .primary').disabled=true
+ button.disabled=true;button.innerHTML='<i class=spinner></i> Starting';reportVoice('Waiting for microphone…')
+ function recording(){
+  button.disabled=false;button.classList.add('live')
+  button.innerHTML='<span class=ticks>'+Array.from({length:9},(_,i)=>'<i style="animation-delay:-'+i*81+'ms"></i>').join('')+'</span> Stop'
+  session.start=Date.now()
+  const elapsed=()=>reportVoice('Listening · '+Math.floor((Date.now()-session.start)/1000)+'s / 300s')
+  elapsed();session.clock=setInterval(elapsed,1000)
+  session.timeout=setTimeout(()=>session.stop(),300000)
+ }
+ try{
+  if(desktop){
+   const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}})
+   if(speaking!==session){stream.getTracks().forEach(t=>t.stop());return}
+   session.stream=stream
+   const recorder=new MediaRecorder(stream),chunks=[]
+   recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)}
+   recorder.onerror=()=>finishSpeech(session,'','Recording failed. Check the input device.')
+   recorder.onstop=async()=>{
+    stream.getTracks().forEach(t=>t.stop())
+    if(speaking!==session)return
+    clearTimeout(session.timeout);clearInterval(session.clock)
+    button.disabled=true;button.innerHTML='<i class=spinner></i> Transcribing'
+    session.processing=true;reportVoice('Preparing audio…')
+    try{
+     const ctx=new OfflineAudioContext(1,1,16000)
+     const buf=await ctx.decodeAudioData(await new Blob(chunks).arrayBuffer())
+     const samples=buf.getChannelData(0)
+     if(speaking!==session)return
+     if(samples.length<5500||!samples.some(x=>Math.abs(x)>.012))return finishSpeech(session,'','No clear speech detected. Try again.')
+     reportVoice('Preparing local speech model…')
+     const text=await desktop.transcribe(samples,({'hi-IN':'hindi','en-IN':'english'})[speechLang]||'auto')
+     finishSpeech(session,text)
+    }catch{finishSpeech(session,'','Could not transcribe. Check microphone input and the initial model download, or type your routine.')}
+   }
+   session.stop=()=>{if(recorder.state==='recording')recorder.stop()}
+   recorder.start(1000);recording();return
+  }
+  const Recognizer=window.SpeechRecognition||window.webkitSpeechRecognition
+  if(!Recognizer)return finishSpeech(session,'','Voice input unavailable here. Use keyboard dictation or type your routine.')
+  const rec=session.recognition=new Recognizer()
+  rec.lang=speechLang==='auto'?'hi-IN':speechLang
+  rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=3
+  let full='',error='',uncertain=false
+  rec.onstart=()=>{if(session===speaking)recording()}
+  rec.onresult=event=>{
+   if(session!==speaking)return
+   full=Array.from(event.results,r=>{
+    const best=Array.from(r).sort((a,b)=>b.confidence-a.confidence)[0]
+    if(r.isFinal&&best.confidence>0&&best.confidence<.68)uncertain=true
+    return best.transcript.trim()
+   }).join(' ')
+   box.value=(session.before+' '+full).trim();box.scrollTop=box.scrollHeight
+  }
+  rec.onerror=e=>{error=({'not-allowed':'Microphone permission denied. Allow it or type below.',network:'Speech service unavailable. Check your connection or type below.','no-speech':'No speech detected. Try a quieter place.'})[e.error]||'Speech stopped. Review the text and record more if needed.'}
+  rec.onend=()=>finishSpeech(session,full,error||(uncertain?'Some words were unclear. Please check names and times.':''))
+  session.stop=()=>rec.stop()
+  rec.start()
+ }catch{finishSpeech(session,'','Microphone unavailable. Check permissions or type below.')}
+}
+let analysing=false
+function fury(){
+ sheet('Fury AI',`<div class="row pills furyModes"><i class=slider></i><button type=button class=selected data-act=fury>Work routine</button><button type=button data-act=goalPlan>Single goal</button></div>
+ <div class="row voicebar"><select id=voiceLang aria-label="Speech language">${[['hi-IN','हिन्दी'],['en-IN','English · India'],['auto',desktop?'Auto · Hinglish':'Hinglish · Hindi mic']].map(([v,label])=>'<option value="'+v+'" '+(speechLang===v?'selected':'')+'>'+label+'</option>').join('')}</select>
+ <button class=out type=button data-act=record id=record>${icon('mic')}Record</button></div>
+ <small role=status id=speechStatus>${desktop?'Whisper runs locally. First recording downloads about 252 MB.':'Browser speech may use an online service. Choose the language you speak most.'}</small>
+ <label>Your full routine<textarea class=private id=speech required name=text rows=5 placeholder="Kal subah 7 baje yoga for 30 minutes, phir 9 baje study physics. At 5 pm edit the video.">${esc(draftSpeech)}</textarea></label>
+ <div class=row><label>Start date<input name=date required type=date value="${day()}"></label><label>Default category<select name=category>${options(categories,category||'Personal')}</select></label></div>
+ ${desktop||window.LanguageModel?'<label class=goalrow><input type=checkbox name=localAI>Use on-device AI for sentence breaks'+(desktop?' · 794 MB first use':'')+'</label>':''}
+ <small>Times, durations and repeat rules are editable before saving.</small>`,'Build routine',async f=>{
+  if(!f.text.trim())throw Error('Speak or type your routine.')
+  draftSpeech=f.text
+  const form=$('dialog form')
+  $('#speech').readOnly=true
+  $('#record').disabled=true
+  let text=f.text,info='Local scheduling'
+  if(f.localAI){
+   analysing=true
+   let model
+   try{
+    if(desktop)reportVoice('Preparing local planner…')
+    else{
+     if(await window.LanguageModel.availability()!=='available')throw Error()
+     model=await window.LanguageModel.create()
+    }
+    const pieces=text.match(/[\s\S]{1,700}(?:\s|$)|[\s\S]{1,700}/g)||[]
+    const results=[]
+    let applied=0
+    for(const piece of pieces){
+     if(!modal.open||form!==$('dialog form'))return false
+     const reply=desktop?await desktop.segment(piece):await model.prompt('Copy this transcript exactly, inserting | between separate activities. No other changes.\n'+piece)
+     const chosen=safeSegments(piece,reply)
+     if(chosen!==piece)applied++
+     results.push(chosen)
+    }
+    text=results.join(' ')
+    info=applied?'AI-assisted · original wording checked':'Local scheduling · model changes rejected or unnecessary'
+   }catch{info='Local scheduling · AI unavailable'}
+   finally{model?.destroy();analysing=false}
+  }
+  if(!modal.open||form!==$('dialog form'))return false
+  const rows=routine(text,f.date,f.category)
+  if(!rows.length){$('#speech').readOnly=false;$('#record').disabled=false;throw Error('Add a task to your routine.')}
+  reviewRoutine(rows,info);return false
+ })
+}
+function conflict(a,b){
+ if(!a.time||!b.time||!a.due||!b.due)return false
+ const start=t=>Date.parse(t.due+'T'+t.time+':00Z')/60000
+ return start(a)<start(b)+(+b.estimate||1)&&start(b)<start(a)+(+a.estimate||1)
+}
+function freeSlot(item,occupied,start,minutes){
+ for(let t=start;t+minutes<=1440;t+=5){
+  const slot={...item,time:fmtTime(t),estimate:minutes}
+  if(!occupied.some(other=>conflict(slot,other)))return slot
+ }
+ return null
+}
+function reviewRoutine(rows,info){
+ sheet('Review routine',`<div class=spread><small>${esc(info)}</small><button class=mini type=button data-act=fury>Edit speech</button></div><details class=fillPanel><summary>Fit untimed tasks into free slots</summary>
+ <div class=row><label>Start from<input type=time id=slotStart value="09:00"></label><label>Default minutes<input type=number id=slotLength min=1 max=1440 value="30"></label></div>
+ <button type=button class=out id=slotFill>Suggest times</button>
+ <small>Fills blank times only, in order, on each selected date. Check suggestions before saving.</small></details>
+ <small id=loadSummary role=status></small>
+ ${rows.map((r,i)=>`<div class="routineItem stack"><label class="row"><input type=checkbox name="use${i}" checked>Task ${i+1} <span class=muted>${esc(r.flags.join(' · '))}</span></label>
+ <input name="title${i}" aria-label="Task ${i+1} title" type=text value="${esc(r.title)}">
+ <div class=row><label>Date<input type=date name="due${i}" value="${r.due}"></label><label>Time<input type=time name="time${i}" value="${r.time}"></label></div>
+ <div class=row><label>Minutes<input type=number min=1 max=1440 name="mins${i}" value="${r.estimate}"></label><label>Repeat<select name="repeat${i}">${options(['never','daily','weekly'],r.repeat)}</select></label></div>
+ <details><summary>${esc(r.category)} · ${cap(r.priority)} priority</summary><div class=row><select aria-label="Category" name="cat${i}">${options(categories,r.category)}</select><select aria-label="Priority" name="prio${i}">${options(priorities,r.priority)}</select></div><small>${esc(r.source)}</small></details>
+ <small class=warning id="clash${i}"></small></div>`).join('')}`,'Add selected tasks',form=>{
+   const add=collect(form)
+   if(!add.length||add.some(t=>!t.title||!t.due))throw Error('Select at least one task and check titles and dates.')
+   change('Routine added',()=>{tasks.unshift(...add);dateFilter=category=search='';page='tasks';filter='All';sort='Due date'})
+   draftSpeech=''
+ })
+ function collect(f){
+  return rows.flatMap((r,i)=>{
+   const repeat=f['repeat'+i]
+   return !f['use'+i]?[]:[{...make(f['title'+i].trim(),f['cat'+i],f['prio'+i],f['due'+i]),id:r.id,time:f['time'+i],estimate:f['mins'+i],repeat,recurring:repeat!=='never'}]
+  })
+ }
+ const form=$('dialog form')
+ function check(){
+  const add=collect(Object.fromEntries(new FormData(form)))
+  const all=mine().concat(add)
+  let count=0
+  rows.forEach((r,i)=>{
+   const task=add.find(t=>t.id===r.id)
+   const clash=task&&all.find(t=>t!==task&&conflict(task,t))
+   $('#clash'+i).textContent=clash?'Overlaps with '+clash.title:''
+   $('#clash'+i).hidden=!clash
+   if(clash)count++
+  })
+  $('#loadSummary').textContent=add.length+' selected · '+add.reduce((s,t)=>s+Number(t.estimate||0),0)+' min scheduled'+(count?' · '+count+' overlaps':'')
+ }
+ $('#slotFill').onclick=()=>{
+  const start=$('#slotStart').value,minutes=Number($('#slotLength').value)
+  if(!start||!Number.isInteger(minutes)||minutes<1||minutes>1440){reportSlot('Enter a start and duration');return}
+  const items=collect(Object.fromEntries(new FormData(form)))
+  const busy=[...mine(),...items.filter(t=>t.time)]
+  let filled=0
+  for(const item of items.filter(t=>!t.time&&t.due)){
+   const slot=freeSlot(item,busy,mins(start),+item.estimate||minutes)
+   if(!slot)continue
+   const i=rows.findIndex(r=>r.id===item.id)
+   form.elements['time'+i].value=slot.time
+   form.elements['mins'+i].value=slot.estimate
+   busy.push(slot);filled++
+  }
+  check();reportSlot(filled?'Suggested '+filled+' times':'No available untimed tasks or slots')
+ }
+ function reportSlot(msg){$('#slotFill').textContent=msg}
+ form.oninput=check;check()
+}
+
 function plan(){
- sheet('Plan a goal',`<label>Goal<input name=goal required autofocus maxlength=120 placeholder="e.g. Prepare for the biology exam"></label>
+ sheet('Fury AI',`<div class="row pills furyModes"><i class=slider></i><button type=button data-act=fury>Work routine</button><button type=button class=selected data-act=goalPlan>Single goal</button></div><label>Goal<input id=spokenGoal name=goal required autofocus maxlength=120 placeholder="e.g. Prepare for the biology exam"></label>
  <label>Category<select name=category>${options(categories,category||'Study')}</select></label>
  <label>Start date<input name=date required type=date value="${day()}"></label>
- <button type=button class=out data-act=voice>Dictate goal</button>
+ <button type=button class=out data-act=record id=record>Dictate goal</button><small id=speechStatus role=status></small><select id=voiceLang aria-label="Speech language"><option value=hi-IN>हिन्दी</option><option value=en-IN>English · India</option><option value=auto>Hinglish</option></select>
  ${window.LanguageModel?'<label class=goalrow><input type=checkbox name=ai>Use browser AI if available</label>':''}
  <small>Review a four-step plan before adding tasks. Dictation may use an online speech service.</small>`,'Preview plan',async f=>{
  if(!f.goal.trim())throw Error('Enter a goal.')
@@ -907,8 +1349,7 @@ function plan(){
  return false
  })
 }
-let mic
-modal.onclose=()=>mic?.abort()
+modal.onclose=()=>{if(!modal.open)abortSpeech()}
 function go(p,c=''){page=p;dateFilter='';category=c;search='';searchOpen=false;filter='All';draw(true)}
 function choose(title,items,act){sheet(title,items.map(x=>`<button type=button class=out data-act="${act}:${x}">${x}</button>`).join(''))}
 document.addEventListener('pointerdown',()=>{if(me.soundEnabled!==false&&window.AudioContext){audio=audio||new AudioContext();audio.resume()}})
@@ -916,14 +1357,14 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('[data-act]')
  if(!b)return
  const [a,v]=b.dataset.act.split(':'),t=tasks[v]
- if(a==='voice'){
- const C=window.SpeechRecognition||window.webkitSpeechRecognition
- const fail=()=>{if($('#error')){$('#error').hidden=false;$('#error').textContent='Dictation unavailable here. Type the goal above.'}}
- if(!C)return fail()
- mic=new C();mic.lang='en-IN';mic.onresult=e=>{$('[name=goal]').value=e.results[0][0].transcript}
- mic.onerror=fail;mic.onend=()=>{b.disabled=false;b.textContent='Dictate goal'}
- b.disabled=true;b.innerHTML='<span class=ticks>'+Array.from({length:7},(_,i)=>'<i style="animation-delay:-'+i*95+'ms"></i>').join('')+'</span> Listening…';try{mic.start()}catch{mic.onend();fail()}return
+ if(blockClick&&e.detail&&performance.now()<blockClick.until&&blockClick.rail.contains(b))return
+ if(a==='record'){speechLang=$('#voiceLang').value;record();return}
+ if(a==='fury'||a==='goalPlan'){
+  if(speaking||analysing)return
+  if(a==='fury')fury();else{plan();$('#voiceLang').value=speechLang}
+  return
  }
+ if(a==='close')abortSpeech()
  if(a==='priority'){
  $('#priority').value=v.toLowerCase();b.parentNode.querySelectorAll('button').forEach(x=>{x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',x===b)});slide();return
  }
@@ -940,7 +1381,7 @@ document.addEventListener('click',e=>{
  case 'order':sort=v;draw();break
  case 'filter':filter=v;if(dateFilter){dateFilter='';draw();break}b.parentNode.querySelectorAll('button').forEach(x=>{x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',x===b)});slide();cards();$('#cards').classList.remove('filtered');void $('#cards').offsetHeight;$('#cards').classList.add('filtered');break
  case 'reset':go('tasks');break
- case 'plan':plan();break
+ case 'plan':fury();break
  case 'new':editor();break
  case 'edit':editor(t);break
  case 'toggle':if(!t.completed)burst(b);toggle(t);break
@@ -978,11 +1419,13 @@ document.addEventListener('click',e=>{
 })
 document.oninput=e=>{
  if(e.target.id==='goal')e.target.parentNode.firstChild.textContent='Daily goal · '+e.target.value+' tasks'
+ if(e.target.id==='speech')draftSpeech=e.target.value
  if(e.target.name==='pw')strength()
  if(e.target.id==='lookup')document.querySelectorAll('#directory>div').forEach(x=>x.hidden=!x.textContent.toLowerCase().includes(e.target.value.toLowerCase()))
  if(e.target.id==='query'){search=e.target.value;$('#find button').hidden=!search;$('kbd').hidden=!!search;cards()}}
 document.onchange=async e=>{
  const el=e.target
+ if(el.id==='voiceLang'){speechLang=el.value;put('voiceLang',speechLang);return}
  if(el.id==='logFilter'){document.querySelectorAll('#directory>div').forEach(x=>x.hidden=el.value!=='All'&&x.dataset.kind!==el.value.toLowerCase())}
  else if(el.dataset.step){
  const [i,j]=el.dataset.step.split(':');tasks[i].sample=false;tasks[i].subtasks[j].done=el.checked;save();cards()
@@ -1006,6 +1449,7 @@ document.onkeydown=e=>{
  if(e.key==='/'){e.preventDefault();if(page!=='tasks')go('tasks');searchOpen=true;draw();$('#query').focus()}
  if(e.key==='n'){e.preventDefault();if(page!=='tasks')go('tasks');editor()}
  if(e.key==='f')go('focus')
+ if(e.key==='r'){e.preventDefault();fury()}
 }
 window.addEventListener('storage',e=>{
  if(e.key==='workit_v4_session'||e.key==='workit_v4_users'||e.key==='workit_v4_tasks')location.reload()
@@ -1013,4 +1457,12 @@ window.addEventListener('storage',e=>{
 if(me===guest&&!read('guestActive',false)&&(!tasks.some(t=>!t.sample)||users.length))gate('login')
 else{draw();tick()}
 presence();setInterval(presence,30000)
+if(window.requestAnimationFrame){
+ const boot=$('#boot')
+ Promise.race([document.fonts.ready,new Promise(resolve=>setTimeout(resolve,800))]).then(()=>{
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   boot.classList.add('ready');setTimeout(()=>boot.remove(),240)
+  }))
+ })
+}
 </script></body></html>

@@ -1,4 +1,4 @@
-WORK IT 2.1
+WORK IT 2.2
 Offline task planner for desktop and mobile browsers
 
 QUICK START
@@ -55,3 +55,51 @@ steps in the preview before adding them. Dates and estimates are for planning.
 No background alarm service is required or included.
 The owner can open Manage users from Profile to inspect local counts, filter
 activity, suspend a user or reset a session. There is no global admin password.
+
+VERSION 2.2 — FURY AI
+Open the microphone button or press R. Work routine accepts a whole
+transcript or several recordings of up to five minutes each. Use Record
+more to append. Choose Single goal to keep the earlier four-step planner.
+
+Try these examples
+  Tomorrow at 7 am walk for 30 minutes then study at 9 am for one hour.
+  कल सुबह साढ़े छह बजे योग 30 मिनट फिर शाम पाँच बजे जिम जाना है।
+  Kal subah 7 baje padhai 1 ghanta phir shaam 6 baje gym 45 minutes.
+
+The scheduler recognises common dates, weekdays, clock times, ranges,
+durations, priority and daily or weekly repeats. It interprets kal as
+tomorrow. Use explicit AM/PM and date words and say then or phir between
+activities. Speech and parsing can make mistakes. Read each row, change
+times and deselect anything unwanted. Review warns about time overlaps
+with open tasks and other selected rows, using one minute for a task with
+no duration. It checks scheduled dates only, not future repeat instances.
+The optional free-slot tool fills blank times in order, using the chosen
+start time and duration. Saving a routine can be undone as one action.
+
+WINDOWS DESKTOP
+The microphone uses multilingual Whisper Small. Its first use downloads
+about 252 MB. Optional sentence splitting uses Qwen2.5 0.5B Instruct
+and downloads about 794 MB on first use. These are separate downloads,
+not included in the installer. They run locally via Transformers.js in
+a separate process. Allow internet access for initial model setup.
+Weights are cached in the Electron user data folder under fury-models.
+No API key is needed. The app passes recorded audio to the local speech
+worker. It does not save recordings to disk. Text remains editable.
+For difficult code switching, try the dominant language instead of Auto.
+
+Model sources
+https://huggingface.co/onnx-community/whisper-small
+https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct
+
+BROWSER
+The standalone HTML uses the browser's speech service, which may send
+audio online. Hinglish uses the Hindi recogniser in this mode. Type or
+paste the transcript if speech is unavailable. An on-device browser
+language model is optional where available. Both editions can parse
+typed schedules offline without a language model. AI is used for
+sentence breaks only. Rewrites that change the transcript are rejected.
+
+NAVIGATION
+Hold and drag across the floating dock or a segmented control, then let
+go to select. Drag away vertically to cancel. Arrow keys, Home and End
+work when a tab is focused. Use Reduce motion in Profile to limit motion.
