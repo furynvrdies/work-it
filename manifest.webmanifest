@@ -1,0 +1,25 @@
+{
+  "name": "Work It",
+  "short_name": "Work It",
+  "description": "Task planner, focus timer and Fury AI routine builder",
+  "display": "standalone",
+  "start_url": "./",
+  "scope": "./",
+  "id": "./",
+  "theme_color": "#09090a",
+  "background_color": "#09090a",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
