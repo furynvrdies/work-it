@@ -478,6 +478,32 @@ dialog:has(.routineItem) .primary{position:sticky;bottom:0;z-index:3;box-shadow:
 
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .reduce *{animation:none!important;transition:none!important}
+#boot{transition:opacity .32s ease-out}#boot>div{transition:transform .34s var(--motion)}#boot.ready>div{transform:translateY(-9px) scale(.975)}
+body:before,body:after{content:"";position:fixed;inset:0 0 auto;height:calc(19px + env(safe-area-inset-top,0px));background:linear-gradient(var(--bg),transparent);pointer-events:none;z-index:5;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);mask-image:linear-gradient(black,transparent);-webkit-mask-image:linear-gradient(black,transparent)}
+body:after{top:auto;bottom:0;height:calc(52px + env(safe-area-inset-bottom,0px));transform:rotate(180deg)}
+.dock nav{background:linear-gradient(155deg,#ffffff15,transparent 45%,#ffffff0b),#151519bd;backdrop-filter:blur(25px) saturate(155%);-webkit-backdrop-filter:blur(25px) saturate(155%);box-shadow:inset 0 1px 1px #ffffff40,inset 0 -1px 1px #ffffff12,0 8px 30px #0003}
+.light .dock nav{background:linear-gradient(155deg,#ffffffae,transparent),#f7f7f9aa}
+.dock nav .slider{background:linear-gradient(155deg,#fff3,#fff1);box-shadow:inset 0 1px 1px #ffffff55,0 2px 7px #0002}
+.light .dock nav .slider{background:#fffd}
+.dock nav button svg,.check,.brand svg{transition:transform .28s var(--motion)}
+.dock nav button.candidate svg,.dock nav button:active svg,.brand:active svg{transform:scale(1.16) translateY(-2px)}
+button.check:active{transform:scale(.78)}
+.enter .box,.authbox.enter form{animation:liftIn .38s var(--motion) backwards}
+@keyframes liftIn{from{opacity:0;transform:translateY(9px)}}
+.authbox .credit{text-align:center;margin-top:16px;font-size:11px;letter-spacing:.16em;color:var(--muted)}
+.challenge{display:flex;align-items:center;gap:10px}.challenge b{background:radial-gradient(#91919155 .8px,transparent 1px) 0 0/5px 5px,var(--soft);padding:12px 15px;border-radius:14px;white-space:nowrap;font-size:18px;letter-spacing:2px}
+.challenge input{min-width:0;width:100%}
+.win{position:fixed;inset:0;z-index:80;display:grid;place-items:center;pointer-events:none;background:radial-gradient(circle,#0008,transparent 74%);animation:winFade 2.9s both}
+.win strong{position:relative;display:grid;justify-items:center;gap:5px;color:white;background:#101013ed;border:1px solid #fff5;box-shadow:0 18px 70px #0006,inset 0 1px #fff4;padding:27px 39px;border-radius:42px;font-size:15px;animation:winPop .65s cubic-bezier(.23,1.55,.34,1) both}
+.win em{font:bold 58px/1.1 system-ui;letter-spacing:-4px}.win i{position:absolute;width:9px;height:17px;border-radius:3px;animation:scatter 2.45s ease-out both}
+.win strong:before,.win strong:after{content:"";position:absolute;inset:0;border:1px solid #fff9;border-radius:inherit;animation:ripple 1.35s ease-out both}
+.win strong:after{animation-delay:.22s}
+@keyframes ripple{to{transform:scale(1.65);opacity:0}}
+@keyframes scatter{0%{transform:translateY(15vh) scale(.1)}42%{opacity:1;transform:translate(var(--x),var(--y)) rotate(320deg)}100%{opacity:0;transform:translate(var(--end),55vh) rotate(820deg)}}
+@keyframes winFade{0%,100%{opacity:0}10%,77%{opacity:1}}
+@keyframes winPop{from{transform:scale(.55) rotate(-9deg);opacity:0}}
+.reduce .win *,.reduce .win,.reduce .win strong:before,.reduce .win strong:after{animation:none!important}
+@media(prefers-reduced-motion:reduce){.win,.win *,.win strong:before,.win strong:after{animation:none!important}}
 </style>
 <body><div id=boot role=status aria-label="Loading Work It"><div><i></i><i></i><i></i><i></i><i></i><i></i></div></div><aside></aside><main><div id=view></div></main><dialog></dialog><div id=notice role=status class=row hidden></div>
 <script>
@@ -516,10 +542,11 @@ const mine=()=>tasks.filter(t=>!t.completed)
 const completedToday=()=>tasks.filter(t=>t.completed&&t.completedAt&&day(0,new Date(t.completedAt))===day()).length
 function save(){
  if(undo){notice.hidden=true;undo=null}
- put('tasks',[...read('tasks',[]).filter(t=>t.userId!==me.id),...tasks])}
+ put('tasks',[...read('tasks',[]).filter(t=>t.userId!==me.id),...tasks]);queueVault()}
 function prefs(){
  if(me===guest)put('guest',me)
  else put('users',users)
+ queueVault()
 }
 function toast(msg,fn){
  clearTimeout(toastId);undo=fn
@@ -681,11 +708,12 @@ function toggle(t){
  }
  }else tasks=tasks.filter(x=>x.parent!==t.id||x.completed||x.subtasks.some(s=>s.done)||x.modified)
  })
+ if(t.completed&&completedToday()===(me.dailyGoal||5))celebrate()
  if(t.completed)$(`[data-index="${tasks.indexOf(t)}"] .check`)?.classList.add('pop')
 }
 let audio
 function feedback(){
- if(me.hapticEnabled!==false&&navigator.userActivation?.hasBeenActive)navigator.vibrate?.(20)
+ pulse()
  if(me.soundEnabled!==false&&audio){
  const o=audio.createOscillator(),g=audio.createGain()
  o.frequency.value=740;g.gain.value=.07;g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.26)
@@ -785,6 +813,129 @@ function strength(){
 function passwordField(name,label){
  return `<label>${label}<span class=field><input required name="${name}" type=password autocomplete="${name==='pw'?'new':'current'}-password" ${name==='pw'?'minlength=10':''}>${btn('reveal:'+name,'eye','Show or hide password','mini')}</span></label>`
 }
+let passedCheck=false,challengeAnswer
+function refreshCheck(){
+ const n=()=>2+Math.floor(Math.random()*8),a=n(),b=n()
+ challengeAnswer=String(a+b)
+ $('#sum').textContent=a+' + '+b
+ $('#answer').value=''
+ $('#answer').oninput=()=>$('#answer').setCustomValidity('')
+}
+function verifyCheck(){
+ if(passedCheck)return true
+ const field=$('#answer')
+ if(field.value.trim()!==challengeAnswer){
+  field.setCustomValidity('Check the sum and try again.')
+  field.reportValidity();return false
+ }
+ return passedCheck=true
+}
+function pulse(){
+ if(me.hapticEnabled===false)return
+ if(window.WorkItPhone)window.WorkItPhone.tap()
+ else navigator.vibrate?.(18)
+}
+function celebrate(){
+ if(read('goal_'+me.id,'')===day())return
+ put('goal_'+me.id,day())
+ const burst=document.createElement('div')
+ burst.className='win';burst.setAttribute('role','status')
+ if(!me.reduce&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  for(let i=0;i<76;i++){
+   const part=document.createElement('i'),x=Math.random()*106-53
+   part.style.cssText='--x:'+x+'vw;--end:'+x*1.35+'vw;--y:'+(-Math.random()*52-2)+'vh;background:'+['#ffc65b','#7bdeff','#fc81bc','#a991ff','#81f6bd','#fff'][i%6]+';animation-delay:'+Math.random()*.28+'s;border-radius:'+(i%3?'3px':'50%')
+   burst.append(part)
+  }
+ }
+ burst.insertAdjacentHTML('beforeend','<strong><em>100%</em>Daily goal complete</strong>')
+ document.body.append(burst);setTimeout(()=>burst.remove(),2900)
+}
+function profileCopy(){
+ const {username,avatar,dailyGoal,focusMinutes,soundEnabled,hapticEnabled,light,reduce,timer}=me
+ return {workIt:2,profile:{username,avatar,dailyGoal,focusMinutes,soundEnabled,hapticEnabled,light,reduce,timer,voiceLang:speechLang},tasks}
+}
+function encode64(data){
+ let s=''
+ for(let i=0;i<data.length;i+=8192)s+=String.fromCharCode(...data.subarray(i,i+8192))
+ return btoa(s)
+}
+const decode64=str=>Uint8Array.from(atob(str),c=>c.charCodeAt(0))
+async function vaultKey(password,salt){
+ const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey'])
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},true,['encrypt','decrypt'])
+}
+async function pack(key,salt){
+ const iv=crypto.getRandomValues(new Uint8Array(12))
+ const encrypted=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(profileCopy())))
+ const payload=JSON.stringify({vault:1,salt:encode64(salt),iv:encode64(iv),body:encode64(new Uint8Array(encrypted))})
+ if(payload.length>5000000)throw Error('Backup exceeds 5 MB.')
+ return payload
+}
+function vault(){
+ sheet('Encrypted backup','<p>Choose Drive or iCloud Drive in the file picker. Keep this separate passphrase safe. You need it to restore your planner on another device.</p><label>Backup passphrase<input name=secret type=password required minlength=12 autocomplete=new-password placeholder="At least 12 characters"></label><label>Confirm passphrase<input name=again type=password required autocomplete=new-password></label>','Create backup',async f=>{
+ if(f.secret!==f.again)throw Error('Passphrases do not match.')
+ const salt=crypto.getRandomValues(new Uint8Array(16)),key=await vaultKey(f.secret,salt)
+ const payload=await pack(key,salt)
+ if(window.WorkItPhone?.linkBackup){
+  const raw=await crypto.subtle.exportKey('raw',key)
+  pendingVault={salt:encode64(salt),key:encode64(new Uint8Array(raw))}
+  window.WorkItPhone.linkBackup(payload,me.id);return
+ }
+ const file=new File([payload],'Work-It-'+day()+'.json',{type:'application/json'})
+ if(navigator.canShare?.({files:[file]})){
+  try{await navigator.share({files:[file]});return}catch(e){if(e.name==='AbortError')return}
+ }
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(file);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ })
+}
+var pendingVault,vaultTimeout
+window.backupLinked=ok=>{
+ if(ok&&pendingVault){put('vault_'+me.id,pendingVault);queueVault();if(page==='user')draw();toast('Backup linked. Changes will save automatically.')}
+ else toast('Backup not linked.')
+ pendingVault=null
+}
+window.backupWritten=ok=>{
+ if(ok){put('backupDate_'+me.id,Date.now());if($('#stamp'))$('#stamp').textContent='Last saved '+new Date().toLocaleString()}
+ else toast('Backup failed. Check Drive or reconnect your backup.')
+}
+function queueVault(){
+ if(!window.WorkItPhone?.writeBackup)return
+ const state=read('vault_'+me.id,null)
+ if(!state)return
+ clearTimeout(vaultTimeout)
+ vaultTimeout=setTimeout(async()=>{
+  try{
+   const key=await crypto.subtle.importKey('raw',decode64(state.key),'AES-GCM',false,['encrypt'])
+   const payload=await pack(key,decode64(state.salt))
+   if(read('vault_'+me.id,null)?.key===state.key)window.WorkItPhone.writeBackup(payload,me.id)
+  }catch{window.backupWritten(false)}
+ },700)
+}
+function unlock(data){
+ sheet('Restore backup','<label>Backup passphrase<input type=password required name=secret autocomplete=off></label><p>New tasks will be added. Matching task IDs stay unchanged. Your profile preferences and focus totals will be replaced.</p>','Restore',async f=>{
+  let contents
+  try{
+   const key=await vaultKey(f.secret,decode64(data.salt))
+   contents=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:decode64(data.iv)},key,decode64(data.body))))
+  }catch{throw Error('Wrong passphrase or damaged backup.')}
+  applyImport(contents,true)
+ })
+}
+function importProfile(p){
+ if(typeof p.username==='string'&&p.username.trim())me.username=p.username.trim().slice(0,42)
+ if(typeof p.avatar==='string'&&p.avatar.length<300000)me.avatar=p.avatar
+ for(const k of ['light','soundEnabled','hapticEnabled','reduce'])me[k]=p[k]!==false
+ me.reduce=!!p.reduce;me.light=!!p.light
+ me.dailyGoal=Math.min(30,Math.max(1,Math.floor(Number(p.dailyGoal)||5)))
+ me.focusMinutes=Math.max(0,Number(p.focusMinutes)||0)
+ if(['hi-IN','en-IN','auto'].includes(p.voiceLang)){speechLang=p.voiceLang;put('voiceLang',speechLang)}
+ if(p.timer&&[5,15,25].includes(p.timer.minutes)){
+  timer={minutes:p.timer.minutes,left:Math.max(0,Math.min(p.timer.minutes*60,p.timer.end?Math.ceil((p.timer.end-now())/1000):Number(p.timer.left)||0)),task:String(p.timer.task||''),end:0}
+  me.timer=timer
+ }
+ prefs()
+}
 function gate(mode){
  window.scrollTo(0,0)
  notice.hidden=true
@@ -801,14 +952,17 @@ function gate(mode){
  ${reset?'<label>Saved recovery code<input name=code required></label>':''}
  ${create||reset?passwordField('pw','New password')+`<div><div class=meter><i id=strength></i></div><small id=strengthText>10+ characters, mixed case, number and symbol</small><button type=button class=mini data-act=generate>Generate strong password</button></div>`:passwordField('current','Password')}
  ${create&&!users.length?'<small>The first account manages profiles on this device.</small>':''}
+ ${passedCheck?'':'<label>Quick check<span class="challenge"><b id=sum></b><input id=answer inputmode=numeric maxlength=2 autocomplete=off placeholder="Answer" aria-label="Answer to quick check"><button class=mini type=button data-act=refreshCheck>New sum</button></span></label>'}
  <p class=danger id=error hidden></p><button class=primary>${create?'Create account':reset?'Save password':'Sign in'}</button>
  ${create?'':`<button type=button class=mini data-act="${reset?'login':'recover'}">${reset?'Back to sign in':'Forgot password?'}</button>`}
  </form><button class=mini style="margin:17px auto" data-act=guest>Continue as guest</button>
- <div class="hint muted">Local storage · This device only</div></div>`
+ <div class="hint muted">Local sign-in · Encrypted backups in Profile</div><div class=credit>Design by Fury</div></div>`
+ if(!passedCheck)refreshCheck()
  if(prev&&$('#access .slider')){const s=$('#access .slider');s.style.transform=prev;s.style.width='48%';s.getBoundingClientRect()}
  slide()
  $('#access').onsubmit=async e=>{
  e.preventDefault()
+ if(!verifyCheck())return
  const b=$('#access .primary');loading(b,true)
  try{
  const f=Object.fromEntries(new FormData(e.target))
@@ -857,6 +1011,9 @@ function profile(){
  <div class="row wrap">${me===guest?'<button class=primary data-act=login>Sign in</button><button class=out data-act=signup>Create account</button>':'<button class=out data-act=password>Change password</button><button class=out data-act=recovery>Recovery code</button><button class=out data-act=logout>Sign out</button>'}
  ${me.owner?'<button class=out data-act=admin>Manage users</button>':''}</div>
  <small>Local profiles only. Guest tasks stay separate. Anyone with access to this device’s storage can read local data.</small></div>
+ <div class="box stack"><h3>Encrypted backup</h3>
+ <p class=muted>Save tasks, focus history, profile and settings. ${window.WorkItPhone?'Choose a Drive file to automatically save changes from this phone.':'Save a copy to Files or iCloud Drive after making changes.'} Use Import tasks to restore it. Login credentials stay local.</p>
+ ${window.WorkItPhone&&read('vault_'+me.id,null)?'<small id=stamp>Last saved '+new Date(read('backupDate_'+me.id,Date.now())).toLocaleString()+'</small><button class=out data-act=unlink>Stop automatic backups</button>':'<button class=out data-act=vault>Create encrypted backup</button>'}</div>
  <div class="box stack"><h3>Task backups</h3><p class=muted>Save a JSON copy before switching browsers or devices. Imports add new tasks and skip matching IDs.</p>
  <div class="row wrap"><button class=out data-act=export>Export tasks</button><button class=out data-act=import>Import tasks</button><input hidden id=file type=file accept=".json"></div></div>
  <small>Shortcuts · N for a task · / to search · F for focus · Esc to close</small>`
@@ -870,7 +1027,13 @@ async function restore(file){
  if(!file)return
  try{
  if(file.size>5000000)throw Error()
- const data=JSON.parse(await file.text()),ids=new Set(tasks.map(t=>t.id))
+ const data=JSON.parse(await file.text())
+ if(data.vault===1)return unlock(data)
+ applyImport(data,false)
+ }catch{toast('Choose a valid Work It backup under 5 MB')}
+}
+function applyImport(data,encrypted){
+ const ids=new Set(tasks.map(t=>t.id))
  if(data.app==='Work It'&&Array.isArray(data.tasks))for(const t of data.tasks){
  t.note=t.note||'';t.due=t.due||'';t.subtasks=t.subtasks||[]
  if(t.due&&!/^\d{4}-\d\d-\d\d$/.test(t.due)){t.note+=(t.note?'\n':'')+'Original due date: '+t.due;t.due=/^today|^tomorrow/i.test(t.due)?day(/^tomorrow/i.test(t.due)?1:0):''}
@@ -881,11 +1044,13 @@ async function restore(file){
  if(!t||typeof t.id!=='string'||!t.id||typeof t.title!=='string'||!t.title.trim()||!categories.includes(t.category)||!priorities.includes(t.priority)||typeof t.note!=='string'||typeof t.completed!=='boolean'||!Number.isFinite(t.createdAt)||typeof t.due!=='string'||(t.due&&(!/^\d{4}-\d\d-\d\d$/.test(t.due)||day(0,new Date(t.due+'T12:00'))!==t.due))||!Array.isArray(t.subtasks)||t.subtasks.some(s=>typeof s.text!=='string'||typeof s.done!=='boolean'))throw Error()
  if(ids.has(t.id))continue
  ids.add(t.id)
- add.push({...make(t.title,t.category,t.priority,t.due),pinned:!!t.pinned,time:typeof t.time==="string"?t.time:"",estimate:Number(t.estimate)||"",id:t.id,note:t.note,createdAt:t.createdAt,completed:t.completed,completedAt:Number(t.completedAt)||null,subtasks:t.subtasks,recurring:!!t.recurring,repeat:t.repeat==='weekly'?'weekly':'daily',parent:String(t.parent||''),minutes:Number(t.minutes)||0})
+ add.push({...make(t.title,t.category,t.priority,t.due),modified:!!t.modified,pinned:!!t.pinned,time:typeof t.time==="string"?t.time:"",estimate:Number(t.estimate)||"",id:t.id,note:t.note,createdAt:t.createdAt,completed:t.completed,completedAt:Number(t.completedAt)||null,subtasks:t.subtasks,recurring:!!t.recurring,repeat:t.repeat==='weekly'?'weekly':'daily',parent:String(t.parent||''),minutes:Number(t.minutes)||0})
+ }
+ if(encrypted&&data.profile){
+  importProfile(data.profile);tasks.push(...add);save();draw();toast('Profile restored · '+add.length+' tasks added');return
  }
  if(!add.length)return toast('No new tasks')
  sheet('Import tasks?',`<p>Add ${add.length} tasks to this workspace?</p>`,'Import',()=>change('Imported tasks',()=>tasks.push(...add)))
- }catch{toast('Choose a valid Work It backup under 5 MB')}
 }
 async function hash(p,s,modern){
  const enc=new TextEncoder(),api=crypto.subtle
@@ -1358,6 +1523,9 @@ document.addEventListener('click',e=>{
  if(!b)return
  const [a,v]=b.dataset.act.split(':'),t=tasks[v]
  if(blockClick&&e.detail&&performance.now()<blockClick.until&&blockClick.rail.contains(b))return
+ if(a==='refreshCheck'){refreshCheck();return}
+ if(a==='guest'&&!verifyCheck())return
+ if(a!=='toggle')pulse()
  if(a==='record'){speechLang=$('#voiceLang').value;record();return}
  if(a==='fury'||a==='goalPlan'){
   if(speaking||analysing)return
@@ -1413,6 +1581,8 @@ document.addEventListener('click',e=>{
  else{me.avatar=pic;prefs();draw()}
  break}
  case 'suspend':if(me.owner&&users[v]&&users[v]!==me){const u=users[v];u.suspended=!u.suspended;u.resetSessionAt=now();prefs();logEvent((u.suspended?'Suspended ':'Enabled ')+u.username,'security');admin('Users')}break
+ case 'vault':vault();break
+ case 'unlink':put('vault_'+me.id,null);window.WorkItPhone.unlinkBackup(me.id);draw();break
  case 'export':backup();break
  case 'import':$('#file').click();break
  }
@@ -1459,9 +1629,9 @@ else{draw();tick()}
 presence();setInterval(presence,30000)
 if(window.requestAnimationFrame){
  const boot=$('#boot')
- Promise.race([document.fonts.ready,new Promise(resolve=>setTimeout(resolve,800))]).then(()=>{
+ Promise.race([document.fonts.ready,new Promise(resolve=>setTimeout(resolve,450))]).then(()=>{
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
-   boot.classList.add('ready');setTimeout(()=>boot.remove(),240)
+   boot.classList.add('ready');setTimeout(()=>boot.remove(),350)
   }))
  })
 }

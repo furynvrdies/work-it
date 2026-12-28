@@ -2,3 +2,12 @@ node_modules/
 dist/
 .env
 *.log
+
+android/signing/
+android/out/
+android/sdk/
+android/assets/
+pages/
+*.p12
+*.jks
+*.keystore

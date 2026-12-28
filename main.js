@@ -57,6 +57,7 @@ app.on('before-quit',stopInference)
 
 function createWindow() {
   const win = new BrowserWindow({
+    fullscreen: true,
     width: 1180,
     height: 840,
     minWidth: 360,
@@ -73,6 +74,10 @@ function createWindow() {
     }
   });
 
+  win.webContents.on("before-input-event", (event, key) => {
+    if (key.type !== "keyDown" || key.isAutoRepeat) return
+    if (key.key === "F11") { event.preventDefault(); win.setFullScreen(!win.isFullScreen()) }
+  })
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   win.webContents.on('will-navigate', event => event.preventDefault());
   session.defaultSession.setPermissionRequestHandler((sender, permission, callback, details) => {

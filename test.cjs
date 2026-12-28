@@ -10,7 +10,7 @@ eval(code+`
 ;(async()=>{
 const act=a=>handlers.click({target:{closest:()=>({dataset:{act:a}})}})
 const submit=async data=>{await $('dialog form').onsubmit({preventDefault(){},target:data});if(modal.open)throw Error($('#error').textContent)}
-act('guest');assert.equal(tasks.length,5)
+$('#answer').value=challengeAnswer;act('guest');assert.equal(tasks.length,5)
 act('new')
 await submit({title:'<Test>',category:'Work',priority:'low',due:day(),repeat:'weekly',steps:'one\\ntwo',note:'memo'})
 assert($('#cards').innerHTML.includes('&#60;Test&#62;'))

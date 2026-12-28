@@ -1,0 +1,70 @@
+html{min-height:100%;background-color:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px);overscroll-behavior-y:contain;touch-action:manipulation}
+body:has(dialog[open]) .dock{visibility:hidden}
+main{padding-bottom:calc(118px + env(safe-area-inset-bottom,0px))}
+.dock{bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(94vw,500px)}
+#notice{bottom:calc(93px + env(safe-area-inset-bottom,0px))}
+dialog{overscroll-behavior:contain}
+dialog[open]{max-height:calc(100dvh - env(safe-area-inset-top,0px) - 10px);padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+input,select,textarea{max-width:100%;scroll-margin-block:70px}
+input[type=date],input[type=time]{min-height:44px;min-width:0}
+.form,label,.voicebar,.stack{min-width:0}
+#query{min-width:0}
+@media(pointer:coarse){
+ body{background-attachment:scroll;-webkit-tap-highlight-color:transparent}
+ button{touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+ nav,nav button,.pills,.pills button{touch-action:pan-y}
+ .card,.box{transition:none}
+ .card>.row{gap:10px}
+ .card>.row>.mini,.check,.icon,.meta button{position:relative}
+ .check:after,.icon:after,.card>.row>.mini:after,.meta button:after{content:'';position:absolute;inset:-7px}
+ .toolbar .icon:after{inset:-3px}
+ .check{width:24px;height:24px}
+ .gates,.authbox{min-width:0}
+ .gates{min-height:calc(100dvh - env(safe-area-inset-top,0px));padding-bottom:env(safe-area-inset-bottom,0px)}
+ .authbox{padding:24px 0}
+ .pills button{min-height:36px}
+ nav button{min-height:52px}
+ .mini{min-height:36px}
+ .field .mini{top:2px}
+ #view input:not([type=checkbox]),#view textarea,#view select,#find #query,dialog input:not([type=checkbox]),dialog textarea,dialog select{font-size:16px}
+ .routineItem .row label{min-width:0}
+ .topbar{height:68px}
+ .dock nav{-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+ dialog::backdrop{-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+ dialog form{gap:12px}
+ .week button{min-height:48px}
+ .card .meta{row-gap:6px}
+ .card .meta button{min-height:24px}
+ .pills button:hover{background:none}
+ .check:not(.checked):hover{background:transparent}
+ .done .check:hover{background:var(--accent)}
+ .flag.high{display:flex}
+ .progressbox{contain:paint}
+ input[type=file]{font-size:13px!important}
+}
+@media(max-width:370px){
+ .topbar .row{gap:6px}.brand{font-size:13px;letter-spacing:1px}
+ .toolbar .pills button{font-size:11px;padding-inline:2px}
+ .dashboard .progressbox{padding:13px}
+ .authbox form{padding:18px}.box{padding:15px}
+ dialog form .row{gap:7px}dialog form input:not([type=checkbox]),dialog form select{padding-inline:6px}
+ header h1{font-size:22px}.voicebar #record{padding:8px}
+ .meta{gap:6px}.card>.row{gap:8px}
+ .preset{width:39px;height:39px}
+}
+@media(max-height:520px) and (pointer:coarse){
+ .gates .brand{flex-direction:row;justify-content:center}
+ .authbox .brand svg{width:38px;height:38px;padding:5px}
+ .topbar{height:52px}
+ header{margin-block:14px}
+ .dock{bottom:calc(5px + env(safe-area-inset-bottom,0px))}
+ .dock nav button{flex-direction:row;min-height:38px}
+ .dock .mic{width:46px;height:46px}
+ #view .clock{width:135px;height:135px}
+ .summary{position:static}
+}
+@media(max-height:580px){body:has(input:focus,textarea:focus) .dock{visibility:hidden}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@supports not selector(:has(*)){.toolbar{min-width:0}}
+

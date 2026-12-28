@@ -1,4 +1,4 @@
-WORK IT 2.2
+WORK IT 2.3
 Offline task planner for desktop and mobile browsers
 
 QUICK START
@@ -103,3 +103,32 @@ NAVIGATION
 Hold and drag across the floating dock or a segmented control, then let
 go to select. Drag away vertically to cancel. Arrow keys, Home and End
 work when a tab is focused. Use Reduce motion in Profile to limit motion.
+
+VERSION 2.3
+F11 toggles full screen on desktop. On iPhone use Safari > Share >
+Add to Home Screen and launch from the icon. The quick sum on sign-in
+is local and provides no server-side bot protection.
+
+Profile > Encrypted backup saves a portable copy including preferences,
+photo, focus data and tasks. Keep your passphrase separately. On Android
+choose a writable cloud document provider with persistent access.
+Automatic saves replace that file from one device only. The encryption
+key is retained in local app storage until you stop automatic backups.
+Use Import tasks to restore a snapshot. Matching task IDs are skipped.
+Cloud file availability and upload completion depend on the provider.
+The plain Export tasks option is unchanged and contains no preferences.
+
+MOBILE RELEASE
+Use Python 3 and a separate gh-pages checkout at pages/ with the
+existing launcher icons. Set a higher versionCode and versionName in
+android/AndroidManifest.xml. Run python3 mobile.py, bash android/build.sh
+and python3 release.py in that order. The shell build expects Android
+build tools 35 in android/sdk/android-15, platform 35 in android/sdk/android-35,
+and Eclipse ECJ in android/sdk/ecj.jar. Keep the original signing files
+under android/signing on a private build machine. Never commit them.
+Publish the generated Pages files including version.json and its matching
+signed APK together to gh-pages. A source push alone is not a release.
+Android checks on resume and every 15 minutes in the foreground. Later
+snoozes the release for a day. Android requires installer confirmation.
+The web app checks for new service workers while open. A waiting worker
+can also activate normally after all old app windows close.
