@@ -3,6 +3,10 @@
   "short_name": "Work It",
   "description": "Task planner, focus timer and Fury AI routine builder",
   "display": "standalone",
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
   "start_url": "./",
   "scope": "./",
   "id": "./",
