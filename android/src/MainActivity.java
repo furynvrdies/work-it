@@ -72,6 +72,8 @@ public final class MainActivity extends Activity {
         settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(false);
         settings.setBlockNetworkLoads(true);
+        settings.setSafeBrowsingEnabled(true);
+        WebView.setWebContentsDebuggingEnabled(false);
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         settings.setGeolocationEnabled(false);
         settings.setSupportMultipleWindows(false);

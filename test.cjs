@@ -34,7 +34,7 @@ assert.equal(tasks.length,1)
 await submit({use0:'on',title0:'A',use1:'on',title1:'B',use2:'on',title2:'C',use3:'on',title3:'D'})
 assert.equal(tasks.length,5);act('undo');assert.equal(tasks.length,1)
 act('pin:0');assert(tasks[0].pinned);act('tomorrow:0');assert.equal(tasks[0].due,day(1));act('undo')
-act('page:chart');act('chart:Categories');assert(view.innerHTML.includes('donut'));act('chart:Heatmap');assert(view.innerHTML.includes('Last 14 days'))
+act('page:chart');act('chart:30 days');assert(view.innerHTML.includes('donut'));assert(view.innerHTML.includes('Last 30 days'));assert(view.innerHTML.includes('Last 28 days'))
 const legacy={app:'Work It',tasks:[{...tasks[0],id:'old',due:'Tomorrow'}]}
 await restore({text:()=>JSON.stringify(legacy)});await submit({});assert.equal(tasks.at(-1).due,day(1))
 const hi=routine('कल सुबह साढ़े छह बजे योग 30 मिनट फिर नौ बजे फिजिक्स पढ़ना है और शाम पाँच बजे जिम जाना है','2026-12-31')

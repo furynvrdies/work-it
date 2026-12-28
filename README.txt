@@ -1,4 +1,4 @@
-WORK IT 2.4
+WORK IT 2.5
 Offline task planner for desktop and mobile browsers
 
 QUICK START
@@ -138,3 +138,17 @@ Check a task in place. Its position is preserved unless the current
 filter excludes it. Use Done to see completed items. Stats compares
 today with yesterday by local completion date. Upload a photo in
 Profile and adjust its crop and zoom before saving it.
+
+VERSION 2.5
+The Android update prompt opens a versioned HTTPS download in a browser.
+The app no longer requests package installation access. Release checks
+verify the signing certificate, bundled HTML and permission list. Keep
+Play Protect enabled. If an app is blocked, use the web edition and
+report the exact warning, package version and file hash for review.
+The mobile build restricts scripts to the hash of its bundled code.
+
+Daily progress measures tasks completed today against the Profile goal.
+The due-today line separately counts finished items due on this date.
+Stats uses local completion dates. The dashed line shows the preceding
+period of the same length. Tap a point or a calendar day to see tasks.
+The current goal is used when comparing historical completion counts.

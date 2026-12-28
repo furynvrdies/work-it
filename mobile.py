@@ -1,5 +1,11 @@
 from pathlib import Path
 import json,hashlib
+import base64
+def secure(html):
+    code=html.split('<script>',1)[1].split('</script>',1)[0]
+    digest=base64.b64encode(hashlib.sha256(code.encode()).digest()).decode()
+    return html.replace("script-src 'unsafe-inline'", "script-src 'sha256-"+digest+"'")
+
 s=Path('index.html').read_text()
 s=s.replace('width=device-width,initial-scale=1','width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content')
 s=s.replace('</style>',Path('mobile.css').read_text()+'</style>')
@@ -26,6 +32,7 @@ web=s.replace("script-src 'unsafe-inline'", "script-src 'unsafe-inline'; worker-
 web=web.replace('<title>', '''<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Work It"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><title>''',1)
 web=web.replace('</script></body>',Path('pwa.js').read_text()+"""
 </script></body>""")
+web=secure(web)
 p=Path('pages');p.mkdir(exist_ok=True)
 (p/'index.html').write_text(web)
 (p/'.nojekyll').write_text('\n')
@@ -80,5 +87,6 @@ window.mobileBack=()=>{
 document.onkeydown=e=>{""")
 assert "window.WorkItPhone.dictate" in s
 Path('android/assets').mkdir(exist_ok=True)
-Path('android/assets/index.html').write_text(s)
+s=s.replace("script-src 'unsafe-inline'", "script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'")
+Path('android/assets/index.html').write_text(secure(s))
 
