@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; script-src 'unsafe-inline'; worker-src 'self'; manifest-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjMwIiBoZWlnaHQ9IjMwIiByeD0iOSIgZmlsbD0iIzE3MTcxOSIgc3Ryb2tlPSIjNDA0MDQ0Ii8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNCA0KSIgZD0iTTQgN2w0IDEwIDQtNyA0IDcgNC0xMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4="><meta name="theme-color" content="#09090a"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Work It"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><title>Work It</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; script-src 'sha256-R1px8uX5Zic+5K5SFw9ACicm3/bTxAFDYgRM3y/MlaM='; worker-src 'self'; manifest-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjMwIiBoZWlnaHQ9IjMwIiByeD0iOSIgZmlsbD0iIzE3MTcxOSIgc3Ryb2tlPSIjNDA0MDQ0Ii8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNCA0KSIgZD0iTTQgN2w0IDEwIDQtNyA0IDcgNC0xMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4="><meta name="theme-color" content="#09090a"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Work It"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><title>Work It</title>
 <!--Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -575,6 +575,118 @@ header{gap:8px}
 @media(max-height:520px){.clock span{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.clock .hand{display:none}}
 .reduce .clock .hand{display:none}
+/* Touch surfaces and glass */
+:root{--sky:#8fcdff;--mint:#86e4be;--frost:linear-gradient(138deg,#fff1,transparent 56%),#17171ae8;--lift:inset 0 1px 1px #ffffff14,0 8px 23px #0002}
+.light{--sky:#225dc5;--mint:#087950;--frost:linear-gradient(138deg,#fff9,transparent 56%),#ffffffe0;--lift:inset 0 1px #fff,0 6px 22px #3333420c}
+.dock nav,.dock nav *,.pills,.pills *{-webkit-tap-highlight-color:transparent!important;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+.dock nav button *,.pills button *{pointer-events:none}
+.dock nav button,.pills button{-webkit-appearance:none;appearance:none}
+.dock nav button:is(:active,:hover,:focus:not(:focus-visible)),.dock nav.scrub button,.pills.scrub button{background:none!important;box-shadow:none!important;outline:none!important}
+.dock nav button:focus-visible,.pills button:focus-visible{outline:2px solid var(--text);outline-offset:-3px;border-radius:99px}
+.dock nav.scrub .slider{background:linear-gradient(130deg,#ffffff38,#ffffff17);box-shadow:inset 0 1px 1px #fff6,0 3px 13px #0002}
+.light .dock nav.scrub .slider{background:#fff}
+.dock nav{overflow:hidden}
+.dock nav button::selection,.pills button::selection{background:transparent}
+#view .box.progressbox,.statsGrid .box,.box.center{background:var(--frost);box-shadow:var(--lift);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#view .box.progressbox{display:block;padding:21px 23px 15px}
+#view .progressbox .spread{flex-direction:row;align-items:center;gap:5px}
+#view .progressbox .chip{margin:0;background:transparent}
+#view .progressbox:before{content:'';position:absolute;right:0;top:0;bottom:0;width:65%;background:radial-gradient(#99999d40 .8px,transparent 1px) 0 0/8px 8px;mask-image:linear-gradient(90deg,transparent,#000);-webkit-mask-image:linear-gradient(90deg,transparent,#000);z-index:-1}
+#view .progressbox .number{display:flex;align-items:center;gap:10px;margin:11px 0}
+#view .number strong{font-size:36px;line-height:1.05;letter-spacing:-.06em}
+#view .number small{margin:0;font-size:13px}
+#view #remainingGoal,#view #dueToday{font-size:12px;padding:0;color:var(--muted);min-height:30px}
+#view #remainingGoal{margin-left:auto;color:var(--text)}
+#view #dueToday{margin-block:3px 6px;font-weight:400;text-align:left}
+#goalMeter{height:13px;background:var(--line);box-shadow:inset 1px 2px 5px #0003,0 1px #fff1;border-radius:24px;position:relative;overflow:hidden}
+#goalFill{display:block;height:100%;transform-origin:left;background:linear-gradient(90deg,var(--text),var(--text) 65%,var(--muted));border-radius:24px;transition:transform .65s cubic-bezier(.2,.82,.27,1);animation:stretch .65s var(--motion)}
+#goalMeter[aria-valuenow="100"] #goalFill{background:var(--mint)}
+#goalMeter span i{position:absolute;top:0;bottom:0;width:2px;background:var(--panel)}
+#view .week{padding-top:10px}
+#wallClock{display:flex;align-items:baseline;flex:none;line-height:1.2;letter-spacing:-.045em;font-size:clamp(22px,5vw,32px);padding:8px 14px;border:1px solid var(--line);background:var(--frost);box-shadow:var(--lift);border-radius:24px}
+#wallClock span{display:inline-block;width:.6em;text-align:center}
+#wallClock .colon{width:.35em;color:var(--muted);font-weight:400}
+#wallClock .seconds{color:var(--muted);font-size:.73em}
+.searchLine #find{flex:1;min-width:0}
+.searchLine .primary{height:46px;padding:0 17px;gap:6px}
+#view .clock{background:radial-gradient(circle,#85859510,transparent 70%);box-shadow:inset 6px 7px 16px #0002,inset -3px -5px 14px #ffffff09}
+.clock svg circle{stroke-width:3.5}
+.clock.running .hand:before{background:var(--sky);box-shadow:0 0 12px #78c6fa99}
+.stepMeter{height:3px;background:var(--line);margin:12px 36px 0;border-radius:22px}
+.stepMeter i{display:block;height:100%;border-radius:inherit;background:var(--muted)}
+/* Analytics */
+#view[data-page=chart]{max-width:960px}
+.statsGrid{display:grid;grid-template-columns:1.22fr 1fr;gap:18px;align-items:start}
+.statColumn,.statsGrid section{display:grid;min-width:0;gap:16px}
+.statColumn>.box{margin:0;min-width:0;padding:21px}
+.statColumn h3{font-size:18px;letter-spacing:-.5px}
+.periodHead .pills{max-width:230px;min-width:0}
+.periodHead .pills button{font-size:12px;padding:8px 3px}
+.trend .totalDone{align-items:baseline;gap:8px}
+.totalDone strong{font-size:42px;letter-spacing:-.05em;line-height:1}
+.totalDone span{font-size:14px;color:var(--muted)}
+.totalDone .delta{margin-left:auto;align-self:center}
+.plot{position:relative;color:var(--sky);margin:-6px 0 -12px}
+.plot svg{width:100%;height:auto;overflow:visible}
+.trace{stroke-dasharray:1;animation:drawLine .84s ease-out backwards}
+@keyframes drawLine{from{stroke-dashoffset:1}}
+.hitDays{display:flex;position:absolute;inset:0}
+.hitDays button{flex:1;padding:0;border-radius:8px;touch-action:pan-y}
+.hitDays button:hover,.hitDays button:active{background:#a0caff11}
+.axis,.legend,.scale span{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--muted)}
+.axis{justify-content:space-between}
+.legend{gap:18px}.legend small{margin-left:auto}
+.legend span:before{content:'';display:inline-block;width:14px;vertical-align:middle;border-top:2px solid var(--sky);margin-right:6px}
+.legend span+span:before{border-top:2px dashed var(--muted)}
+.statColumn .duo{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:16px 0}
+.duo button{display:grid;text-align:left;justify-content:stretch;padding:0 21px;gap:3px;border-radius:0}
+.duo button+button{border-left:1px solid var(--line)}
+.duo strong{font-size:29px;letter-spacing:-1.3px}
+.duo button span{font-weight:400;font-size:12px;color:var(--muted)}
+.duo button:first-child span{color:var(--sky)}
+.tiles{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.tiles .heatCell,.scale i{isolation:isolate;position:relative;background:var(--soft);color:var(--text);font-weight:500;font-size:12px;padding:0;min-height:34px;border-radius:10px}
+.tiles .heatCell:before,.scale i:before{position:absolute;content:'';inset:0;border-radius:inherit;z-index:-1;background:#39c998;opacity:calc(.62 * var(--level))}
+.tiles .heatCell:last-child{outline:1px solid var(--text);outline-offset:1px}
+.scale i{min-height:12px;width:12px;border-radius:4px}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.quad div{padding:13px;border:1px solid var(--line);border-radius:18px;display:grid;gap:6px;background:var(--rail);box-shadow:inset 2px 2px 5px #0001}
+.quad b{font-size:20px;letter-spacing:-.7px}
+.breakdown{display:grid;grid-template-columns:42% 1fr;gap:12px;align-items:center}
+.breakdown .donut{width:min(100%,155px);height:auto;aspect-ratio:1}
+.breakdown button,.totals button{width:100%;font-size:13px;padding:8px 4px;gap:4px}
+.breakdown .dot{display:block;width:8px;height:8px;border-radius:10px}
+.totals button{border-top:1px solid var(--line);border-radius:0;padding-top:13px}
+.logTask{overflow-wrap:anywhere}.logTask small{display:block}
+@media(max-width:760px){
+#view[data-page=chart]{max-width:560px}
+.statsGrid{grid-template-columns:100%;gap:14px}.statColumn{gap:14px}
+.statColumn>section.box{padding:17px;gap:14px}
+#view .box.progressbox{padding:16px 17px 10px}
+.searchLine .primary{height:42px;padding-inline:13px}
+.searchLine .primary span{font-size:13px}
+#wallClock{padding:8px 11px}
+.periodHead .pills{max-width:210px}
+#view .week{padding-top:6px}
+}
+@media(max-width:380px){
+#view .box.progressbox{padding-inline:14px}
+#view .progressbox .number{gap:7px}
+#view .number strong{font-size:30px}
+#view .number small,#view #remainingGoal{font-size:11px}
+.kicker{font-size:10px}
+#view .progressbox .chip{font-size:11px;padding-inline:7px}
+.searchLine .primary span{display:none}
+.searchLine .primary{padding:0;width:42px}
+.periodHead .pills button,.legend,.axis,.legend small{font-size:11px}
+.legend{gap:10px}.duo button{padding:0 14px}
+.statColumn>section.box{padding:14px}
+#wallClock{font-size:20px}
+}
+.hitDays{overflow:hidden}.hitDays button{position:absolute;top:0;bottom:0;transform:translateX(-50%)}
+.axis{padding-left:5.5%}
+#view .progressbox .number small{white-space:nowrap}
+@media(max-width:360px){.axis{font-size:10px}.legend small{font-size:10px}.periodHead .pills button{padding-inline:1px}.periodHead .kicker{letter-spacing:.5px}}
 html{min-height:100%;background-color:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px);overscroll-behavior-y:contain;touch-action:manipulation}
 body:has(dialog[open]) .dock{visibility:hidden}
@@ -703,11 +815,7 @@ function updateList(id){
  if(page!=='tasks'||authScreen||!$('#cards'))return draw()
  const top=window.scrollY, x=window.scrollX
  const n=completedToday(),goal=me.dailyGoal||5
- const percent=Math.min(100,n*100/goal)
- $('.progressArc').style.strokeDashoffset=100-percent
- $('.number strong').textContent=Math.round(percent)+'%'
- $('.number small').textContent=n+' / '+goal+' tasks'
- $('#streak').textContent=history().streak+' day streak'
+ setProgress(n,goal)
  document.querySelectorAll('.week button').forEach(b=>b.querySelector('i').classList.toggle('planned',tasks.some(t=>!t.completed&&t.due===b.dataset.act.slice(5))))
  const i=id?tasks.findIndex(t=>t.id===id):-1
  const row=i>=0&&$('#cards').children&&$('#cards').querySelector('[data-index="'+i+'"]')
@@ -745,11 +853,6 @@ function reconcile(container,html){
  for(const old of existing.values())if(!keep.has(old))old.remove()
 }
 const localClock=()=>new Date().toTimeString().slice(0,8)
-function comparison(days){
- const a=days[day()]||0,b=days[day(-1)]||0,diff=a-b,peak=Math.max(1,a,b)
- return `<section class="box compare"><div class=spread><h3>Tasks completed</h3><span class="delta ${diff>0?'positive':diff<0?'negative':''}">${diff===0?'No change':diff>0?'+'+diff+' today':diff+' today'}</span></div>
- ${[a,b].map((n,i)=>`<div class=compareRow><span>${i?'Yesterday':'Today'}</span><div><i style="width:${100*n/peak}%"></i></div><b>${n}</b></div>`).join('')}</section>`
-}
 function photoPicker(signup){
  const user=signup?{username:$('#access [name=username]')?.value||'You',avatar:chosenAvatar}:me
  return `<div class=picture><div class="row private"><div id=portrait>${avatar(user)}</div><label class="out choosePhoto">Choose photo<input hidden id=${signup?'signupPhoto':'photo'} type=file accept="image/jpeg,image/png,image/webp"></label></div>${presetRow()}</div>`
@@ -820,7 +923,45 @@ function rail(){
  ${btn('plan','mic','Fury AI · Plan a routine','mic')}</div>`
  $('nav .slider')?.getBoundingClientRect()
 }
-function header(label,actions=''){return `<header class=spread><div class="grow"><h1 class="cut">${label}</h1><small>${page==='tasks'?'<time id=wallClock>'+localClock()+'</time> · ':''}${new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}</small></div><div class=row>${actions}</div></header>`}
+function timeFace(time){
+ return `<time id=wallClock datetime="${time}" aria-label="${time}">${[...time].map((d,i)=>`<span class="${d===':'?'colon':i>5?'seconds':''}">${d}</span>`).join('')}</time>`
+}
+function refreshClock(){
+ const clock=$('#wallClock')
+ if(!clock?.children)return
+ const time=localClock()
+ if(clock.dateTime===time)return
+ clock.dateTime=time
+ clock.setAttribute('aria-label',time)
+ Array.from(clock.children).forEach((slot,i)=>{
+  if(slot.textContent===time[i])return
+  slot.textContent=time[i]
+  if(!me.reduce&&!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)slot.animate?.([{transform:'translateY(-.28em)',opacity:.18},{transform:'none',opacity:1}],{duration:310,easing:'cubic-bezier(.18,.75,.24,1)'})
+ })
+}
+function header(label,actions=''){
+ const date=new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})
+ return `<header class=spread><div class=grow><h1 class=cut>${label}</h1><small>${date}</small></div>${page==='tasks'?timeFace(localClock()):'<div class=row>'+actions+'</div>'}</header>`
+}
+function goalText(n,g){
+ return n<g?(g-n)+' left to goal':n===g?'Goal reached':'Goal +'+(n-g)
+}
+function dueText(){
+ const due=tasks.filter(t=>t.due===day())
+ return due.length?'Due today · '+due.filter(t=>t.completed).length+' of '+due.length+' done':'Nothing due today'
+}
+function setProgress(n,goal){
+ const pct=Math.min(100,100*n/goal)
+ const meter=$('#goalMeter')
+ meter.setAttribute?.('aria-valuenow',Math.round(pct))
+ meter.setAttribute?.('aria-valuetext',n+' completed, goal '+goal)
+ $('#goalFill').style.transform='scaleX('+pct/100+')'
+ $('.number strong').textContent=Math.round(pct)+'%'
+ $('.number small').textContent=n+' / '+goal+' tasks'
+ $('#remainingGoal').textContent=goalText(n,goal)
+ $('#dueToday').textContent=dueText()
+ $('#streak').textContent=history().streak+' day streak'
+}
 function history(){
  const days={}
  tasks.forEach(t=>{if(t.completed&&t.completedAt){const d=day(0,new Date(t.completedAt));days[d]=(days[d]||0)+1}})
@@ -828,15 +969,13 @@ function history(){
  while(days[day(offset-streak)])streak++
  return {days,streak}
 }
-const waves=`<svg class=waves viewBox="0 0 360 160" preserveAspectRatio="none" aria-hidden="true">${Array.from({length:30},(_,i)=>`<path d="M-5 ${55+i*3} C105 ${-72+i*9},218 ${244-i*7},370 ${18+i*3}" fill="none" stroke="currentColor" stroke-width=".58"/>`).join('')}</svg>`
-function summary(n,goal,old){
+function summary(n,goal){
  const start=-((new Date().getDay()+6)%7)
- return `<div class=summary><div class="box progressbox">${waves}
- <div class=spread><div class=kicker>Daily progress</div><span class=chip>${icon('fire',14)}<span id=streak>${history().streak} day streak</span></span></div>
- <div class=gauge><svg viewBox="0 0 200 200" aria-hidden="true"><circle r="96" cx="100" cy="100" stroke="currentColor" opacity=".38" stroke-dasharray="1 5.032" fill="none" stroke-width="5"/>
- <circle r="82" cx="100" cy="100" stroke="var(--line)" stroke-width="10" fill="none"/>
- <circle class=progressArc r="82" cx="100" cy="100" stroke="currentColor" stroke-width="10" fill="none" pathLength="100" stroke-dasharray="100" stroke-linecap="round" transform="rotate(-90 100 100)" style="stroke-dashoffset:${old||100}"/></svg>
- <div class=number><strong>${Math.min(100,Math.round(n*100/goal))}%</strong><small>${n} / ${goal} tasks</small></div></div>
+ return `<div class=summary><div class="box progressbox">
+ <div class=spread><div class=kicker>Daily progress</div><span class=chip>${icon('fire',14)}<span id=streak></span></span></div>
+ <div class=number><strong></strong><small></small><button id=remainingGoal class=mini data-act="page:user" aria-label="Adjust daily goal"></button></div>
+ <div id=goalMeter role=progressbar aria-label="Daily goal" aria-valuemin="0" aria-valuemax="100"><i id=goalFill></i><span>${Array.from({length:goal-1},(_,i)=>`<i style="left:${(i+1)*100/goal}%"></i>`).join('')}</span></div>
+ <button class=mini id=dueToday data-act="date:${day()}"></button>
  <div class=week>${Array.from({length:7},(_,i)=>{
  const d=day(start+i)
  return `<button aria-pressed="${dateFilter===d}" title="Due ${d}" class="${d===day()?'current':''} ${dateFilter===d?'chosen':''}" data-act="date:${d}">${'MTWTFSS'[i]}<b>${+d.slice(-2)}</b><i class="${mine().some(t=>t.due===d)?'planned':''}"></i></button>`
@@ -857,15 +996,14 @@ function draw(animate=false){
  document.documentElement.classList.toggle('reduce',!!me.reduce)
  rail()
  if(page==='tasks'){
- const n=completedToday(),goal=me.dailyGoal||5,pct=Math.min(100,100*n/goal)
- const prev=$('.progressArc')?.style.strokeDashoffset
- view.innerHTML=header('Hi, <span class=private>'+esc(me.username)+'</span>',`<button class=primary data-act=new>${icon('plus')}New task</button>`)+`
- <section class=dashboard>${summary(n,goal,prev)}<div class=list>
- <div class=row id=find>${icon('search',18)}<input id=query aria-label="Search tasks" placeholder="Search tasks, notes or steps" value="${esc(search)}"><kbd ${search?'hidden':''}>/</kbd><button class=mini data-act=search aria-label="Clear search" ${search?'':'hidden'}>${icon('close',16)}</button></div>
+ const n=completedToday(),goal=me.dailyGoal||5
+ view.innerHTML=header('Hi, <span class=private>'+esc(me.username)+'</span>')+`
+ <section class=dashboard>${summary(n,goal)}<div class=list>
+ <div class="row searchLine"><div class=row id=find>${icon('search',18)}<input id=query aria-label="Search tasks" placeholder="Search tasks" value="${esc(search)}"><kbd ${search?'hidden':''}>/</kbd><button class=mini data-act=search aria-label="Clear search" ${search?'':'hidden'}>${icon('close',16)}</button></div><button class=primary data-act=new aria-label="New task">${icon('plus',20)}<span>New task</span></button></div>
  <div class="spread toolbar">${pills(['All','Today','Active','Done','High'],filter,'filter')}${btn('categories','settings','Filter by category')}${btn('sort','sort','Sort tasks')}</div>
  ${category||dateFilter||sort!=='Newest'?`<div class="row wrap" style="margin-bottom:14px"><small>${[category,dateLabel(dateFilter),sort==='Newest'?'':sort].filter(Boolean).join(' · ')}</small><button class="mini end" data-act=reset>Clear filters</button></div>`:''}
  <div id=cards></div><div class=spread><small id=count></small></div></div></section>`
- $('.progressArc').getBoundingClientRect();$('.progressArc').style.strokeDashoffset=100-pct;cards()
+ setProgress(n,goal);cards()
  }else if(page==='focus')focusPage()
  else if(page==='chart')insights()
  else profile()
@@ -891,6 +1029,7 @@ function cards(patch=false){
  ${t.recurring?icon('repeat',14):''}${t.estimate?'<span>'+icon('focus',14)+esc(t.estimate)+'m</span>':''}</div></div>
  <div class="row flag ${t.priority}" title="${cap(t.priority)} priority" style="font-size:12px;gap:6px">${icon('flag',16)}<span>${cap(t.priority)}</span></div>
  ${btn('menu:'+i,'more','Task actions','mini')}</div>
+ ${subs.length?`<div class=stepMeter aria-hidden=true><i style="width:${100*subs.filter(s=>s.done).length/subs.length}%"></i></div>`:''}
  ${expanded.has(t.id)?subs.map((s,j)=>`<label class="row sub private"><input type=checkbox data-step="${i}:${j}" ${s.done?'checked':''}>${esc(s.text)}</label>`).join(''):''}</article>`
  }).join('')||`<div class="box empty"><h3>${tasks.length?'No matching tasks':'Your list is clear'}</h3><button class=out data-act="${tasks.length?'reset':'new'}">${tasks.length?'Clear filters':'Add a task'}</button></div>`
  if(patch)reconcile($('#cards'),markup)
@@ -965,8 +1104,7 @@ function focusPage(){
  tick()
 }
 function tick(){
- const wall=$('#wallClock')
- if(wall&&wall.textContent!==localClock())wall.textContent=localClock()
+ refreshClock()
  if(timer.end){
  timer.left=Math.max(0,Math.ceil((timer.end-now())/1000))
  if(!timer.left){
@@ -983,7 +1121,7 @@ function tick(){
  if(timer.end&&!me.reduce&&!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)$('#digits').animate?.([{transform:'translateY(2px)',opacity:.78},{transform:'none',opacity:1}],220)
  }}
  if($('#navfocus'))$('#navfocus').textContent=timer.end?s:'Focus'
- if($('#remaining')&&timer.end)$('#remaining').textContent=s+' remaining'
+ if($('#remaining'))$('#remaining').textContent=timer.end?s+' remaining':timer.minutes+' min · '+(timer.minutes===25?'Deep work':'Break')
  document.title=timer.end?s+' · Work It':'Work It'
 }
 let today=day()
@@ -1014,21 +1152,72 @@ function createPresetAvatar(type) {
       return c.toDataURL('image/jpeg', 0.85);
     }
 let chartTab='7 days'
+const shortDate=d=>new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'})
+function activityLine(dates,days,previous){
+ const counts=dates.map(d=>days[d]||0),peak=Math.max(2,...counts,...previous)
+ const x=i=>10+i*300/(dates.length-1),y=n=>126-112*n/peak
+ function curve(values){
+  return values.map((n,i)=>{
+   if(!i)return 'M10 '+y(n)
+   const mid=(x(i-1)+x(i))/2
+   return ' C'+mid+' '+y(values[i-1])+' '+mid+' '+y(n)+' '+x(i)+' '+y(n)
+  }).join('')
+ }
+ const path=curve(counts)
+ const marks=[peak,Math.floor(peak/2),0]
+ return `<div class=plot><svg viewBox="-20 0 340 143" role=img aria-label="Completions by day, from ${shortDate(dates[0])} to today. Peak scale ${peak}.">
+ ${marks.map(n=>`<text x="0" y="${y(n)+4}" font-size="10" fill="var(--muted)" text-anchor="end">${n}</text>`).join('')}
+ <defs><linearGradient id=wash x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".32"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
+ ${[14,42,70,98,126].map(n=>`<path d="M10 ${n}H310" stroke="var(--line)" stroke-dasharray="2 4"/>`).join('')}
+ <path d="${path} V137 H10 Z" fill="url(#wash)"/>
+ <path d="${curve(previous)}" fill="none" stroke="var(--muted)" opacity=".7" stroke-width="1.6" stroke-dasharray="4 5"/>
+ <path class=trace d="${path}" pathLength="1" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" fill="none"/>
+ ${counts.map((n,i)=>`<circle cx="${x(i)}" cy="${y(n)}" r="${i===counts.length-1?4.6:counts.length===7?3.3:1.7}" fill="var(--panel)" stroke="currentColor" stroke-width="2"/>`).join('')}
+ </svg>
+ <div class=hitDays>${dates.map((d,i)=>`<button style="left:${100*(x(i)+20)/340}%;width:${100*300/(dates.length-1)/340}%" data-act="details:${d}" aria-label="${shortDate(d)}, ${counts[i]} completed" title="${shortDate(d)} · ${counts[i]}"></button>`).join('')}</div></div>
+ <div class=axis>${dates.map((d,i)=>dates.length===7?`<span>${new Date(d+'T12:00').toLocaleDateString('en',{weekday:'short'})}</span>`:i%Math.ceil(dates.length/4)===0||i===dates.length-1?`<span>${shortDate(d)}</span>`:'').join('')}</div>`
+}
+function dailyDetails(d){
+ const list=tasks.filter(t=>t.completed&&t.completedAt&&day(0,new Date(t.completedAt))===d)
+ sheet(shortDate(d),`<p>${list.length} completed</p>${list.map(t=>`<div class="row private logTask">${icon('check',17)}<div class=grow>${esc(t.title)}<small>${esc(t.category)}</small></div><time>${new Date(t.completedAt).toTimeString().slice(0,5)}</time></div>`).join('')}`)
+}
 function insights(){
  const {days,streak}=history(),done=tasks.filter(t=>t.completed)
- const dates=Array.from({length:14},(_,i)=>day(i-13))
- const max=Math.max(1,...dates.map(d=>days[d]||0)),peak=Math.max(1,...dates.slice(-7).map(d=>days[d]||0))
- const shades=['#769cff','#ae8bff','#ffbf63','#3cc9ab','#fa788b']
- let cursor=0
+ const range=parseInt(chartTab),dates=Array.from({length:range},(_,i)=>day(i-range+1))
+ const values=dates.map(d=>days[d]||0),prior=dates.map((_,i)=>days[day(i-range*2+1)]||0)
+ const sum=v=>v.reduce((a,b)=>a+b,0),total=sum(values),before=sum(prior),peak=Math.max(...values)
+ const goal=me.dailyGoal||5,hit=values.filter(v=>v>=goal).length
+ const todayCount=days[day()]||0,yesterday=days[day(-1)]||0
+ const shades=['#78b7ff','#b7a1ff','#f5bb78','#65d6b0','#ff8b9c']
  const counts=categories.map(c=>tasks.filter(t=>t.category===c).length)
- const gradient=counts.map((n,i)=>{const from=cursor;cursor+=n*100/(tasks.length||1);return shades[i]+' '+from+'% '+cursor+'%'}).join(',')
- const week=`<div class=spread><h2>Last 7 days</h2><small>${dates.slice(-7).reduce((n,d)=>n+(days[d]||0),0)} completed</small></div>
- <div class=bars>${dates.slice(-7).map((d,i)=>`<div class="column ${i===6?'today':''}" title="${d}"><b>${days[d]||0}</b><i style="height:${days[d]?130*days[d]/peak:3}px;animation-delay:${i*55}ms;${days[d]?'':'background:var(--line)'}"></i><small>${new Date(d+'T12:00').toLocaleDateString('en',{weekday:'short'})}</small></div>`).join('')}</div>`
- const heat=`<h2>Last 14 days</h2><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px">${dates.map(d=>`<div style="text-align:center"><div class="chip heatCell" title="${d}" style="background:${days[d]?"hsl(165,55%,"+(18+43*days[d]/max)+"%)":"var(--soft)"};color:${days[d]?days[d]/max>.48?"#071710":"white":"var(--muted)"};width:100%;height:46px;border-radius:12px;justify-content:center">${days[d]||0}</div><small>${+d.slice(-2)}</small></div>`).join('')}</div>`
- const donut=`<h2>Tasks by category</h2><div class=donut style="background:${tasks.length?'conic-gradient('+gradient+')':'var(--line)'}"><b>${tasks.length}</b></div>${categories.map((c,i)=>`<button class=spread data-act="cat:${c}"><span class=row><i class=dot style="--c:${shades[i]}"></i>${c}</span>${counts[i]}</button>`).join('')}`
- view.innerHTML=header('Performance')+comparison(days)+`<div class="box spread">${[[streak,'Day streak'],[done.length,'Done'],[me.focusMinutes||0,'Focus min']].map(([n,x])=>`<div><h2>${n}</h2><small>${x}</small></div>`).join('')}</div>
- ${pills(['7 days','Categories','Heatmap'],chartTab,'chart').replace('row pills','row pills chartmode')}
- <section class="stack box enter">${chartTab==='7 days'?week:chartTab==='Heatmap'?heat:donut}<small>Daily totals use dated completions in your current list.</small></section>`
+ let start=0
+ const slices=counts.map((n,i)=>{const offset=start;start+=n*100/(tasks.length||1);return shades[i]+' '+offset+'% '+start+'%'}).join(',')
+ const trail=Array.from({length:28},(_,i)=>day(i-27)),high=Math.max(1,...trail.map(d=>days[d]||0))
+ const active=values.filter(Boolean).length,open=mine().length
+ const formatDelta=n=>n===0?'Same':n>0?'+'+n:String(n)
+ view.innerHTML=header('Stats')+`<div class=statsGrid><div class=statColumn>
+ <section class="box trend">
+ <div class="spread periodHead"><div class=kicker>Activity</div>${pills(['7 days','14 days','30 days'],chartTab,'chart')}</div>
+ <div class="row totalDone"><strong>${total}</strong><span>completed</span><b class="delta ${total>before?'positive':total<before?'negative':''}">${total===before?"No change":formatDelta(total-before)+" vs prior"}</b></div>
+ ${activityLine(dates,days,prior)}
+ <div class=legend><span>This period</span><span>Previous</span><small>Tap a day</small></div>
+ </section>
+ <div class="box duo">
+ <button data-act="details:${day()}"><small>Today</small><strong>${todayCount}</strong><span>${todayCount===yesterday?'Same as yesterday':formatDelta(todayCount-yesterday)+' vs yesterday'}</span></button>
+ <button data-act="details:${day(-1)}"><small>Yesterday</small><strong>${yesterday}</strong><span>completed</span></button>
+ </div>
+ <section class="box calendar"><div class=spread><h3>Consistency</h3><small>Last 28 days</small></div>
+ <div class=tiles>${trail.map(d=>`<button class=heatCell style="--level:${days[d] ? .23+.77*days[d]/high:0}" data-act="details:${d}" aria-label="${shortDate(d)}, ${days[d]||0} completed">${+d.slice(-2)}</button>`).join('')}</div>
+ <div class="spread scale"><small>${streak} day streak</small><span>Less ${[0,.25,.5,.75,1].map(v=>`<i style="--level:${v}"></i>`).join('')} More</span></div></section></div>
+ <div class=statColumn>
+ <section class="box metrics"><div class=spread><h3>Highlights</h3><small>Last ${range} days</small></div>
+ <div class=quad>${[['Active days',active+' / '+range],['Daily average',(total/range).toFixed(1)],['Best day',peak?shortDate(dates[values.lastIndexOf(peak)])+' · '+peak:'—'],['Days at current goal',hit]].map(([label,v])=>`<div><small>${label}</small><b>${v}</b></div>`).join('')}</div></section>
+ <section class="box mix"><div class=spread><h3>Categories</h3><small>All tasks</small></div>
+ <div class=breakdown><div class=donut style="background:${tasks.length?'conic-gradient('+slices+')':'var(--line)'}"><b>${tasks.length}</b></div>
+ <div>${categories.map((c,i)=>`<button class=spread data-act="cat:${c}"><span class=row><i class=dot style="background:${shades[i]}"></i>${c}</span>${counts[i]}</button>`).join('')}</div></div></section>
+ <section class="box totals"><div class=spread><h3>All time</h3><small>Current list</small></div>
+ ${[['tasks','Open tasks',open,'openTasks'],['check','Completed',done.length,'closedTasks'],['focus','Focus time',(me.focusMinutes||0)+' min','page:focus']].map(([k,label,v,a])=>`<button class=spread data-act="${a}"><span class=row>${icon(k,17)}${label}</span>${v}</button>`).join('')}</section>
+ </div></div>`
 }
 function burst(b){
  if(!b.getBoundingClientRect||me.reduce||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return
@@ -1239,6 +1428,24 @@ function admin(tab='Overview'){
  sheet('Work It Admin',pills(['Overview','Users','Logs'],tab,'admin')+({Overview:overview,Users:directory,Logs:logs})[tab])
  slide()
 }
+let installEvent
+window.addEventListener('beforeinstallprompt',e=>{
+ e.preventDefault()
+ installEvent=e
+})
+window.addEventListener('appinstalled',()=>{installEvent=null;$('#webInstall')?.remove()})
+function installCard(){
+ if(window.WorkItPhone||desktop||location.protocol==='file:'||navigator.standalone||window.matchMedia?.('(display-mode: standalone), (display-mode: fullscreen)')?.matches)return ''
+ return `<section class="box stack" id=webInstall><h3>Work It on your home screen</h3><p class=muted>Install the web app from this browser. Back up your planner before switching devices or browsers.</p><button class=out data-act=installWeb>Add to home screen</button></section>`
+}
+async function installWeb(){
+ if(installEvent){
+  const evt=installEvent;installEvent=null
+  try{await evt.prompt();return}catch{}
+ }
+ sheet('Add to home screen','<p>On iPhone, open this page in Safari. Tap Share, then Add to Home Screen.</p><p>On Android, open the browser menu and choose Add to Home screen or Install app.</p>')
+}
+
 function profile(){
  view.innerHTML=header('Profile')+`<div class="box stack" style="margin-top:24px">
  <h3 class=private>${esc(me.email||'Guest workspace')}</h3>
@@ -1254,6 +1461,7 @@ function profile(){
  ${window.WorkItPhone&&read('vault_'+me.id,null)?'<small id=stamp>Last saved '+new Date(read('backupDate_'+me.id,Date.now())).toLocaleString()+'</small><button class=out data-act=unlink>Stop automatic backups</button>':'<button class=out data-act=vault>Create encrypted backup</button>'}</div>
  <div class="box stack"><h3>Task backups</h3><p class=muted>Save a JSON copy before switching browsers or devices. Imports add new tasks and skip matching IDs.</p>
  <div class="row wrap"><button class=out data-act=export>Export tasks</button><button class=out data-act=import>Import tasks</button><input hidden id=file type=file accept=".json"></div></div>
+ ${installCard()}<small>Work It 2.5.0</small>
  <small>Slide across the dock to switch tabs. Tap the microphone to open Fury AI.</small>`
 }
 function backup(){
@@ -1367,9 +1575,13 @@ document.addEventListener('pointerdown',e=>{
  const rail=e.target.closest('nav,.pills')
  const origin=e.target.closest('button')
  if(!rail||!origin||e.button!==0||!e.isPrimary||drag)return
+ if(e.pointerType==='touch')document.getSelection?.()?.removeAllRanges()
  blockClick=null
  drag={rail,id:e.pointerId,start:e.clientX,buttons:[...rail.querySelectorAll('button')],target:origin,thumb:rail.querySelector('.slider')}
  origin.setPointerCapture(e.pointerId)
+})
+for(const name of ['selectstart','contextmenu','dragstart'])document.addEventListener(name,e=>{
+ if(e.target.closest?.('.dock nav,.pills'))e.preventDefault()
 })
 document.addEventListener('pointermove',movePill)
 for(const type of ['pointerup','pointercancel','lostpointercapture'])document.addEventListener(type,endPill)
@@ -1807,6 +2019,9 @@ document.addEventListener('click',e=>{
  case 'logout':put('guestActive',false);put('presence',read('presence',[]).filter(p=>p.id!==me.id));logEvent('Signed out · '+me.username);localStorage.removeItem('workit_v4_session');location.reload();break
  case 'admin':admin(v);break
  case 'chart':chartTab=v;draw();break
+ case 'installWeb':installWeb();break
+ case 'details':dailyDetails(v);break
+ case 'openTasks':case 'closedTasks':go('tasks');filter=a==='openTasks'?'Active':'Done';draw();break
  case 'auth':gate(v==='Sign in'?'login':'signup');break
  case 'recover':gate('recover');break
  case 'recovery':recovery();break

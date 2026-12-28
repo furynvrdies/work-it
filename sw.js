@@ -1,4 +1,4 @@
-const VERSION='workit-mobile-dc1b0dcdfee7'
+const VERSION='workit-mobile-92a1abe2b319'
 const files=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png']
 self.addEventListener('install', e=>e.waitUntil(caches.open(VERSION).then(c=>c.addAll(files.map(f=>new Request(new URL(f,self.registration.scope),{cache:'reload'}))))))
 self.addEventListener('message',e=>{if(e.data==='INSTALL')e.waitUntil(self.skipWaiting())})
