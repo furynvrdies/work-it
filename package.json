@@ -1,11 +1,12 @@
 {
   "name": "work-it",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Work It - Offline task planner and focus timer",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "build": "electron-builder --win portable"
+    "build": "electron-builder --win portable",
+    "test": "node test.cjs"
   },
   "build": {
     "appId": "com.workit.tracker",
@@ -16,7 +17,8 @@
     "files": [
       "main.js",
       "index.html",
-      "package.json"
+      "package.json",
+      "icon.ico"
     ],
     "win": {
       "target": [

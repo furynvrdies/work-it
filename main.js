@@ -8,8 +8,9 @@ function createWindow() {
     minWidth: 360,
     minHeight: 520,
     title: 'Work It',
+    icon: path.join(__dirname, 'icon.ico'),
     autoHideMenuBar: true,
-    backgroundColor: '#111116',
+    backgroundColor: '#09090b',
     webPreferences: {
       contextIsolation: true,
       nodeIntegration: false,
