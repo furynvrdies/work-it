@@ -774,7 +774,7 @@ window.addEventListener('error',()=>$('#boot')?.remove(),{once:true})
 function put(k,x){localStorage.setItem('workit_v4_'+k,JSON.stringify(x))}
 window.addEventListener('error',e=>{if(e.error?.name==='QuotaExceededError')alert('Storage full. Latest change was not saved. Export your tasks before closing.')})
 let users=read('users',[]),session=read('session',{}),guest={id:'local',username:'Guest',dailyGoal:5,...read('guest',{})}
-let me=users.find(u=>u.id===session?.id&&!u.suspended&&!(u.resetSessionAt>session.loginAt))||guest
+let me=session?.cloud&&session.profile||users.find(u=>u.id===session?.id&&!u.suspended&&!(u.resetSessionAt>session.loginAt))||guest
 let tasks=read('tasks',[]).filter(t=>t.userId===me.id)
 let page='tasks',category='',filter='All',sort='Newest',search='',searchOpen=false,expanded=new Set(),toastId,undo,privateMode=false
 const mine=()=>tasks.filter(t=>!t.completed)
@@ -784,7 +784,7 @@ function save(){
  put('tasks',[...read('tasks',[]).filter(t=>t.userId!==me.id),...tasks]);queueVault()}
 function prefs(){
  if(me===guest)put('guest',me)
- else put('users',users)
+ else if(!session?.cloud)put('users',users)
  queueVault()
 }
 function toast(msg,fn){
@@ -1022,7 +1022,7 @@ function sheet(title,fields,submit,fn){
  $('dialog form').onsubmit=async e=>{
  e.preventDefault();if(!fn)return
  const b=$('dialog .primary');loading(b,true)
- try{if(await fn(Object.fromEntries(new FormData(e.target)))!==false)modal.close()}catch(err){$('#error').hidden=false;$('#error').textContent=err.message;loading(b,false)}
+ try{if(await fn(Object.fromEntries(new FormData(e.target)))!==false)modal.close()}catch(err){$('dialog #error').hidden=false;$('dialog #error').textContent=err.message;loading(b,false)}
  }
 }
 const taskPresets={
@@ -1383,6 +1383,7 @@ window.backupWritten=ok=>{
  else toast('Backup failed. Check Drive or reconnect your backup.')
 }
 function queueVault(){
+ queueCloud()
  if(!window.WorkItPhone?.writeBackup)return
  const state=read('vault_'+me.id,null)
  if(!state)return
@@ -1405,26 +1406,26 @@ function unlock(data){
   applyImport(contents,true)
  })
 }
-function importProfile(p){
+function importProfile(p,silent=false){
  if(typeof p.username==='string'&&p.username.trim())me.username=p.username.trim().slice(0,42)
  if(typeof p.avatar==='string'&&p.avatar.length<300000)me.avatar=p.avatar
  for(const k of ['light','soundEnabled','hapticEnabled','reduce'])me[k]=p[k]!==false
  me.reduce=!!p.reduce;me.light=!!p.light
  me.dailyGoal=Math.min(30,Math.max(1,Math.floor(Number(p.dailyGoal)||5)))
  me.focusMinutes=Math.max(0,Number(p.focusMinutes)||0)
- if(['hi-IN','en-IN','auto'].includes(p.voiceLang)){speechLang=p.voiceLang;if(read('optional',false))put('voiceLang',speechLang)}
+ if(!silent&&['hi-IN','en-IN','auto'].includes(p.voiceLang)){speechLang=p.voiceLang;if(read('optional',false))put('voiceLang',speechLang)}
  if(p.timer&&Number.isInteger(p.timer.minutes)&&p.timer.minutes>=1&&p.timer.minutes<=180){
   timer={custom:!!p.timer.custom,focus:!!p.timer.focus,minutes:p.timer.minutes,left:Math.max(0,Math.min(p.timer.minutes*60,p.timer.end?Math.ceil((p.timer.end-now())/1000):Number(p.timer.left)||0)),task:String(p.timer.task||''),end:0}
   me.timer=timer
  }
- prefs()
+ if(!silent)prefs()
 }
 const contact='workfury.net@gmail.com'
 const documents={
  privacy:['Privacy policy',[
- ['What we save','Tasks, notes, completion dates, focus sessions and settings stay in this app on this device. A local profile adds a name, sign-in ID, salted password hash and any photo or recovery details you choose. Local data is not encrypted by the sign-in screen. Use guest mode without a profile.'],
+ ['What we save','By default tasks, notes, completion dates, focus sessions and settings stay on this device. A local profile adds a name, sign-in ID, salted password hash and any photo or recovery details you choose. Local data is not encrypted by the sign-in screen. Use guest mode without a profile.'],
  ['Shared devices','The first profile can manage other local profiles and see names, IDs, task counts and session status. Anyone with device storage access may be able to read your planner.'],
- ['Network and voice','GitHub Pages serves the web app and Android update checks. It can receive network details such as IP address, request path and browser information. Work It does not send your planner to an account server. Device or browser dictation may send audio to the recognition provider. Desktop AI can download models from Hugging Face. Review suggestions before saving.'],
+ ['Network and voice','GitHub Pages serves the web app and Android update checks. It can receive network details such as IP address, request path and browser information. Cloud sync is optional. Connecting sends an encrypted planner, hashed cloud ID, access proof and network metadata to Work It on ChatGPT Sites. The database stores ciphertext, a proof digest and revision until cloud deletion. Hashed rate-limit counters expire and are cleaned on new signups. Session keys and readable cached tasks stay on the device until sign-out. Your password stays on your device. Device or browser dictation may send audio to the recognition provider. Desktop AI can download models from Hugging Face. Review suggestions before saving.'],
  ['Backups and retention','Data stays until you delete it or clear app storage. JSON exports are readable. Encrypted backups use your passphrase and may be stored with a provider you choose. Linked Android backups keep a local key for automatic saves. Delete exported copies separately.'],
  ['Your choices','Edit your data in the app. Use Profile → Delete my data to remove this workspace. Contact us for privacy requests. Support email is handled through Gmail. Send only details needed to respond. Never send passwords, signing files or private task lists.'],
  ['Young users','Saved profiles are for adults. A parent or guardian may operate a guest workspace with a child. Do not enter identifying details about children. The confirmation is local and does not verify identity.']
@@ -1503,6 +1504,168 @@ function consentFields(create){
  <label class=consent><input type=checkbox required id=acceptTerms>I accept the terms and have read the privacy policy. For supervised guest use, I consent as the parent or guardian.</label>`
 }
 
+// Only enable the shared service after its public endpoint is verified.
+const syncURL='https://workit-fury-sync.onwardmile512.chatgpt.site/v1'
+const cloudEnabled=!!(window.WorkItPhone||window.location?.origin==='https://furynvrdies.github.io')
+var cloud=session?.cloud, syncing=false, pendingSync, cloudNotice=''
+async function credentials(name,password){
+ const login=name.trim().normalize('NFKC').toLowerCase()
+ if(!login||password.length<12)throw Error('Enter a cloud ID and a password of at least 12 characters.')
+ const id=await hash(login,'WorkIt/cloud/id/1',false)
+ const root=await hash(password,'WorkIt/cloud/key/1/'+id,true)
+ const token=await hash(root,'WorkIt/access/1',false)
+ const key=await hash(root,'WorkIt/encryption/1',false)
+ return {id,token,key,rev:0}
+}
+async function cryptCloud(c,box,data){
+ const bytes=Uint8Array.from(c.key.match(/../g),x=>parseInt(x,16))
+ const key=await crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['encrypt','decrypt'])
+ const raw=box?decode64(box):null
+ const iv=raw?raw.slice(0,12):crypto.getRandomValues(new Uint8Array(12))
+ const params={name:'AES-GCM',iv,additionalData:new TextEncoder().encode(c.id)}
+ if(raw)return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt(params,key,raw.slice(12))))
+ const cipher=await crypto.subtle.encrypt(params,key,new TextEncoder().encode(JSON.stringify(data)))
+ const result=new Uint8Array(12+cipher.byteLength)
+ result.set(iv);result.set(new Uint8Array(cipher),12)
+ return encode64(result)
+}
+async function cloudRequest(c,action,box){
+ const ctrl=new AbortController(), timeout=setTimeout(()=>ctrl.abort(),15000)
+ try{
+ const res=await fetch(syncURL,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:ctrl.signal,body:JSON.stringify({id:c.id,token:c.token,rev:c.rev,action,box})})
+ const errors={401:'Check your cloud ID and password. Local profiles need to be connected first.',409:action==='create'?'Cloud ID taken. Sign in or choose another ID.':'Both devices changed. Choose a copy in Profile.',413:'Planner too large. Reduce photo size or archive tasks.',429:'Too many attempts. Try again after one minute.'}
+ if(!res.ok)throw Object.assign(Error(errors[res.status]||'Sync service unavailable. Try again later.'),{status:res.status})
+ const response=await res.json()
+ if(!Number.isSafeInteger(response.rev))throw Error()
+ return response
+ }catch(e){if(e.status)throw e;throw Error('Cannot reach cloud sync. Check your connection and try again.')}
+ finally{clearTimeout(timeout)}
+}
+function installPlanner(data,user){
+ if(data?.workIt!==2||!data.profile)throw Error('Invalid planner.')
+ const previous=me,previousTimer=timer
+ try{
+ me=user;timer=fresh()
+ const incoming=validatedTasks(data,new Set())
+ importProfile(data.profile,true)
+ return incoming
+ }finally{me=previous;timer=previousTimer}
+}
+async function openCloud(name,password,create,newName){
+ if(!cloudEnabled)throw Error('Cloud access is available in the web and Android editions.')
+ const c=await credentials(name,password)
+ const data=newName?{workIt:2,profile:{username:newName,avatar:chosenAvatar,dailyGoal:5},tasks:[]}:create?profileCopy():null
+ const response=await cloudRequest(c,create?'create':'read',create?await cryptCloud(c,null,data):undefined)
+ c.rev=response.rev;c.connectedAt=now()
+ const profile={id:uid(),username:'Planner',email:name.trim()}
+ const list=installPlanner(data||await cryptCloud(c,response.box),profile)
+ put('tasks',[...read('tasks',[]),...list])
+ put('session',{id:profile.id,cloud:c,profile,loginAt:now()})
+ location.reload()
+}
+function connectPlanner(){
+ sheet('Connect this planner',`<p>Use the same cloud ID and password on your other devices. The local original stays separate. Your password cannot be recovered.</p>
+ <label>Cloud ID<input name=login required maxlength=120 autocomplete=username value="${esc(me.email||'')}"></label>
+ ${passwordField('cloudNew','Cloud password · 12+ characters').replace('current-password','new-password')}
+ <label>Confirm password<input type=password name=again required autocomplete=new-password></label>
+ <label class=consent><input type=checkbox required>I’m 18 or older and agree to upload an encrypted copy of my tasks, photo, settings and focus history for sync.</label>`,'Connect and sync',async f=>{
+ if(f.again!==f.cloudNew)throw Error('Passwords do not match.')
+ await openCloud(f.login,f.cloudNew,true)
+ })
+}
+function statusCloud(message){
+ cloudNotice=message
+ const label=$('#cloudStatus')
+ if(label)label.textContent=message
+}
+function queueCloud(){
+ if(!cloud||read('session',{})?.id!==me.id)return
+ cloud.dirty=uid();put('session',session)
+ statusCloud('Changes saved locally · sync pending')
+ clearTimeout(pendingSync);pendingSync=setTimeout(()=>syncNow(),900)
+}
+async function syncNow(choice){
+ if(!cloud||syncing||(!choice&&(cloud.conflict||(!cloud.dirty&&(modal.open||document.hidden)))))return
+ clearTimeout(pendingSync)
+ syncing=true
+ const mark=cloud.dirty
+ try{
+ statusCloud('Syncing…')
+ const write=choice==='keep'||(mark&&choice!=='load')
+ const current=choice==='load'?{...cloud,rev:0}:choice==='keep'?{...cloud,rev:cloud.conflict}:cloud
+ const result=await cloudRequest(current,write?'save':'read',write?await cryptCloud(cloud,null,profileCopy()):undefined)
+ if(read('session',{})?.id!==me.id)return
+ if(result.box){
+ const data=await cryptCloud(cloud,result.box)
+ if(mark!==cloud.dirty||modal.open||timer.end||document.activeElement?.matches('input,textarea,select')){
+ statusCloud('New version waiting · finish editing or pause Focus');return
+ }
+ const profile={id:me.id,email:me.email,username:'Planner'}
+ const next=installPlanner(data,profile)
+ put('tasks',[...read('tasks',[]).filter(t=>t.userId!==me.id),...next])
+ tasks=next;me=session.profile=profile;timer=me.timer||fresh();undo=null;notice.hidden=true
+ draw()
+ }
+ cloud.rev=result.rev;delete cloud.conflict
+ if(mark===cloud.dirty)delete cloud.dirty
+ if(write||result.box)put('session',session)
+ statusCloud(cloud.dirty?'Changes pending':'Synced · '+new Date().toLocaleTimeString())
+ if(choice==='load'||choice==='keep')draw()
+ }catch(e){
+ if(e.status===409){
+ try{cloud.conflict=(await cloudRequest({...cloud,rev:0},'read')).rev;put('session',session);if(page==='user')draw()}catch{}
+ toast('Sync paused · choose a copy in Profile')
+ }
+ statusCloud(e.message)
+ if(choice)toast(e.message)
+ }finally{syncing=false;if(mark!==cloud.dirty&&cloud.dirty&&!cloud.conflict)setTimeout(()=>syncNow(),900)}
+}
+function cloudPanel(){
+ if(!cloudEnabled)return ''
+ if(!cloud)return read('guardian',false)?'':'<section class="box stack"><h3>Use on another device</h3><p>Connect your planner once, then use Cloud sign-in on Android or the web.</p><button class=primary data-act=connectCloud>Connect planner</button></section>'
+ return `<section class="box stack"><h3>Cloud sync</h3><p id=cloudStatus role=status>${esc(cloudNotice||(cloud.dirty?'Changes pending':'Checking sync…'))}</p>
+ ${cloud.conflict?'<p>Two versions exist. Back up this device before replacing either copy.</p><button class=out data-act=resolve:load>Use cloud copy</button><button class=out data-act=resolve:keep>Use this device</button>':'<button class=out data-act=sync>Sync now</button>'}
+ <button class="out danger" data-act=cloudDelete>Delete cloud planner</button></section>`
+}
+function exitCloud(){
+ clearTimeout(pendingSync);clearTimeout(vaultTimeout)
+ window.WorkItPhone?.unlinkBackup?.(me.id)
+ for(const k of ['goal_','vault_','backupDate_'])localStorage.removeItem('workit_v4_'+k+me.id)
+ put('tasks',read('tasks',[]).filter(t=>t.userId!==me.id))
+ localStorage.removeItem('workit_v4_session');put('guestActive',false);location.reload()
+}
+function removeCloud(){
+ sheet('Delete cloud planner?',`<p>Remove this planner from the server and this device permanently. Other devices may have offline copies. Local profiles and exported backups are separate.</p>${passwordField('confirmCloud','Cloud password')}`,'Delete permanently',async f=>{
+ if(syncing)throw Error('Sync in progress. Please retry.')
+ const proof=await credentials(me.email,f.confirmCloud)
+ await cloudRequest({...proof,rev:cloud.rev},'delete')
+ exitCloud()
+ })
+}
+function transfer(){
+ sheet('Open encrypted backup',`<p>On your original device, open Profile → Encrypted backup. Choose the saved file here to create a separate local profile. Changes won’t sync automatically.</p>
+ <label>Backup file<input type=file name=backup required accept=".json,application/json"></label>
+ <label>Backup passphrase<input name=secret type=password required autocomplete=off></label>
+ <label>New local ID<input name=login required maxlength=120 autocomplete=username></label>
+ <label>New local password<input type=password name=secret2 required minlength=12 autocomplete=new-password></label>`,'Restore and sign in',async f=>{
+ const email=f.login.trim().toLowerCase()
+ if(!email||users.some(x=>x.email===email))throw Error('Choose an unused local ID.')
+ let data
+ try{
+ if(f.backup.size>5000000)throw Error()
+ const v=JSON.parse(await f.backup.text())
+ if(v.vault!==1)throw Error()
+ const key=await vaultKey(f.secret,decode64(v.salt))
+ data=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:decode64(v.iv)},key,decode64(v.body))))
+ }catch{throw Error('Check your encrypted backup and passphrase.')}
+ const user={id:uid(),username:'Planner',email,owner:!users.length,createdAt:now()}
+ const list=installPlanner(data,user)
+ await setPassword(user,f.secret2)
+ put('tasks',[...read('tasks',[]),...list]);put('users',[...users,user])
+ put('session',{role:'user',id:user.id,loginAt:now()});location.reload()
+ })
+}
+
 function gate(mode){
  window.scrollTo(0,0)
  notice.hidden=true
@@ -1510,21 +1673,24 @@ function gate(mode){
  authScreen=true;chosenAvatar=''
  $('aside').hidden=true;$('main').classList.add('gates')
  view.classList.add('narrow')
- const create=mode==='signup',reset=mode==='recover'
+ const create=mode==='signup',reset=mode==='recover',remote=cloudEnabled&&mode==='cloud'
  view.innerHTML=`<div class="authbox enter">${brand()}<small class=kicker>Minimal work tracker</small>
  <form class="box" id=access>
- ${reset?'<h2>Reset password</h2>':pills(['Sign in','Create account'],create?'Create account':'Sign in','auth')}
+ ${remote?'<h2>Cloud sign-in</h2><p>Already connected? Use your cloud ID and password. On your original device, use Profile → Connect planner first.</p>':reset?'<h2>Reset password</h2>':pills(['Sign in','Create account'],create?'Create account':'Sign in','auth')}
  ${create?'<label>Display name<input required maxlength=42 name=username autocomplete=nickname></label><details><summary>Profile picture</summary>'+photoPicker(true)+'</details>':''}
- <label>Local sign-in ID<input name=email required type=text maxlength=120 autocomplete=username placeholder="Nickname or existing email"></label>
+ ${cloudEnabled&&!remote&&!create&&!reset?`<button class=out type=button data-act=cloud>Cloud sign-in · another device</button>`:""}
+ <label>${remote?"Cloud":create&&cloudEnabled?"":"Local"} sign-in ID<input name=email required type=text maxlength=120 autocomplete=username placeholder="Nickname or existing email"></label>
  ${reset?'<label>Saved recovery code<input name=code required></label>':''}
  ${create||reset?passwordField('pw','New password')+`<div><div class=meter><i id=strength></i></div><small id=strengthText>10+ characters, mixed case, number and symbol</small><button type=button class=mini data-act=generate>Generate strong password</button></div>`:passwordField('current','Password')}
- ${create&&!users.length?'<small>The first account manages profiles on this device.</small>':''}
+ ${create&&cloudEnabled?'<label class=consent><input type=checkbox name=shared>Create a cloud planner for web and Android. I agree to encrypted sync. Use 12+ characters and save the password. No password reset.</label>':''}
+ ${create&&!users.length?'<small>The first local account manages profiles on this device.</small>':''}
  ${passedCheck?'':'<label>Quick check<span class="challenge"><b id=sum></b><input id=answer inputmode=numeric maxlength=2 autocomplete=off placeholder="Answer" aria-label="Answer to quick check"><button class=mini type=button data-act=refreshCheck>New sum</button></span></label>'}
  ${consentFields(create)}
  <p class=danger role=alert id=error hidden></p><button class=primary>${create?'Create account':reset?'Save password':'Sign in'}</button>
- ${create?'':`<button type=button class=mini data-act="${reset?'login':'recover'}">${reset?'Back to sign in':'Forgot password?'}</button>`}
+ ${remote?'<button type=button class=mini data-act=login>Back to local sign-in</button>':create?'':`<button type=button class=mini data-act="${reset?'login':'recover'}">${reset?'Back to sign in':'Forgot password?'}</button>`}
+ ${!reset&&!create?`<button class=out type=button data-act=transfer>Open encrypted backup</button>`:""}
  </form><button class=mini style="margin:17px auto" data-act=guest>Continue as guest</button>
- <div class="hint muted">Local sign-in · Encrypted backups in Profile</div>${policyLinks()}<div class=credit>Design by Fury</div></div>`
+ <div class="hint muted">${remote?'Keep your cloud password safe. There is no reset.':'Local IDs work only on this device.'}</div>${policyLinks()}<div class=credit>Design by Fury</div></div>`
  if(!passedCheck)refreshCheck()
  showBanner()
  if(prev&&$('#access .slider')){const s=$('#access .slider');s.style.transform=prev;s.style.width='48%';s.getBoundingClientRect()}
@@ -1543,6 +1709,11 @@ function gate(mode){
  await setPassword(u,f.pw);delete u.recovery;u.resetSessionAt=now();put('users',users);logEvent('Password reset','security')
  gate('login');toast('Password updated. Create a new recovery code after signing in.');return
  }
+ if(create&&f.shared&&cloudEnabled){
+  if(!f.username.trim())throw Error('Enter a display name.')
+  return await openCloud(f.email,f.pw,true,f.username.trim())
+ }
+ if(remote)return await openCloud(f.email,f.current,false)
  await authenticate(mode,f)
  }catch(err){$('#error').hidden=false;$('#error').textContent=err.message;loading(b,false)}
  }
@@ -1556,7 +1727,7 @@ function recovery(){
  })
 }
 function presence(){
- if(me!==guest)put('presence',[...read('presence',[]).filter(p=>p.id!==me.id),{id:me.id,status:'online',lastSeen:now()}])
+ if(me!==guest&&!cloud)put('presence',[...read('presence',[]).filter(p=>p.id!==me.id),{id:me.id,status:'online',lastSeen:now()}])
 }
 function admin(tab='Overview'){
  if(!me.owner)return
@@ -1596,9 +1767,10 @@ function profile(){
  ${photoPicker(false)}
  <label class=goalControl><span class=spread>Daily goal <output id=goalCount>${me.dailyGoal||5} ${me.dailyGoal===1?'task':'tasks'}</output></span><input type=range min=1 max=30 id=goal style="--fill:${((me.dailyGoal||5)-1)*100/29}%" value="${Number(me.dailyGoal)||5}"><span class=spread><small>1</small><small>30</small></span></label>
  ${[['light','Light theme'],['soundEnabled','Sound'],['hapticEnabled','Vibration on supported devices'],['reduce','Reduce motion']].map(([k,x])=>`<label class=spread>${x}<input type=checkbox data-pref="${k}" ${(me[k]??k.endsWith('Enabled'))?'checked':''}></label>`).join('')}
- <div class="row wrap">${me===guest?'<button class=primary data-act=login>Sign in</button><button class=out data-act=signup>Create account</button>':'<button class=out data-act=password>Change password</button><button class=out data-act=recovery>Recovery code</button><button class=out data-act=logout>Sign out</button>'}
+ <div class="row wrap">${cloud?'<button class=out data-act=logout>Sign out</button>':me===guest?'<button class=primary data-act=login>Sign in</button><button class=out data-act=signup>Create account</button>':'<button class=out data-act=password>Change password</button><button class=out data-act=recovery>Recovery code</button><button class=out data-act=logout>Sign out</button>'}
  ${me.owner?'<button class=out data-act=admin>Manage users</button>':''}</div>
- <small>Local profiles only. Guest tasks stay separate. Anyone with access to this device’s storage can read local data.</small></div>
+ <small>${cloud?'Cloud planner · Sign out to clear this cached copy.':'Guest tasks and local profiles stay separate.'} Anyone with access to this device’s storage can read local data.</small></div>
+ ${cloudPanel()}
  <div class="box stack"><h3>Encrypted backup</h3>
  <p class=muted>Save tasks, focus history, profile and settings. ${window.WorkItPhone?'Choose a Drive file to automatically save changes from this phone.':'Save a copy to Files or iCloud Drive after making changes.'} Use Import tasks to restore it. Login credentials stay local.</p>
  ${window.WorkItPhone&&read('vault_'+me.id,null)?'<small id=stamp>Last saved '+new Date(read('backupDate_'+me.id,Date.now())).toLocaleString()+'</small><button class=out data-act=unlink>Stop automatic backups</button>':'<button class=out data-act=vault>Create encrypted backup</button>'}</div>
@@ -1607,7 +1779,7 @@ function profile(){
  <section class="box stack controls"><h3>Privacy & support</h3>
  ${policyLinks()}<button class=out data-act=choices>Storage choices · ${read('optional',false)?'Preferences allowed':'Essentials only'}</button>
  <button class="out danger" data-act=erase>Delete my data</button></section>
- ${installCard()}<small>Work It 2.6.0</small>
+ ${installCard()}<small>Work It 2.7.0</small>
  <small>Shortcuts · N for a task · / to search · F for focus · Esc to close</small>`
 }
 function backup(){
@@ -1624,8 +1796,7 @@ async function restore(file){
  applyImport(data,false)
  }catch{toast('Choose a valid Work It backup under 5 MB')}
 }
-function applyImport(data,encrypted){
- const ids=new Set(tasks.map(t=>t.id))
+function validatedTasks(data,ids){
  if(data.app==='Work It'&&Array.isArray(data.tasks))for(const t of data.tasks){
  t.note=t.note||'';t.due=t.due||'';t.subtasks=t.subtasks||[]
  if(t.due&&!/^\d{4}-\d\d-\d\d$/.test(t.due)){t.note+=(t.note?'\n':'')+'Original due date: '+t.due;t.due=/^today|^tomorrow/i.test(t.due)?day(/^tomorrow/i.test(t.due)?1:0):''}
@@ -1638,6 +1809,10 @@ function applyImport(data,encrypted){
  ids.add(t.id)
  add.push({...make(t.title,t.category,t.priority,t.due),modified:!!t.modified,pinned:!!t.pinned,time:typeof t.time==="string"?t.time:"",estimate:Number(t.estimate)||"",id:t.id,note:t.note,createdAt:t.createdAt,completed:t.completed,completedAt:Number(t.completedAt)||null,subtasks:t.subtasks,recurring:!!t.recurring,repeat:repeats.includes(t.repeat)?t.repeat:'daily',...advanced(t),parent:String(t.parent||''),minutes:Number(t.minutes)||0})
  }
+ return add
+}
+function applyImport(data,encrypted){
+ const add=validatedTasks(data,new Set(tasks.map(t=>t.id)))
  if(encrypted&&data.profile){
   importProfile(data.profile);tasks.push(...add);save();draw();toast('Profile restored · '+add.length+' tasks added');return
  }
@@ -1677,7 +1852,7 @@ async function authenticate(mode,f){
  if(!u||u.suspended||await hash(f.current,u.salt,u.modern)!==u.passwordHash){
  logEvent('Failed sign-in attempt','security');const fails=(lock.fails||0)+1
  put('lockout',fails>=5?{until:now()+60000}:{fails})
- throw Error('Check your credentials or account status.')
+ throw Error('Check your local ID and password. If you created this profile elsewhere, connect it from the original device or open an encrypted backup.')
  }
  put('lockout',{})
  if(update||!u.modern)await setPassword(u,f.pw||f.current)
@@ -2140,11 +2315,17 @@ document.addEventListener('click',e=>{
  if(a==='priority'){
  $('#priority').value=v.toLowerCase();b.parentNode.querySelectorAll('button').forEach(x=>{x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',x===b)});slide();return
  }
- if(a==='reveal'){const box=$('[name='+v+']');box.type=box.type==='password'?'text':'password';return}
+ if(a==='reveal'){const box=b.closest('form').querySelector('[name='+v+']');box.type=box.type==='password'?'text':'password';return}
  if(a==='generate'){const box=$('[name=pw]');box.value='Aa4!'+uid().slice(0,16);box.type='text';strength();box.select();return}
  if(modal.open)modal.close()
  switch(a){
- case 'erase':askRemoval();break
+ case 'cloud':gate('cloud');break
+ case 'connectCloud':connectPlanner();break
+ case 'sync':syncNow('manual');break
+ case 'resolve':sheet('Replace planner?',`<p>Replace the ${v==='load'?'device':'cloud'} copy with the other version? This cannot be undone.</p>`,'Replace',()=>{setTimeout(()=>syncNow(v),50)});break
+ case 'cloudDelete':removeCloud();break
+ case 'transfer':if(acceptAccess()&&verifyCheck()){if(read('guardian',false))toast('Continue as guest for supervised use.');else transfer()}break
+ case 'erase':cloud?removeCloud():askRemoval();break
  case 'choices':sheet('Storage choices',storageNotice());break
  case 'page':if(page!==v||category||dateFilter)go(v);else window.scrollTo(0,0);break
  case 'cat':go('tasks',v==='All'?'':v);break
@@ -2173,7 +2354,8 @@ document.addEventListener('click',e=>{
  case 'start':tick();timer.end=timer.end?0:now()+timer.left*1000;storeTimer();draw();break
  case 'restart':resetTimer();draw();break
  case 'login':case 'signup':case 'password':auth(a);break
- case 'logout':put('guestActive',false);put('presence',read('presence',[]).filter(p=>p.id!==me.id));logEvent('Signed out · '+me.username);localStorage.removeItem('workit_v4_session');location.reload();break
+ case 'logout':if(cloud){if(syncing){toast('Sync in progress. Try again in a moment.');break}
+ if(cloud.dirty){sheet('Sign out without syncing?','<p>Unsynced changes on this device will be lost. Cancel and make an encrypted backup first to keep a copy.</p>','Discard changes and sign out',exitCloud);break}exitCloud();break}put('guestActive',false);put('presence',read('presence',[]).filter(p=>p.id!==me.id));logEvent('Signed out · '+me.username);localStorage.removeItem('workit_v4_session');location.reload();break
  case 'admin':admin(v);break
  case 'chart':chartTab=v;draw();break
  case 'installWeb':installWeb();break
@@ -2237,7 +2419,15 @@ window.addEventListener('storage',e=>{
   else if(page==='chart'||page==='focus')draw()
  }
 })
-if(me===guest&&!read('guestActive',false)&&(!tasks.some(t=>!t.sample)||users.length))gate('login')
+if(cloud){
+ const check=()=>{if(!document.hidden&&!authScreen)syncNow()}
+ if(!cloud.dirty&&now()-cloud.connectedAt<5000)cloudNotice='Synced just now'
+ else setTimeout(check,350)
+ setInterval(check,45000)
+ window.addEventListener('online',check)
+ document.addEventListener('visibilitychange',check)
+}
+if(me===guest&&!read('guestActive',false)&&(!tasks.some(t=>!t.sample)||users.length||read('guestActive',null)===false))gate('login')
 else{draw();tick();showBanner()}
 presence();setInterval(presence,30000)
 if(window.requestAnimationFrame){

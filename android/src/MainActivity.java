@@ -71,7 +71,7 @@ public final class MainActivity extends Activity {
         settings.setDomStorageEnabled(true);
         settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(false);
-        settings.setBlockNetworkLoads(true);
+        settings.setBlockNetworkLoads(false);
         settings.setSafeBrowsingEnabled(true);
         WebView.setWebContentsDebuggingEnabled(false);
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
@@ -80,6 +80,10 @@ public final class MainActivity extends Activity {
         settings.setJavaScriptCanOpenWindowsAutomatically(false);
         if(Build.VERSION.SDK_INT>=33) settings.setAlgorithmicDarkeningAllowed(false);
         web.setWebViewClient(new WebViewClient(){
+            @Override public WebResourceResponse shouldInterceptRequest(WebView v,WebResourceRequest req){
+                if(!req.isForMainFrame() && "https://workit-fury-sync.onwardmile512.chatgpt.site/v1".equals(req.getUrl().toString()) && ("POST".equals(req.getMethod()) || "OPTIONS".equals(req.getMethod())))return null;
+                return new WebResourceResponse("text/plain","UTF-8",new ByteArrayInputStream(new byte[0]));
+            }
             @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest req){
                 String url=req.getUrl().toString();
                 if(req.isForMainFrame() && req.hasGesture() &&

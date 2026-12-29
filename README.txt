@@ -1,4 +1,4 @@
-WORK IT 2.6
+WORK IT 2.7
 Offline task planner for desktop and mobile browsers
 
 QUICK START
@@ -167,3 +167,15 @@ Choose Custom under Focus for a 1–180 minute focus session or break.
 Use the week arrows to browse dates and press the range to return.
 Open Profile for policies, storage choices, contact and local deletion.
 See DEPENDENCIES.md for the SDK review and remaining limitations.
+
+VERSION 2.7
+Use the GitHub Pages app or the signed Work It by Fury Android app.
+On the original device open Profile > Connect planner. Choose a cloud ID
+and a unique password of at least 12 characters. Keep the password safe.
+Local profiles remain separate. New users can opt into cloud access at
+registration. Choose Cloud sign-in on the other device. Check Profile
+for pending changes and conflicts. Save a backup before replacing a copy.
+The focus countdown pauses when imported. Offline edits retry on return.
+Cloud deletion removes the server record and current cache. Other
+devices and exported files can retain copies. Sign out on shared devices.
+For a one-time local transfer use Open encrypted backup at sign-in.

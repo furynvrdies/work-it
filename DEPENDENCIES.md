@@ -1,11 +1,11 @@
-# Work It 2.6 dependency and privacy review
+# Work It 2.7 dependency and privacy review
 
 Reviewed 29 December 2026. This is a source and dependency review. It does not certify an app store verdict or legal compliance.
 
 ## Android and web
 
 - Android uses platform APIs and the system WebView. No advertising, payments, third-party analytics, crash reporting or social sign-in SDK is packaged. The release check accepts only INTERNET and VIBRATE. Package installation is handled outside Work It.
-- The WebView displays bundled code with network and file access blocked. The build pins the inline script by hash. Android checks the fixed GitHub Pages update URL using HTTPS. That host receives normal network metadata. A profile email address is unnecessary.
+- The WebView displays bundled code with file access blocked and network requests restricted to the encrypted sync endpoint. The build pins the inline script by hash. Android checks the fixed GitHub Pages update URL using HTTPS. That host receives normal network metadata. A profile email address is unnecessary.
 - The Android voice action opens the installed speech service. Browser dictation uses the browser provider. Either may process speech online. The user starts input explicitly. Supervised guest mode disables dictation. The device-side age affirmation does not verify parental identity.
 - The web app uses GitHub Pages and a service worker for app files. Essential local data includes session state, tasks, profile preferences, a device-level storage choice and security events. Optional language persistence is off until selected. Browser data and JSON exports are readable by people with access to the device.
 - The Android document picker can give persistent access to a backup document chosen by the user. Unlinking or deleting a workspace stops future saves. Existing copies are outside the app. Encrypted backups use Web Crypto. The linked key is kept locally for automatic writing.
@@ -20,3 +20,7 @@ The optional desktop assistant downloads Whisper Small and Qwen2.5 from Hugging 
 ## Release checks
 
 Run npm ci and npm audit on a trusted build machine and review dependency changes before packaging. Use node test.cjs for the local logic suite. Rebuild the mobile files and signed APK before running release.py. Keep signing material private. Do not disable browser or Play Protect checks. For a warning, record the exact wording, file digest, source and platform. Use the relevant provider review process for an incorrect classification.
+
+## Optional cloud access
+
+The web and Android editions use the same HTTPS service on ChatGPT Sites with D1. Each normalized ID supplies a distinct password derivation salt. Web Crypto derives separate access and AES-GCM encryption keys from a PBKDF2-SHA256 result. The service checks a digest of the bearer proof and uses conditional revision updates. Device storage contains a usable session key and readable tasks until sign-out. Use a strong unique password and a trusted device. Local profile recovery does not unlock cloud data. IP and planner request counters use SQL. Google OAuth and Redis are not configured.
