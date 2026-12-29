@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; script-src 'sha256-R1px8uX5Zic+5K5SFw9ACicm3/bTxAFDYgRM3y/MlaM='; worker-src 'self'; manifest-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjMwIiBoZWlnaHQ9IjMwIiByeD0iOSIgZmlsbD0iIzE3MTcxOSIgc3Ryb2tlPSIjNDA0MDQ0Ii8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNCA0KSIgZD0iTTQgN2w0IDEwIDQtNyA0IDcgNC0xMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4="><meta name="theme-color" content="#09090a"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Work It"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><title>Work It</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; script-src 'sha256-w7KfthxfJ/w94rof+QDhJ3EF+tZHqjoyl1lHGC1FboU='; worker-src 'self'; manifest-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjMwIiBoZWlnaHQ9IjMwIiByeD0iOSIgZmlsbD0iIzE3MTcxOSIgc3Ryb2tlPSIjNDA0MDQ0Ii8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNCA0KSIgZD0iTTQgN2w0IDEwIDQtNyA0IDcgNC0xMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4="><meta name="theme-color" content="#09090a"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Work It"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><title>Work It</title>
 <!--Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -687,6 +687,62 @@ header{gap:8px}
 .axis{padding-left:5.5%}
 #view .progressbox .number small{white-space:nowrap}
 @media(max-width:360px){.axis{font-size:10px}.legend small{font-size:10px}.periodHead .pills button{padding-inline:1px}.periodHead .kicker{letter-spacing:.5px}}
+/* Focus, touch and contrast */
+:root{--muted:#babac2;--focus:#90d3ff}
+.light{--muted:#53535c;--focus:#16589e}
+:focus-visible,input:focus-visible,button:focus-visible,textarea:focus-visible,select:focus-visible,.choosePhoto:focus-within,#find:focus-within{outline:2px solid var(--focus)!important;outline-offset:3px}
+button,input,select,textarea,summary,a{scroll-margin-block:100px 142px}
+#view .week button:focus-visible,.pills button:focus-visible,.dock nav button:focus-visible{outline-offset:-3px}
+.dock nav,.dock nav *,.pills,.pills *{-webkit-tap-highlight-color:rgba(0,0,0,0)!important;user-select:none!important;-webkit-user-select:none!important;-webkit-touch-callout:none!important;-webkit-user-drag:none!important}
+.dock nav button,.dock nav button svg,.dock nav button span,.dock nav button path{background-color:transparent!important;background-image:none!important;box-shadow:none!important}
+.dock nav button,.dock .slider{border-radius:100px!important;clip-path:inset(0 round 100px)}
+.dock nav.touchRail button:focus,.dock nav.touchRail button:active,.dock nav.scrub button,.dock nav button:not(:focus-visible),.touchRail button:focus{outline:none!important}
+.dock nav *::selection{background:transparent;color:inherit}
+.dock nav .slider{overflow:hidden;isolation:isolate;will-change:transform}
+.dock nav button span,.dock nav button svg{pointer-events:none!important}
+nav button:not(.selected){color:var(--muted)}
+.done .title{opacity:1}.tag,.delta{font-weight:700}
+.tiles .heatCell:before{opacity:calc(.46 * var(--level))}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+.visuallyHidden{position:absolute;width:1px!important;height:1px!important;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+#view .choosePhoto input.visuallyHidden{padding:0;border:none}
+#view .progressbox .calHead{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:7px 0 5px}
+.calHead button{padding:3px 8px;font-size:12px;min-height:32px}
+.calHead button:first-child,.calHead button:last-child{width:34px;background:var(--soft);font:20px/1 system-ui;border:1px solid var(--line)}
+#view .dashboard .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:0;gap:4px;padding:5px 0 4px}
+#view .week button{position:relative;width:100%;border-radius:18px;padding:9px 0 7px;gap:5px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--rail);box-shadow:inset 0 1px var(--edge);transition:background .18s,transform .26s}
+#view .week b{margin:0;font:700 15px/1.2 DM,sans-serif}
+#view .week button.current{color:var(--ink);background:var(--accent);box-shadow:0 4px 12px #0003}
+#view .week .current b{color:inherit}
+#view .week .chosen{border:1px solid var(--sky);box-shadow:0 0 0 1px var(--sky)}
+#view .week i.planned{width:10px;height:3px;border-radius:6px;background:var(--sky)}
+#view .week .current i.planned{background:var(--ink)}
+#view .week i{height:3px}
+#view .week button:active{transform:translateY(-3px)}
+.storageNote,.taskOptions{background:var(--panel);border-radius:20px;border:1px solid var(--line);padding:15px;line-height:1.5}
+.storageNote{max-width:580px;margin:12px auto 18px}
+.storageNote p,.legal p{margin:7px 0;line-height:1.55;color:var(--muted)}
+.storageNote>div{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
+.storageNote>div button,.quick button{font-size:13px;min-height:42px;background:var(--soft);border:1px solid var(--line);padding:8px}
+.policyLinks,.quick{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.policyLinks{justify-content:center;margin:12px 0}
+.policyLinks button,.storageNote>.mini{padding:6px 7px;font-size:12px;line-height:1.45;text-decoration:underline;text-underline-offset:3px;color:var(--muted)}
+.legal h3{margin-top:19px}.legal a{color:var(--sky);overflow-wrap:anywhere}
+.consent{display:flex;align-items:flex-start;gap:11px;font-size:13px;line-height:1.5;color:var(--text)}
+.consent input{width:20px;height:20px;flex:none;accent-color:var(--accent);margin:1px 0}
+.taskOptions summary{cursor:pointer;font-weight:bold}.taskOptions[open] summary{margin-bottom:10px}
+.taskOptions label{margin-top:10px}.taskOptions .quick{margin-top:8px}
+.quick button{font-size:12px;min-height:34px;flex:1;white-space:nowrap;padding:7px 9px}
+.quick button:active{color:var(--ink);background:var(--accent)}
+.taskExtras{font-size:12px;overflow-wrap:anywhere;color:var(--muted);margin:6px 0}
+#untilRow[hidden]{display:none}
+#view .pills button{min-width:0}
+#view .center .pills{width:100%}
+#view .center .pills button{padding-inline:3px}
+dialog form .row label{flex:1}
+dialog[open] input[type=date],dialog[open] input[type=time]{width:100%;min-width:0}
+@media(max-width:370px){#view .dashboard .week{gap:3px}#view .week button{border-radius:14px}.authbox{padding-block:20px}.quick button{font-size:11px;padding-inline:6px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 html{min-height:100%;background-color:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px);overscroll-behavior-y:contain;touch-action:manipulation}
 body:has(dialog[open]) .dock{visibility:hidden}
@@ -759,7 +815,7 @@ input[type=date],input[type=time]{min-height:44px;min-width:0}
 
 @supports (-webkit-touch-callout:none){dialog[open]{max-height:calc(96dvh - var(--keyboard,0px));bottom:var(--keyboard,0px)}}
 </style>
-<body><div id=boot role=status aria-label="Loading Work It"><div><i></i><i></i><i></i><i></i><i></i><i></i></div></div><aside></aside><main><div id=view></div></main><dialog></dialog><div id=notice role=status class=row hidden></div>
+<body><div id=boot role=status aria-label="Loading Work It"><div><i></i><i></i><i></i><i></i><i></i><i></i></div></div><aside></aside><main><div id=view></div></main><dialog></dialog><div id=notice aria-live=polite role=status class=row hidden></div>
 <script>
 'use strict'
 if(!window.structuredClone)window.structuredClone=x=>JSON.parse(JSON.stringify(x))
@@ -816,17 +872,12 @@ function updateList(id){
  const top=window.scrollY, x=window.scrollX
  const n=completedToday(),goal=me.dailyGoal||5
  setProgress(n,goal)
- document.querySelectorAll('.week button').forEach(b=>b.querySelector('i').classList.toggle('planned',tasks.some(t=>!t.completed&&t.due===b.dataset.act.slice(5))))
- const i=id?tasks.findIndex(t=>t.id===id):-1
- const row=i>=0&&$('#cards').children&&$('#cards').querySelector('[data-index="'+i+'"]')
- if(row&&!tasks[i].recurring&&filter!=='Active'&&filter!=='Done'&&!tasks.some(t=>t.parent===id)){
-  const checked=tasks[i].completed,box=row.querySelector('.check')
-  row.classList.toggle('done',checked)
-  box.classList.remove('pop')
-  box.innerHTML=checked?icon('check',16):''
-  box.setAttribute('aria-label',checked?'Reopen task':'Complete task')
-  if(tasks[i].due&&tasks[i].due<day())cards(true)
- }else cards(true)
+ document.querySelectorAll('.week button').forEach(b=>{
+ const d=b.dataset.act.slice(5),count=mine().filter(t=>t.due===d).length
+ b.querySelector('i').classList.toggle('planned',count>0)
+ b.setAttribute('aria-label',shortDate(d)+', '+count+' open tasks')
+ })
+ cards(true)
  if(top!==undefined&&window.scrollY!==top)window.scrollTo(x,top)
 }
 function reconcile(container,html){
@@ -855,14 +906,14 @@ function reconcile(container,html){
 const localClock=()=>new Date().toTimeString().slice(0,8)
 function photoPicker(signup){
  const user=signup?{username:$('#access [name=username]')?.value||'You',avatar:chosenAvatar}:me
- return `<div class=picture><div class="row private"><div id=portrait>${avatar(user)}</div><label class="out choosePhoto">Choose photo<input hidden id=${signup?'signupPhoto':'photo'} type=file accept="image/jpeg,image/png,image/webp"></label></div>${presetRow()}</div>`
+ return `<div class=picture><div class="row private"><div id=portrait>${avatar(user)}</div><label class="out choosePhoto">Choose photo<input class=visuallyHidden id=${signup?'signupPhoto':'photo'} type=file accept="image/jpeg,image/png,image/webp"></label></div>${presetRow()}</div>`
 }
 async function cropPhoto(file,signup){
  const img=new Image(),url=URL.createObjectURL(file)
  try{img.src=url;await img.decode()}finally{URL.revokeObjectURL(url)}
  const c=document.createElement('canvas');c.width=c.height=384
  const ctx=c.getContext('2d')
- sheet('Adjust photo',`<div class=crop><canvas width=384 height=384></canvas></div>
+ sheet('Adjust photo',`<div class=crop><canvas aria-label="Photo crop preview" role=img width=384 height=384></canvas></div>
  ${['Zoom','Horizontal','Vertical'].map((x,i)=>`<label>${x}<input type=range id="crop${i}" min="${i?0:100}" max="${i?100:300}" value="${i?50:100}"></label>`).join('')}`,'Use photo',()=>{
   const photo=c.toDataURL('image/jpeg',.87)
   if(signup)chosenAvatar=photo
@@ -898,7 +949,9 @@ if(me===guest&&tasks.some(t=>t.sample===true&&!t.modified)){
  tasks=tasks.filter(t=>t.sample!==true||t.modified)
  save()
 }
-put('visited',true)
+localStorage.removeItem('workit_v4_visited')
+ if(!read('optional',false))localStorage.removeItem('workit_v4_voiceLang')
+ if(read('logs',[]).some(l=>!l.minimal))localStorage.removeItem('workit_v4_logs')
 for(const t of tasks){
  if(t.due&&!/^\d{4}-\d\d-\d\d$/.test(t.due)){
  const old=t.due;t.due=/^today|^tomorrow/i.test(old)?day(/^tomorrow/i.test(old)?1:0,new Date(t.createdAt||now())):''
@@ -910,7 +963,7 @@ const pills=(items,v,act)=>`<div class="row pills"><i class=slider></i>${items.m
 function slide(){document.querySelectorAll('.selected').forEach(b=>{const s=b.parentNode.firstChild;s.style.width=b.offsetWidth+'px';s.style.transform='translateX('+b.offsetLeft+'px)'})}
 window.onresize=slide;document.fonts.ready.then(slide)
 const brand=()=>`<div class=brand>${icon('logo')}WORK IT</div>`
-const avatar=u=>/^data:image\/(png|jpeg|webp);base64,/.test(u.avatar)?`<img class=avatar src="${esc(u.avatar)}" alt="">`:`<span class=avatar>${esc(u.username[0].toUpperCase())}</span>`
+const avatar=u=>/^data:image\/(png|jpeg|webp);base64,/.test(u.avatar)?`<img class=avatar src="${esc(u.avatar)}" alt="Profile picture">`:`<span class=avatar>${esc(u.username[0].toUpperCase())}</span>`
 let dateFilter='',authScreen=false
 function rail(){
  const previous=$('nav .slider')?.style.transform||''
@@ -969,18 +1022,21 @@ function history(){
  while(days[day(offset-streak)])streak++
  return {days,streak}
 }
+let weekOffset=0
 function summary(n,goal){
- const start=-((new Date().getDay()+6)%7)
+ const start=7*weekOffset-((new Date().getDay()+6)%7)
  return `<div class=summary><div class="box progressbox">
  <div class=spread><div class=kicker>Daily progress</div><span class=chip>${icon('fire',14)}<span id=streak></span></span></div>
  <div class=number><strong></strong><small></small><button id=remainingGoal class=mini data-act="page:user" aria-label="Adjust daily goal"></button></div>
  <div id=goalMeter role=progressbar aria-label="Daily goal" aria-valuemin="0" aria-valuemax="100"><i id=goalFill></i><span>${Array.from({length:goal-1},(_,i)=>`<i style="left:${(i+1)*100/goal}%"></i>`).join('')}</span></div>
  <button class=mini id=dueToday data-act="date:${day()}"></button>
+ <div class=calHead><button aria-label="Previous week" data-act="shift:prev">‹</button><button data-act="shift:reset" title="Return to this week">${shortDate(day(start))} – ${shortDate(day(start+6))} ${weekOffset?' · Today':''}</button><button aria-label="Next week" data-act="shift:next">›</button></div>
  <div class=week>${Array.from({length:7},(_,i)=>{
  const d=day(start+i)
- return `<button aria-pressed="${dateFilter===d}" title="Due ${d}" class="${d===day()?'current':''} ${dateFilter===d?'chosen':''}" data-act="date:${d}">${'MTWTFSS'[i]}<b>${+d.slice(-2)}</b><i class="${mine().some(t=>t.due===d)?'planned':''}"></i></button>`
+ const count=mine().filter(t=>t.due===d).length
+ return `<button aria-pressed="${dateFilter===d}" aria-label="${shortDate(d)}, ${count} open tasks" ${d===day()?'aria-current="date"':''} class="${d===day()?'current':''} ${dateFilter===d?'chosen':''}" data-act="date:${d}"><span>${['Mo','Tu','We','Th','Fr','Sa','Su'][i]}</span><b>${+d.slice(-2)}</b><i class="${count?'planned':''}"></i></button>`
  }).join('')}</div></div>
- <button class="box focuslink" data-act="page:focus">${icon('focus',24)}<span>Focus timer<small id=remaining>${timer.minutes} min · ${timer.minutes===25?'Deep work':'Break'}</small></span><i class=icon>${icon('play',16)}</i></button></div>`
+ <button class="box focuslink" data-act="page:focus">${icon('focus',24)}<span>Focus timer<small id=remaining>${timer.minutes} min · ${isFocus()?'Deep work':'Break'}</small></span><i class=icon>${icon('play',16)}</i></button></div>`
 }
 function draw(animate=false){
  $('meta[name=theme-color]').content=me.light?'#f3f3f4':'#09090a'
@@ -1000,7 +1056,7 @@ function draw(animate=false){
  view.innerHTML=header('Hi, <span class=private>'+esc(me.username)+'</span>')+`
  <section class=dashboard>${summary(n,goal)}<div class=list>
  <div class="row searchLine"><div class=row id=find>${icon('search',18)}<input id=query aria-label="Search tasks" placeholder="Search tasks" value="${esc(search)}"><kbd ${search?'hidden':''}>/</kbd><button class=mini data-act=search aria-label="Clear search" ${search?'':'hidden'}>${icon('close',16)}</button></div><button class=primary data-act=new aria-label="New task">${icon('plus',20)}<span>New task</span></button></div>
- <div class="spread toolbar">${pills(['All','Today','Active','Done','High'],filter,'filter')}${btn('categories','settings','Filter by category')}${btn('sort','sort','Sort tasks')}</div>
+ <div class="spread toolbar">${pills(['All','Today','Late','High','Done'],filter,'filter')}${btn('categories','settings','Filter by category')}${btn('sort','sort','Sort tasks')}</div>
  ${category||dateFilter||sort!=='Newest'?`<div class="row wrap" style="margin-bottom:14px"><small>${[category,dateLabel(dateFilter),sort==='Newest'?'':sort].filter(Boolean).join(' · ')}</small><button class="mini end" data-act=reset>Clear filters</button></div>`:''}
  <div id=cards></div><div class=spread><small id=count></small></div></div></section>`
  setProgress(n,goal);cards()
@@ -1015,14 +1071,15 @@ function draw(animate=false){
  if(animate){$("nav").classList.add("enterNav");window.scrollTo(0,0);view.classList.remove('enter');void view.offsetHeight;view.classList.add('enter')}
 }
 function cards(patch=false){
- const list=tasks.filter(t=>(!dateFilter||t.due===dateFilter)&&(!category||category===t.category)&&({All:true,Today:t.due===day(),Active:!t.completed,Done:t.completed,High:t.priority==='high'})[filter]&&[t.title,t.category,t.note,...t.subtasks.map(s=>s.text)].join(' ').toLowerCase().includes(search.trim().toLowerCase()))
+ const list=tasks.filter(t=>(filter==='Done'?t.completed:!t.completed)&&(!dateFilter||t.due===dateFilter)&&(!category||category===t.category)&&({All:true,Today:t.due===day(),Active:!t.completed,Late:t.due&&t.due<day(),Done:t.completed,High:t.priority==='high'})[filter]&&[t.title,t.category,t.note,t.tags,t.place,t.project,t.energy,...t.subtasks.map(s=>s.text)].join(' ').toLowerCase().includes(search.trim().toLowerCase()))
  list.sort((a,b)=>Number(!!b.pinned)-Number(!!a.pinned)||(sort==='Priority'?priorities.indexOf(a.priority)-priorities.indexOf(b.priority):sort==='Due date'?((a.due||'z')+(a.time||'z')).localeCompare((b.due||'z')+(b.time||'z')):sort==='A–Z'?a.title.localeCompare(b.title):b.createdAt-a.createdAt))
  $('#count').textContent=list.length+(list.length===1?' task':' tasks')
  const markup=list.map((t,pos)=>{
  const i=tasks.indexOf(t),subs=t.subtasks,late=t.due&&t.due<day()&&!t.completed
  return `<article data-key="${esc(t.id)}" style="--delay:${Math.min(pos*36,180)}ms" class="card ${t.completed?'done':''}" data-index="${i}"><div class=row>
- <button class=check data-act="toggle:${i}" aria-label="${t.completed?'Reopen':'Complete'} task">${t.completed?icon('check',16):''}</button>
+ <button class=check data-act="toggle:${i}" aria-label="${t.completed?'Reopen':'Complete'} ${esc(t.title)}">${t.completed?icon('check',16):''}</button>
  <div class="grow private"><button class=title data-act="edit:${i}">${t.pinned?'⌖ ':''}${esc(t.title)}</button>${t.note?'<p class="note cut">'+esc(t.note)+'</p>':''}
+ ${[t.project,t.tags,t.place,t.energy].some(Boolean)?'<p class=taskExtras>'+[t.project,t.tags,t.place,t.energy].filter(Boolean).map(x=>esc(x)).join(' · ')+'</p>':''}
  <div class=meta><span class=tag>${esc(t.category)}</span>
  ${t.due?`<span class="${late?'danger':''}">${icon('tasks',14)}${late?'Overdue · ':''}${dateLabel(t.due)}${t.time?' · '+esc(t.time):''}</span>`:''}
  ${subs.length?`<button data-act="steps:${i}" aria-expanded="${expanded.has(t.id)}">${icon('list',15)}${subs.filter(s=>s.done).length}/${subs.length}</button>`:''}
@@ -1031,51 +1088,127 @@ function cards(patch=false){
  ${btn('menu:'+i,'more','Task actions','mini')}</div>
  ${subs.length?`<div class=stepMeter aria-hidden=true><i style="width:${100*subs.filter(s=>s.done).length/subs.length}%"></i></div>`:''}
  ${expanded.has(t.id)?subs.map((s,j)=>`<label class="row sub private"><input type=checkbox data-step="${i}:${j}" ${s.done?'checked':''}>${esc(s.text)}</label>`).join(''):''}</article>`
- }).join('')||`<div class="box empty"><h3>${tasks.length?'No matching tasks':'Your list is clear'}</h3><button class=out data-act="${tasks.length?'reset':'new'}">${tasks.length?'Clear filters':'Add a task'}</button></div>`
+ }).join('')||`<div class="box empty"><h3>${filter==="Done"&&!search&&!category&&!dateFilter?"No completed tasks yet":tasks.length?'No matching tasks':'Your list is clear'}</h3><button class=out data-act="${tasks.length?'reset':'new'}">${tasks.length?'Clear filters':'Add a task'}</button></div>`
  if(patch)reconcile($('#cards'),markup)
  else $('#cards').innerHTML=markup
 }
 function sheet(title,fields,submit,fn){
  modal.scrollTop=0
- modal.innerHTML=`<form><div class=spread><h2>${title}</h2>${btn('close','close','Close','mini')}</div>${fields}<p class=danger id=error hidden></p>${submit?`<button class=primary>${submit}</button>`:''}</form>`
- if(!modal.open)modal.showModal();modal.scrollTop=0;slide()
+ modal.innerHTML=`<form><div class=spread><h2>${title}</h2>${btn('close','close','Close','mini')}</div>${fields}<p class=danger role=alert id=error hidden></p>${submit?`<button class=primary>${submit}</button>`:''}</form>`
+ modal.setAttribute?.('aria-label',title);if(!modal.open)modal.showModal();modal.scrollTop=0;slide()
  $('dialog form').onsubmit=async e=>{
  e.preventDefault();if(!fn)return
  const b=$('dialog .primary');loading(b,true)
  try{if(await fn(Object.fromEntries(new FormData(e.target)))!==false)modal.close()}catch(err){$('#error').hidden=false;$('#error').textContent=err.message;loading(b,false)}
  }
 }
+const taskPresets={
+ Study:['Study',45,'Review notes\nPractise questions\nCheck answers'],
+ Workout:['Health',60,'Warm up\nMain session\nCool down'],
+ Meeting:['Work',30,'Prepare agenda\nTake notes\nShare next steps'],
+ Errand:['Personal',20,'Check what to bring\nComplete errand']
+}
+const repeats=['never','daily','weekdays','weekly','fortnightly','monthly']
+function nextDate(t){
+ const date=new Date((t.due>day()?t.due:day())+'T12:00')
+ if(t.repeat==='monthly'){
+  const n=t.monthDay||date.getDate()
+  date.setMonth(date.getMonth()+1,1)
+  date.setDate(Math.min(n,new Date(date.getFullYear(),date.getMonth()+1,0).getDate()))
+  return day(0,date)
+ }
+ if(t.repeat==='weekdays'){
+  do{date.setDate(date.getDate()+1)}while([0,6].includes(date.getDay()))
+  return day(0,date)
+ }
+ return day(t.repeat==='weekly'?7:t.repeat==='fortnightly'?14:1,date)
+}
+function advanced(t){
+ return {tags:String(t.tags||'').split(',').map(s=>s.trim()).filter(Boolean).slice(0,6).join(', ').slice(0,120),
+ place:String(t.place||'').trim().slice(0,80),project:String(t.project||'').trim().slice(0,60),
+ energy:['Light','Regular','Deep'].includes(t.energy)?t.energy:'',
+ until:/^\d{4}-\d\d-\d\d$/.test(t.until)?t.until:'',
+ monthDay:Math.min(31,Math.max(1,Number(t.monthDay)||+String(t.due||day()).slice(-2)||1))}
+}
+function quickSet(a,v){
+ const get=k=>$('dialog [name='+k+']')
+ if(a==='quickDate'){
+  get('due').value=v==='none'?'':day(Number(v))
+  if(v==='none')get('time').value=''
+ }else if(a==='quickMin')get('estimate').value=v
+ else{
+  const [cat,mins,steps]=taskPresets[v]
+  get('category').value=cat;get('estimate').value=mins
+  get('steps').value=[get('steps').value,steps].filter(Boolean).join('\n')
+ }
+ get('title').focus({preventScroll:true})
+}
 function editor(t){
- const draft=t||make('',category||'Work')
+ const draft=t||make('',category||'Work','medium',dateFilter||day())
+ const short=(a,v,name)=>`<button type=button data-act="${a}:${v}">${name}</button>`
  sheet(t?'Edit task':'New task',`<label>Task name<input autofocus required name=title maxlength=220 placeholder="What needs doing?" value="${esc(draft.title)}"></label>
- <div class=row><label>Category<select name=category>${options(categories,draft.category)}</select></label><label>Repeat<select name=repeat>${options(['never','daily','weekly'],draft.recurring?draft.repeat||'daily':'never')}</select></label></div>
+ ${t?'':`<details class=taskOptions><summary>Start with a template</summary><small>Sets category and time estimate, then adds checklist steps.</small><div class=quick>${Object.keys(taskPresets).map(k=>short('template',k,k)).join('')}</div></details>`}
  <input type=hidden id=priority name=priority value="${esc(draft.priority)}"><div class=stack><small>Priority</small>${pills(['Low','Medium','High'],cap(draft.priority),'priority')}</div>
- <div class=row><label>Due date<input type=date name=due value="${esc(draft.due)}"></label><label>Due time<input name=time type=time value="${esc(draft.time||'')}"></label></div><label>Estimate (min)<input type=number min=1 max=1440 name=estimate placeholder="Optional" value="${esc(draft.estimate||'')}"></label>
- <label>Steps · one per line<textarea name=steps placeholder="Add a checklist">${esc(draft.subtasks.map(s=>s.text).join('\n'))}</textarea></label>
- <label>Notes<textarea name=note>${esc(draft.note)}</textarea></label>`,t?'Save changes':'Create task',f=>{
- if(f.time&&!f.due)throw Error('Choose a date for this time.');if(!f.title.trim())throw Error('Enter a task name.')
+ <div class=row><label>Category<select name=category>${options(categories,draft.category)}</select></label><label>Repeat<select name=repeat>${options(repeats,draft.recurring?draft.repeat||'daily':'never')}</select></label></div>
+ <div class=quick>${[['0','Today'],['1','Tomorrow'],['7','In a week'],['none','No date']].map(([v,k])=>short('quickDate',v,k)).join('')}</div>
+ <div class=row><label>Due date<input type=date name=due value="${esc(draft.due)}"></label><label>Due time<input name=time type=time value="${esc(draft.time||'')}"></label></div>
+ <label id=untilRow ${draft.recurring?'':'hidden'}>Repeat through (optional)<input name=until type=date value="${esc(draft.until||'')}"></label>
+ <div class=row><label>Minutes<input type=number min=1 max=1440 name=estimate placeholder="Estimate" value="${esc(draft.estimate||'')}"></label><label>Effort<select name=energy><option value="">Optional</option>${options(['Light','Regular','Deep'],draft.energy)}</select></label></div>
+ <div class=quick>${[10,25,45,60,90].map(n=>short('quickMin',n,n+'m')).join('')}</div>
+ <details class=taskOptions ${draft.project||draft.place||draft.tags?'open':''}><summary>Project, tags & location</summary>
+ <label>Project<input name=project maxlength=60 value="${esc(draft.project||'')}"></label>
+ <label>Tags · up to six<input name=tags maxlength=120 placeholder="Exam, biology" value="${esc(draft.tags||'')}"></label>
+ <label>Location<input name=place maxlength=80 placeholder="Home, college, gym…" value="${esc(draft.place||'')}"></label></details>
+ <label>Steps · one per line<textarea name=steps maxlength=4000 placeholder="Add a checklist">${esc(draft.subtasks.map(s=>s.text).join('\n'))}</textarea></label>
+ <label>Notes<textarea name=note maxlength=10000>${esc(draft.note)}</textarea></label>
+ <label class=consent><input type=checkbox name=pinned ${draft.pinned?'checked':''}>Pin to top</label>
+ ${t?'':'<label class=consent><input type=checkbox name=another>Create another after saving</label>'}`,t?'Save changes':'Create task',f=>{
+ if(f.time&&!f.due)throw Error('Choose a date for this time.')
+ if(!f.title.trim())throw Error('Enter a task name.')
+ if(f.repeat==='never')f.until=''
+ if(f.until&&f.until<(f.due||day()))throw Error('Choose an end date on or after the first task.')
  const old=[...draft.subtasks]
  const subtasks=f.steps.split('\n').map(s=>s.trim()).filter(Boolean).map(text=>{const i=old.findIndex(s=>s.text===text);return i<0?{text,done:false}:old.splice(i,1)[0]})
- delete f.steps
- Object.assign(draft,f,{title:f.title.trim(),subtasks,recurring:f.repeat!=='never',sample:false,modified:true})
+ const more=!!f.another
+ delete f.steps;delete f.another
+ Object.assign(draft,f,advanced(f),{title:f.title.trim(),subtasks,pinned:!!f.pinned,recurring:f.repeat!=='never',sample:false,modified:true})
  if(!t){draft.createdAt=now();tasks.unshift(draft)}
- dateFilter='';filter='All';search='';if(category!==draft.category)category=''
+ dateFilter='';filter=draft.completed?'Done':'All';search='';if(category!==draft.category)category=''
  save();draw();toast(t?'Changes saved':'Task created')
+ if(more){editor();return false}
  })
 }
+function customize(){
+ if(timer.end||timer.left<timer.minutes*60){toast('Reset the current session to switch');return}
+ sheet('Custom timer',`<label>Minutes · 1 to 180<input autofocus required type=number name=minutes min=1 max=180 step=1 value="${timer.custom?timer.minutes:40}"></label>
+ <label>Session type<select name=kind><option value=focus>Focus · count my minutes</option><option value=break ${timer.custom&&!timer.focus?'selected':''}>Break · no credit</option></select></label>`,'Set timer',f=>{
+ const n=Number(f.minutes)
+ if(!Number.isInteger(n)||n<1||n>180)throw Error('Choose 1 to 180 minutes.')
+ timer={...fresh(n),custom:true,focus:f.kind==='focus',task:timer.task}
+ storeTimer();draw()
+ })
+}
+function resetTimer(){
+ timer={...fresh(timer.minutes),custom:!!timer.custom,focus:timer.focus,task:timer.task}
+ storeTimer()
+}
+const isFocus=()=>timer.custom?timer.focus:timer.minutes===25
+
 function toggle(t){
  change(t.completed?'Task reopened':'Task completed',()=>{
  t.sample=false;t.completed=!t.completed;t.completedAt=t.completed?now():null
  if(t.completed){
+ if(timer.task===t.id){timer.task='';storeTimer()}
  feedback()
  if(t.recurring&&!tasks.some(x=>x.parent===t.id)){
- const due=day(t.repeat==='weekly'?7:1,new Date((t.due>day()?t.due:day())+'T12:00'))
+ const due=nextDate(t)
+ if(!t.until||due<=t.until)
  tasks.unshift({...structuredClone(t),id:uid(),modified:false,minutes:0,parent:t.id,due,completed:false,createdAt:now(),completedAt:null,subtasks:t.subtasks.map(s=>({...s,done:false}))})
  }
  }else tasks=tasks.filter(x=>x.parent!==t.id||x.completed||x.subtasks.some(s=>s.done)||x.modified)
  },()=>updateList(t.recurring?null:t.id))
  if(t.completed&&completedToday()===(me.dailyGoal||5))celebrate()
- if(t.completed)$(`[data-index="${tasks.indexOf(t)}"] .check`)?.classList.add('pop')
+ 
 }
 let audio
 function feedback(){
@@ -1091,14 +1224,14 @@ let timer=me.timer||fresh()
 function storeTimer(){me.timer=timer;prefs()}
 function focusPage(){
  view.innerHTML=header('Focus')+`<section class="box center" style="margin-top:28px">
- ${pills(['25 min','5 min','15 min'],timer.minutes+' min','duration')}
- <p class=muted>${timer.minutes===25?'Focus session':timer.minutes===5?'Short break':'Long break'}</p>
+ ${pills(['25 min','5 min','15 min','Custom'],timer.custom?'Custom':timer.minutes+' min','duration')}
+ <p class=muted>${timer.custom?timer.minutes+' min · ':''}${isFocus()?'Focus session':timer.custom?'Break':timer.minutes===5?'Short break':'Long break'}</p>
  <div class="clock ${timer.end?'running':''}" style="--seconds:${timer.minutes*60-timer.left}s">
  <svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="113" fill="none" stroke="var(--line)" stroke-width="7"/>
  <circle id=lap cx="120" cy="120" r="113" pathLength="100" stroke-dasharray="100" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="7" transform="rotate(-90 120 120)"/>
  ${Array.from({length:60},(_,i)=>`<path d="M120 21v${i%5?5:11}" transform="rotate(${i*6} 120 120)" stroke="currentColor" stroke-width="${i%5?1:2}" opacity="${i%5?.24:.75}"/>`).join('')}</svg>
  <i class=hand></i><b id=digits></b><span>${timer.end?'Running':timer.left===timer.minutes*60?'Ready':'Paused'}</span></div>
- <select style="max-width:330px" aria-label="Task for session" id=target class=private ${timer.end||timer.left<timer.minutes*60?'disabled':''}><option value="">No linked task</option>${tasks.filter(t=>!t.completed||t.id===timer.task).map(t=>`<option value="${esc(t.id)}" ${t.id===timer.task?'selected':''}>${esc(t.title)}</option>`).join('')}</select>
+ <select style="max-width:330px" aria-label="Task for session" id=target class=private ${timer.end||timer.left<timer.minutes*60?'disabled':''}><option value="">No linked task</option>${mine().map(t=>`<option value="${esc(t.id)}" ${t.id===timer.task?'selected':''}>${esc(t.title)}</option>`).join('')}</select>
  <div class=row><button class=primary data-act=start>${timer.end?'Pause':timer.left===timer.minutes*60?'Start session':'Resume'}</button><button class=out data-act=restart>Reset</button></div>
  <small>${me.focusMinutes||0} focus minutes logged · Breaks excluded</small></section>`
  tick()
@@ -1108,9 +1241,9 @@ function tick(){
  if(timer.end){
  timer.left=Math.max(0,Math.ceil((timer.end-now())/1000))
  if(!timer.left){
- const focus=timer.minutes===25
- if(focus){me.focusMinutes=(me.focusMinutes||0)+25;const t=tasks.find(t=>t.id===timer.task);if(t){t.sample=false;t.minutes=(t.minutes||0)+25;save()}}
- timer=fresh(timer.minutes);storeTimer();feedback();toast(focus?'Focus session complete':'Break complete')
+ const focus=isFocus()
+ if(focus){me.focusMinutes=(me.focusMinutes||0)+timer.minutes;const t=tasks.find(t=>t.id===timer.task);if(t){t.sample=false;t.minutes=(t.minutes||0)+timer.minutes;save()}}
+ resetTimer();feedback();toast(focus?'Focus session complete':'Break complete')
  if(!authScreen&&(page==='focus'||page==='chart'))draw()
  }
  }
@@ -1121,7 +1254,7 @@ function tick(){
  if(timer.end&&!me.reduce&&!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)$('#digits').animate?.([{transform:'translateY(2px)',opacity:.78},{transform:'none',opacity:1}],220)
  }}
  if($('#navfocus'))$('#navfocus').textContent=timer.end?s:'Focus'
- if($('#remaining'))$('#remaining').textContent=timer.end?s+' remaining':timer.minutes+' min · '+(timer.minutes===25?'Deep work':'Break')
+ if($('#remaining'))$('#remaining').textContent=timer.end?s+' remaining':timer.minutes+' min · '+(isFocus()?'Deep work':'Break')
  document.title=timer.end?s+' · Work It':'Work It'
 }
 let today=day()
@@ -1179,7 +1312,7 @@ function activityLine(dates,days,previous){
 }
 function dailyDetails(d){
  const list=tasks.filter(t=>t.completed&&t.completedAt&&day(0,new Date(t.completedAt))===d)
- sheet(shortDate(d),`<p>${list.length} completed</p>${list.map(t=>`<div class="row private logTask">${icon('check',17)}<div class=grow>${esc(t.title)}<small>${esc(t.category)}</small></div><time>${new Date(t.completedAt).toTimeString().slice(0,5)}</time></div>`).join('')}`)
+ sheet(shortDate(d),`<p>${list.length} completed</p>${categories.map(c=>[c,list.filter(t=>t.category===c).length]).filter(([,n])=>n).map(([c,n])=>`<div class=spread>${c}<b>${n}</b></div>`).join('')}<button type=button class=out data-act=closedTasks>Open Done</button>`)
 }
 function insights(){
  const {days,streak}=history(),done=tasks.filter(t=>t.completed)
@@ -1189,9 +1322,9 @@ function insights(){
  const goal=me.dailyGoal||5,hit=values.filter(v=>v>=goal).length
  const todayCount=days[day()]||0,yesterday=days[day(-1)]||0
  const shades=['#78b7ff','#b7a1ff','#f5bb78','#65d6b0','#ff8b9c']
- const counts=categories.map(c=>tasks.filter(t=>t.category===c).length)
+ const counts=categories.map(c=>mine().filter(t=>t.category===c).length)
  let start=0
- const slices=counts.map((n,i)=>{const offset=start;start+=n*100/(tasks.length||1);return shades[i]+' '+offset+'% '+start+'%'}).join(',')
+ const slices=counts.map((n,i)=>{const offset=start;start+=n*100/(mine().length||1);return shades[i]+' '+offset+'% '+start+'%'}).join(',')
  const trail=Array.from({length:28},(_,i)=>day(i-27)),high=Math.max(1,...trail.map(d=>days[d]||0))
  const active=values.filter(Boolean).length,open=mine().length
  const formatDelta=n=>n===0?'Same':n>0?'+'+n:String(n)
@@ -1212,8 +1345,8 @@ function insights(){
  <div class=statColumn>
  <section class="box metrics"><div class=spread><h3>Highlights</h3><small>Last ${range} days</small></div>
  <div class=quad>${[['Active days',active+' / '+range],['Daily average',(total/range).toFixed(1)],['Best day',peak?shortDate(dates[values.lastIndexOf(peak)])+' · '+peak:'—'],['Days at current goal',hit]].map(([label,v])=>`<div><small>${label}</small><b>${v}</b></div>`).join('')}</div></section>
- <section class="box mix"><div class=spread><h3>Categories</h3><small>All tasks</small></div>
- <div class=breakdown><div class=donut style="background:${tasks.length?'conic-gradient('+slices+')':'var(--line)'}"><b>${tasks.length}</b></div>
+ <section class="box mix"><div class=spread><h3>Categories</h3><small>Open tasks</small></div>
+ <div class=breakdown><div class=donut style="background:${open?'conic-gradient('+slices+')':'var(--line)'}"><b>${open}</b></div>
  <div>${categories.map((c,i)=>`<button class=spread data-act="cat:${c}"><span class=row><i class=dot style="background:${shades[i]}"></i>${c}</span>${counts[i]}</button>`).join('')}</div></div></section>
  <section class="box totals"><div class=spread><h3>All time</h3><small>Current list</small></div>
  ${[['tasks','Open tasks',open,'openTasks'],['check','Completed',done.length,'closedTasks'],['focus','Focus time',(me.focusMinutes||0)+' min','page:focus']].map(([k,label,v,a])=>`<button class=spread data-act="${a}"><span class=row>${icon(k,17)}${label}</span>${v}</button>`).join('')}</section>
@@ -1279,7 +1412,7 @@ function celebrate(){
 }
 function profileCopy(){
  const {username,avatar,dailyGoal,focusMinutes,soundEnabled,hapticEnabled,light,reduce,timer}=me
- return {workIt:2,profile:{username,avatar,dailyGoal,focusMinutes,soundEnabled,hapticEnabled,light,reduce,timer,voiceLang:speechLang},tasks}
+ return {workIt:2,profile:{username,avatar,dailyGoal,focusMinutes,soundEnabled,hapticEnabled,light,reduce,timer,voiceLang:read('optional',false)?speechLang:undefined},tasks}
 }
 function encode64(data){
  let s=''
@@ -1356,13 +1489,97 @@ function importProfile(p){
  me.reduce=!!p.reduce;me.light=!!p.light
  me.dailyGoal=Math.min(30,Math.max(1,Math.floor(Number(p.dailyGoal)||5)))
  me.focusMinutes=Math.max(0,Number(p.focusMinutes)||0)
- if(['hi-IN','en-IN','auto'].includes(p.voiceLang)){speechLang=p.voiceLang;put('voiceLang',speechLang)}
- if(p.timer&&[5,15,25].includes(p.timer.minutes)){
-  timer={minutes:p.timer.minutes,left:Math.max(0,Math.min(p.timer.minutes*60,p.timer.end?Math.ceil((p.timer.end-now())/1000):Number(p.timer.left)||0)),task:String(p.timer.task||''),end:0}
+ if(['hi-IN','en-IN','auto'].includes(p.voiceLang)){speechLang=p.voiceLang;if(read('optional',false))put('voiceLang',speechLang)}
+ if(p.timer&&Number.isInteger(p.timer.minutes)&&p.timer.minutes>=1&&p.timer.minutes<=180){
+  timer={custom:!!p.timer.custom,focus:!!p.timer.focus,minutes:p.timer.minutes,left:Math.max(0,Math.min(p.timer.minutes*60,p.timer.end?Math.ceil((p.timer.end-now())/1000):Number(p.timer.left)||0)),task:String(p.timer.task||''),end:0}
   me.timer=timer
  }
  prefs()
 }
+const contact='workfury.net@gmail.com'
+const documents={
+ privacy:['Privacy policy',[
+ ['What we save','Tasks, notes, completion dates, focus sessions and settings stay in this app on this device. A local profile adds a name, sign-in ID, salted password hash and any photo or recovery details you choose. Local data is not encrypted by the sign-in screen. Use guest mode without a profile.'],
+ ['Shared devices','The first profile can manage other local profiles and see names, IDs, task counts and session status. Anyone with device storage access may be able to read your planner.'],
+ ['Network and voice','GitHub Pages serves the web app and Android update checks. It can receive network details such as IP address, request path and browser information. Work It does not send your planner to an account server. Device or browser dictation may send audio to the recognition provider. Desktop AI can download models from Hugging Face. Review suggestions before saving.'],
+ ['Backups and retention','Data stays until you delete it or clear app storage. JSON exports are readable. Encrypted backups use your passphrase and may be stored with a provider you choose. Linked Android backups keep a local key for automatic saves. Delete exported copies separately.'],
+ ['Your choices','Edit your data in the app. Use Profile → Delete my data to remove this workspace. Contact us for privacy requests. Support email is handled through Gmail. Send only details needed to respond. Never send passwords, signing files or private task lists.'],
+ ['Young users','Saved profiles are for adults. A parent or guardian may operate a guest workspace with a child. Do not enter identifying details about children. The confirmation is local and does not verify identity.']
+ ]],
+ terms:['Terms of service',[
+ ['Using Work It','Work It by Fury is a free personal planner. You keep ownership of your entries. Only add content you have permission to use. Do not upload another person’s private information without permission.'],
+ ['Availability','You control your backups. Clearing storage, switching devices or uninstalling can remove data. Voice recognition and scheduling can make mistakes. Review dates and times. Do not rely on the planner for critical alerts.'],
+ ['Consent','Only adults may create a profile. Parents and guardians must supervise guest use by children. You can stop using the app and delete your data at any time. These terms do not limit rights you have under applicable law.']
+ ]],
+ refund:['Refund policy',[
+ ['No charges','Work It has no purchase price, paid plans, automatic renewals or in-app payments. No billing details are requested. There is no subscription to cancel or Work It payment to refund.'],
+ ['Unexpected charges','If you see a charge, contact your payment provider and our support address. Never send card numbers or codes. Separate data or cloud storage fees are governed by your provider.']
+ ]],
+ cookies:['Cookie policy',[
+ ['Essential storage','Work It sets no advertising or analytics cookies. Local storage keeps your planner, sign-in, security settings and storage choice. The web app caches its files for offline use. Your browser and hosting provider may handle technical information independently.'],
+ ['Optional preferences','Allow preferences to remember the speech language between visits on this device. Essentials only removes that saved preference. Both options let you use the planner. You can change your choice in Profile.']
+ ]],
+ about:['Business & support',[
+ ['Work It by Fury','Free task planner maintained by Fury. For support, accessibility, privacy or billing concerns, email '+contact+'.'],
+ ['Communications','Work It sends no marketing email or newsletters. If you received an unwanted message, use the unsubscribe contact below.'],
+ ['Artwork','The interface uses drawn icons and generated geometric avatars. No stock photography is bundled. Choose only photos you have the right to use.']
+ ]]
+}
+function policyLinks(){
+ return '<div class="policyLinks">'+Object.entries(documents).map(([id,[name]])=>`<button type=button data-act="policy:${id}">${name}</button>`).join('')+'</div>'
+}
+function policy(id){
+ const [name,parts]=documents[id]
+ sheet(name,`<div class=legal><small>Work It by Fury · 29 December 2026</small>${parts.map(([title,copy])=>`<h3>${title}</h3><p>${copy}</p>`).join('')}
+ <p>Email <a href="mailto:${contact}">${contact}</a></p><a href="mailto:${contact}?subject=Unsubscribe">Unsubscribe request</a></div>`)
+}
+function storageNotice(){
+ return `<section class=storageNote aria-label="Cookie and storage choices"><h3>Cookies & storage</h3><p>We store your planner on this device. May we also remember your voice language? No ads or analytics.</p><button class=mini type=button data-act="policy:cookies">Cookie policy</button><div><button type=button data-act="storage:no">Essentials only</button><button type=button data-act="storage:yes">Allow preferences</button></div></section>`
+}
+function showBanner(){
+ if(read('optional',null)!==null||!document.body.insertAdjacentHTML)return
+ const target=$('.authbox')||view
+ target.insertAdjacentHTML('afterbegin',storageNotice())
+}
+function selectStorage(enabled){
+ put('optional',enabled)
+ if(!enabled)localStorage.removeItem('workit_v4_voiceLang')
+ else put('voiceLang',speechLang)
+ document.querySelectorAll('.storageNote').forEach(e=>e.remove())
+ if(modal.open)modal.close()
+ if(!authScreen&&page==='user')draw()
+ toast(enabled?'Preferences enabled':'Essentials only')
+}
+function askRemoval(){
+ const others=users.filter(x=>x.id!==me.id)
+ const successor=me.owner&&others.length
+ sheet('Delete my data?',`<p>Delete ${esc(me.username)}’s tasks, profile, photo, timer, preferences, recovery details and local backup key from this device. This cannot be undone. Other workspaces and exported files stay intact.</p>
+ ${successor?'<label>Transfer local management to<select required name=owner><option value="">Choose a profile</option>'+others.filter(u=>!u.suspended).map(u=>'<option value="'+esc(u.id)+'">'+esc(u.username)+'</option>').join('')+'</select></label>':''}
+ <label class=consent><input type=checkbox required>I understand this deletion is permanent.</label>`,'Delete my data',f=>{
+ if(successor){const next=others.find(u=>u.id===f.owner&&!u.suspended);if(!next)throw Error('Activate a successor first.');next.owner=true}
+ clearTimeout(vaultTimeout)
+ window.WorkItPhone?.unlinkBackup?.(me.id)
+ put('tasks',read('tasks',[]).filter(t=>t.userId!==me.id))
+ for(const k of ['goal_','vault_','backupDate_'])localStorage.removeItem('workit_v4_'+k+me.id)
+ if(me===guest)localStorage.removeItem('workit_v4_guest')
+ else put('users',others)
+ put('presence',read('presence',[]).filter(x=>x.id!==me.id))
+ for(const k of ['session','guestActive','logs','voiceLang','optional','guardian'])localStorage.removeItem('workit_v4_'+k)
+ location.reload()
+ })
+}
+function acceptAccess(){
+ const role=$('#ageChoice')
+ if(!role)return false
+ if(!role.reportValidity()||!$('#acceptTerms').reportValidity())return false
+ put('guardian',role.value==='guardian')
+ return true
+}
+function consentFields(create){
+ return `<label>Who is using Work It?<select required id=ageChoice><option value="">Select one</option><option value=adult>I am 18 or older</option>${create?'':'<option value=guardian>I am a parent or guardian supervising a child in guest mode</option>'}</select></label>
+ <label class=consent><input type=checkbox required id=acceptTerms>I accept the terms and have read the privacy policy. For supervised guest use, I consent as the parent or guardian.</label>`
+}
+
 function gate(mode){
  window.scrollTo(0,0)
  notice.hidden=true
@@ -1375,28 +1592,31 @@ function gate(mode){
  <form class="box" id=access>
  ${reset?'<h2>Reset password</h2>':pills(['Sign in','Create account'],create?'Create account':'Sign in','auth')}
  ${create?'<label>Display name<input required maxlength=42 name=username autocomplete=nickname></label><details><summary>Profile picture</summary>'+photoPicker(true)+'</details>':''}
- <label>Email<input name=email required type=email autocomplete=username></label>
+ <label>Local sign-in ID<input name=email required type=text maxlength=120 autocomplete=username placeholder="Nickname or existing email"></label>
  ${reset?'<label>Saved recovery code<input name=code required></label>':''}
  ${create||reset?passwordField('pw','New password')+`<div><div class=meter><i id=strength></i></div><small id=strengthText>10+ characters, mixed case, number and symbol</small><button type=button class=mini data-act=generate>Generate strong password</button></div>`:passwordField('current','Password')}
  ${create&&!users.length?'<small>The first account manages profiles on this device.</small>':''}
  ${passedCheck?'':'<label>Quick check<span class="challenge"><b id=sum></b><input id=answer inputmode=numeric maxlength=2 autocomplete=off placeholder="Answer" aria-label="Answer to quick check"><button class=mini type=button data-act=refreshCheck>New sum</button></span></label>'}
- <p class=danger id=error hidden></p><button class=primary>${create?'Create account':reset?'Save password':'Sign in'}</button>
+ ${consentFields(create)}
+ <p class=danger role=alert id=error hidden></p><button class=primary>${create?'Create account':reset?'Save password':'Sign in'}</button>
  ${create?'':`<button type=button class=mini data-act="${reset?'login':'recover'}">${reset?'Back to sign in':'Forgot password?'}</button>`}
  </form><button class=mini style="margin:17px auto" data-act=guest>Continue as guest</button>
- <div class="hint muted">Local sign-in · Encrypted backups in Profile</div><div class=credit>Design by Fury</div></div>`
+ <div class="hint muted">Local sign-in · Encrypted backups in Profile</div>${policyLinks()}<div class=credit>Design by Fury</div></div>`
  if(!passedCheck)refreshCheck()
+ showBanner()
  if(prev&&$('#access .slider')){const s=$('#access .slider');s.style.transform=prev;s.style.width='48%';s.getBoundingClientRect()}
  slide()
  $('#access').onsubmit=async e=>{
  e.preventDefault()
- if(!verifyCheck())return
+ if(!acceptAccess()||!verifyCheck())return
+ if($('#ageChoice')?.value==='guardian'){$('#access #error').hidden=false;$('#access #error').textContent='Continue as guest for supervised use.';return}
  const b=$('#access .primary');loading(b,true)
  try{
  const f=Object.fromEntries(new FormData(e.target))
  if((create||reset)&&!strength())throw Error('Use 10+ characters with upper and lower case, a number and a symbol.')
  if(reset){
  const u=users.find(x=>x.email===f.email.trim().toLowerCase())
- if(!u?.recovery||await hash(f.code.trim(),u.recovery.salt,true)!==u.recovery.hash)throw Error('Check your email and saved recovery code.')
+ if(!u?.recovery||await hash(f.code.trim(),u.recovery.salt,true)!==u.recovery.hash)throw Error('Check your sign-in ID and recovery code.')
  await setPassword(u,f.pw);delete u.recovery;u.resetSessionAt=now();put('users',users);logEvent('Password reset','security')
  gate('login');toast('Password updated. Create a new recovery code after signing in.');return
  }
@@ -1420,11 +1640,11 @@ function admin(tab='Overview'){
  const online=read('presence',[]).filter(p=>p.status==='online'&&now()-p.lastSeen<65000)
  const all=read('tasks',[]),done=all.filter(t=>t.completed).length
  const overview=`<div class="spread wrap">${[[users.length,'Users'],[online.length,'Online'],[all.length,'Tasks'],[Math.round(done*100/(all.length||1))+'%','Done']].map(([n,x])=>`<div><h2>${n}</h2><small>${x}</small></div>`).join('')}</div><div class=meter><i style="width:${100*done/(all.length||1)}%"></i></div><small>Activity on this device</small>`
- const directory='<input id=lookup placeholder="Search users"><div id=directory>'+users.map((u,i)=>{
+ const directory='<input id=lookup aria-label="Search profiles" placeholder="Search users"><div id=directory>'+users.map((u,i)=>{
  const list=all.filter(t=>t.userId===u.id)
  return `<div><div class=spread><span class=cut>${esc(u.username)}<br><small>${esc(u.email)}</small></span><small>${online.some(p=>p.id===u.id)?'Online':'Offline'}</small></div><small>${list.filter(t=>t.completed).length}/${list.length} tasks</small>${u===me?' · Owner':`<div class=row><button type=button class=out data-act="suspend:${i}">${u.suspended?'Activate':'Suspend'}</button><button type=button class=out data-act="signoutUser:${i}">Reset session</button></div>`}</div>`
  }).join('')+'</div>'
- const logs='<select id=logFilter><option>All</option><option>Auth</option><option>Security</option></select><div id=directory>'+read('logs',[]).slice(0,80).map(l=>`<div data-kind="${esc(l.category||'auth')}">${esc(l.detail)}<br><small>${new Date(l.ts||l.timestamp||now()).toLocaleString()}</small></div>`).join('')+'</div>'
+ const logs='<select id=logFilter aria-label="Filter events"><option>All</option><option>Auth</option><option>Security</option></select><div id=directory>'+read('logs',[]).slice(0,80).map(l=>`<div data-kind="${esc(l.category||'auth')}">${esc(l.detail)}<br><small>${new Date(l.ts||l.timestamp||now()).toLocaleString()}</small></div>`).join('')+'</div>'
  sheet('Work It Admin',pills(['Overview','Users','Logs'],tab,'admin')+({Overview:overview,Users:directory,Logs:logs})[tab])
  slide()
 }
@@ -1461,7 +1681,10 @@ function profile(){
  ${window.WorkItPhone&&read('vault_'+me.id,null)?'<small id=stamp>Last saved '+new Date(read('backupDate_'+me.id,Date.now())).toLocaleString()+'</small><button class=out data-act=unlink>Stop automatic backups</button>':'<button class=out data-act=vault>Create encrypted backup</button>'}</div>
  <div class="box stack"><h3>Task backups</h3><p class=muted>Save a JSON copy before switching browsers or devices. Imports add new tasks and skip matching IDs.</p>
  <div class="row wrap"><button class=out data-act=export>Export tasks</button><button class=out data-act=import>Import tasks</button><input hidden id=file type=file accept=".json"></div></div>
- ${installCard()}<small>Work It 2.5.0</small>
+ <section class="box stack controls"><h3>Privacy & support</h3>
+ ${policyLinks()}<button class=out data-act=choices>Storage choices · ${read('optional',false)?'Preferences allowed':'Essentials only'}</button>
+ <button class="out danger" data-act=erase>Delete my data</button></section>
+ ${installCard()}<small>Work It 2.6.0</small>
  <small>Slide across the dock to switch tabs. Tap the microphone to open Fury AI.</small>`
 }
 function backup(){
@@ -1490,7 +1713,7 @@ function applyImport(data,encrypted){
  if(!t||typeof t.id!=='string'||!t.id||typeof t.title!=='string'||!t.title.trim()||!categories.includes(t.category)||!priorities.includes(t.priority)||typeof t.note!=='string'||typeof t.completed!=='boolean'||!Number.isFinite(t.createdAt)||typeof t.due!=='string'||(t.due&&(!/^\d{4}-\d\d-\d\d$/.test(t.due)||day(0,new Date(t.due+'T12:00'))!==t.due))||!Array.isArray(t.subtasks)||t.subtasks.some(s=>typeof s.text!=='string'||typeof s.done!=='boolean'))throw Error()
  if(ids.has(t.id))continue
  ids.add(t.id)
- add.push({...make(t.title,t.category,t.priority,t.due),modified:!!t.modified,pinned:!!t.pinned,time:typeof t.time==="string"?t.time:"",estimate:Number(t.estimate)||"",id:t.id,note:t.note,createdAt:t.createdAt,completed:t.completed,completedAt:Number(t.completedAt)||null,subtasks:t.subtasks,recurring:!!t.recurring,repeat:t.repeat==='weekly'?'weekly':'daily',parent:String(t.parent||''),minutes:Number(t.minutes)||0})
+ add.push({...make(t.title,t.category,t.priority,t.due),modified:!!t.modified,pinned:!!t.pinned,time:typeof t.time==="string"?t.time:"",estimate:Number(t.estimate)||"",id:t.id,note:t.note,createdAt:t.createdAt,completed:t.completed,completedAt:Number(t.completedAt)||null,subtasks:t.subtasks,recurring:!!t.recurring,repeat:repeats.includes(t.repeat)?t.repeat:'daily',...advanced(t),parent:String(t.parent||''),minutes:Number(t.minutes)||0})
  }
  if(encrypted&&data.profile){
   importProfile(data.profile);tasks.push(...add);save();draw();toast('Profile restored · '+add.length+' tasks added');return
@@ -1508,7 +1731,7 @@ async function setPassword(u,p){
  Object.assign(u,{salt,passwordHash,modern:true})
 }
 function logEvent(detail,category='auth'){
- put('logs',[{detail,category,ts:now(),email:me.email||'Guest'},...read('logs',[])].slice(0,120))
+ if(category==='security')put('logs',[{detail:detail.split(' · ')[0],category,ts:now(),minimal:true},...read('logs',[])].slice(0,20))
 }
 function auth(mode){
  if(mode!=='password'){gate(mode);return}
@@ -1522,7 +1745,7 @@ async function authenticate(mode,f){
  const email=f.email?.trim().toLowerCase()
  let u=update?me:users.find(x=>x.email===email)
  if(create){
- if(u||!f.username.trim())throw Error('Choose an unused email and enter a name.')
+ if(!email||u||!f.username.trim())throw Error('Choose an unused sign-in ID and enter a name.')
  u={id:uid(),email,avatar:chosenAvatar,username:f.username.trim(),createdAt:now(),dailyGoal:5,owner:!users.length}
  await setPassword(u,f.pw);users.push(u)
  }else{
@@ -1536,9 +1759,9 @@ async function authenticate(mode,f){
  put('lockout',{})
  if(update||!u.modern)await setPassword(u,f.pw||f.current)
  }
- u.lastLoginAt=now();put('users',users)
+ put('users',users)
  if(update){logEvent('Password changed','security');toast('Password changed');return}
- put('logs',[{detail:(create?'Created account · ':'Signed in · ')+u.username,ts:now()},...read('logs',[])].slice(0,120));put('session',{role:'user',id:u.id,loginAt:now()});location.reload()
+ put('session',{role:'user',id:u.id,loginAt:now()});location.reload()
 }
 // Keep the thumb under the finger. Only commit a tab change on release.
 let drag=null,blockClick=null
@@ -1575,6 +1798,8 @@ document.addEventListener('pointerdown',e=>{
  const rail=e.target.closest('nav,.pills')
  const origin=e.target.closest('button')
  if(!rail||!origin||e.button!==0||!e.isPrimary||drag)return
+ rail.classList.add('touchRail')
+ if(e.pointerType==='touch')document.activeElement?.blur?.()
  if(e.pointerType==='touch')document.getSelection?.()?.removeAllRanges()
  blockClick=null
  drag={rail,id:e.pointerId,start:e.clientX,buttons:[...rail.querySelectorAll('button')],target:origin,thumb:rail.querySelector('.slider')}
@@ -1586,6 +1811,8 @@ for(const name of ['selectstart','contextmenu','dragstart'])document.addEventLis
 document.addEventListener('pointermove',movePill)
 for(const type of ['pointerup','pointercancel','lostpointercapture'])document.addEventListener(type,endPill)
 document.addEventListener('keydown',e=>{
+ if(e.target.matches?.('input,textarea,select,[contenteditable]'))return
+ document.querySelectorAll('.touchRail').forEach(r=>r.classList.remove('touchRail'))
  if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return
  const rail=e.target.closest('nav,.pills')
  if(!rail)return
@@ -1720,7 +1947,7 @@ function routine(text,base=day(),fallback='Personal'){
  return rows
 }
 
-let speaking=null, draftSpeech='', speechLang=read('voiceLang','hi-IN')
+let speaking=null, draftSpeech='', speechLang=read('optional',false)?read('voiceLang','hi-IN'):'hi-IN'
 const desktop=window.furyDesktop
 function reportVoice(message){
  const el=$('#speechStatus')
@@ -1965,7 +2192,7 @@ function plan(){
  })
 }
 modal.onclose=()=>{if(!modal.open)abortSpeech()}
-function go(p,c=''){page=p;dateFilter='';category=c;search='';searchOpen=false;filter='All';draw(true)}
+function go(p,c=''){weekOffset=0;page=p;dateFilter='';category=c;search='';searchOpen=false;filter='All';draw(true)}
 function choose(title,items,act){sheet(title,items.map(x=>`<button type=button class=out data-act="${act}:${x}">${x}</button>`).join(''))}
 document.addEventListener('pointerdown',()=>{if(me.soundEnabled!==false&&window.AudioContext){audio=audio||new AudioContext();audio.resume()}})
 document.addEventListener('click',e=>{
@@ -1974,7 +2201,11 @@ document.addEventListener('click',e=>{
  const [a,v]=b.dataset.act.split(':'),t=tasks[v]
  if(blockClick&&e.detail&&performance.now()<blockClick.until&&blockClick.rail.contains(b))return
  if(a==='refreshCheck'){refreshCheck();return}
- if(a==='guest'&&!verifyCheck())return
+ if(a==='guest'&&(!acceptAccess()||!verifyCheck()))return
+ if(['quickDate','quickMin','template'].includes(a)){quickSet(a,v);return}
+ if(a==='policy'){policy(v);return}
+ if(a==='storage'){selectStorage(v==='yes');return}
+ if(a==='record'&&read('guardian',false)){reportVoice('Please type your routine in supervised mode.');return}
  if(a!=='toggle')pulse()
  if(a==='record'){speechLang=$('#voiceLang').value;record();return}
  if(a==='fury'||a==='goalPlan'){
@@ -1990,6 +2221,8 @@ document.addEventListener('click',e=>{
  if(a==='generate'){const box=$('[name=pw]');box.value='Aa4!'+uid().slice(0,16);box.type='text';strength();box.select();return}
  if(modal.open)modal.close()
  switch(a){
+ case 'erase':askRemoval();break
+ case 'choices':sheet('Storage choices',storageNotice());break
  case 'page':if(page!==v||category||dateFilter)go(v);else window.scrollTo(0,0);break
  case 'cat':go('tasks',v==='All'?'':v);break
  case 'categories':choose('Category',['All',...categories],'cat');break
@@ -2007,21 +2240,22 @@ document.addEventListener('click',e=>{
  case 'menu':sheet('Task actions',`<h3 class="cut private">${esc(t.title)}</h3><small>${cap(t.priority)} priority · ${Number(t.minutes)||0} focus minutes</small>`+[['edit','Edit task'],['pin',t.pinned?'Unpin task':'Pin to top'],['tomorrow','Move to tomorrow'],['link','Focus on task'],['copy','Duplicate'],['delete','Delete']].filter(([x])=>x!=='link'||!t.completed).map(([x,y])=>`<button type=button class="out ${x==='delete'?'danger':''}" data-act="${x}:${v}">${y}</button>`).join(''));break
  case 'pin':change(t.pinned?'Unpinned':'Pinned',()=>{t.pinned=!t.pinned;t.sample=false});break
  case 'tomorrow':change('Moved to tomorrow',()=>{t.due=day(1);t.sample=false;t.modified=true});break
+ case 'shift':weekOffset=v==='reset'?0:weekOffset+(v==='prev'?-1:1);dateFilter='';draw();break
  case 'date':dateFilter=dateFilter===v?'':v;filter='All';draw();break
  case 'copy':change('Task duplicated',()=>{tasks.unshift({...structuredClone(t),id:uid(),createdAt:now(),title:t.title+' (copy)',completed:false,completedAt:null,minutes:0,parent:null,sample:false,subtasks:t.subtasks.map(s=>({...s,done:false}))});filter='All'});break
  case 'delete':change('Task deleted',()=>tasks.splice(+v,1));break
  case 'undo':notice.hidden=true;undo?.();undo=null;break
  case 'link':if(timer.end||timer.left<timer.minutes*60){toast('Finish or reset the current session first');break}timer=fresh();timer.task=t.id;storeTimer();go('focus');break
- case 'duration':if(timer.end||timer.left<timer.minutes*60){toast('Reset the current session to switch');break}timer={...fresh(parseInt(v)),task:timer.task};storeTimer();draw();break
+ case 'duration':if(v==='Custom'){customize();break}if(timer.end||timer.left<timer.minutes*60){toast('Reset the current session to switch');break}timer={...fresh(parseInt(v)),task:timer.task};storeTimer();draw();break
  case 'start':tick();timer.end=timer.end?0:now()+timer.left*1000;storeTimer();draw();break
- case 'restart':timer={...fresh(timer.minutes),task:timer.task};storeTimer();draw();break
+ case 'restart':resetTimer();draw();break
  case 'login':case 'signup':case 'password':auth(a);break
  case 'logout':put('guestActive',false);put('presence',read('presence',[]).filter(p=>p.id!==me.id));logEvent('Signed out · '+me.username);localStorage.removeItem('workit_v4_session');location.reload();break
  case 'admin':admin(v);break
  case 'chart':chartTab=v;draw();break
  case 'installWeb':installWeb();break
  case 'details':dailyDetails(v);break
- case 'openTasks':case 'closedTasks':go('tasks');filter=a==='openTasks'?'Active':'Done';draw();break
+ case 'openTasks':case 'closedTasks':go('tasks');filter=a==='openTasks'?'All':'Done';draw();break
  case 'auth':gate(v==='Sign in'?'login':'signup');break
  case 'recover':gate('recover');break
  case 'recovery':recovery();break
@@ -2047,7 +2281,8 @@ document.oninput=e=>{
 document.addEventListener('input',e=>{if(e.target.id==='goal')setGoal(e.target)})
 document.onchange=async e=>{
  const el=e.target
- if(el.id==='voiceLang'){speechLang=el.value;put('voiceLang',speechLang);return}
+ if(el.name==='repeat'){$('#untilRow').hidden=el.value==='never';return}
+ if(el.id==='voiceLang'){speechLang=el.value;if(read('optional',false))put('voiceLang',speechLang);return}
  if(el.id==='logFilter'){document.querySelectorAll('#directory>div').forEach(x=>x.hidden=el.value!=='All'&&x.dataset.kind!==el.value.toLowerCase())}
  else if(el.dataset.step){
  const [i,j]=el.dataset.step.split(':');tasks[i].sample=false;tasks[i].subtasks[j].done=el.checked;save();cards()
@@ -2064,7 +2299,7 @@ document.onchange=async e=>{
 document.onkeydown=e=>{
  if(authScreen||modal.open||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return
  if(e.key==='Escape'&&(searchOpen||search)){searchOpen=false;search='';draw();return}
- if(e.target.matches('input,textarea,select'))return
+ if(e.target.matches('input,textarea,select,[contenteditable]'))return
  if(e.key==='/'){e.preventDefault();if(page!=='tasks')go('tasks');searchOpen=true;draw();$('#query').focus()}
  if(e.key==='n'){e.preventDefault();if(page!=='tasks')go('tasks');editor()}
  if(e.key==='f')go('focus')
@@ -2080,7 +2315,7 @@ window.addEventListener('storage',e=>{
  }
 })
 if(me===guest&&!read('guestActive',false)&&(!tasks.some(t=>!t.sample)||users.length))gate('login')
-else{draw();tick()}
+else{draw();tick();showBanner()}
 presence();setInterval(presence,30000)
 window.addEventListener('pageshow',()=>{slide();tick()})
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();slide()}})
