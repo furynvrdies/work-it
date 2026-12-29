@@ -1,4 +1,4 @@
-WORK IT 2.5
+WORK IT 2.6
 Offline task planner for desktop and mobile browsers
 
 QUICK START
@@ -9,7 +9,7 @@ WINDOWS x64
 Install Node.js LTS with npm. Extract to a writable folder on your PC.
 Double-click BUILD_LOCALLY.bat with internet access for the dependencies.
 The portable application will appear in dist as WorkIt.exe. It is unsigned.
-For development, run npm install and then npm start. Use node test.cjs
+For development, run npm ci and then npm start. Use node test.cjs
 for the simulated storage and task logic checks with Node 22 or newer.
 No compiled executable is included.
 
@@ -126,7 +126,7 @@ and python3 release.py in that order. The shell build expects Android
 build tools 35 in android/sdk/android-15, platform 35 in android/sdk/android-35,
 and Eclipse ECJ in android/sdk/ecj.jar. Keep the original signing files
 under android/signing on a private build machine. Never commit them.
-Publish the generated Pages files including version.json and its matching
+Publish the generated Pages files including fury-version.json and its matching
 signed APK together to gh-pages. A source push alone is not a release.
 Android checks on resume and every 15 minutes in the foreground. Later
 snoozes the release for a day. Android requires installer confirmation.
@@ -152,3 +152,18 @@ The due-today line separately counts finished items due on this date.
 Stats uses local completion dates. The dashed line shows the preceding
 period of the same length. Tap a point or a calendar day to see tasks.
 The current goal is used when comparing historical completion counts.
+
+VERSION 2.6
+Work It by Fury uses com.furynvrdies.workit. It installs separately from
+Work It 2.5. Keep the old app while migrating. Export an encrypted backup
+from Profile, create or select a destination workspace in the new app,
+and use Profile > Import tasks. Enter the backup passphrase. Local login
+credentials and administrative privileges are excluded. Check your data
+before removing any older installation. The legacy version.json stays
+on its original release channel.
+
+Completed items only appear in Done. Stats uses aggregate counts.
+Choose Custom under Focus for a 1–180 minute focus session or break.
+Use the week arrows to browse dates and press the range to return.
+Open Profile for policies, storage choices, contact and local deletion.
+See DEPENDENCIES.md for the SDK review and remaining limitations.

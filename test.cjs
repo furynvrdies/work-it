@@ -10,6 +10,7 @@ eval(code+`
 ;(async()=>{
 const act=a=>handlers.click({target:{closest:()=>({dataset:{act:a}})}})
 const submit=async data=>{await $('dialog form').onsubmit({preventDefault(){},target:data});if(modal.open)throw Error($('#error').textContent)}
+ $('#ageChoice').reportValidity=$('#acceptTerms').reportValidity=()=>true
 $('#answer').value=challengeAnswer;act('guest');assert.equal(tasks.length,0)
 act('new')
 await submit({title:'<Test>',category:'Work',priority:'low',due:day(),repeat:'weekly',steps:'one\\ntwo',note:'memo'})
@@ -52,5 +53,15 @@ assert.equal(safeSegments('at 9 call Raj','at 10 | call Raj'),'at 9 call Raj')
 assert.equal(safeSegments('at 9 call Raj','at 9 | call Raj'),'at 9 | call Raj')
 assert(!conflict(en[0],en[1]));assert(conflict(en[0],{...en[1],time:'10:59'}))
 assert.equal(freeSlot({due:en[0].due},en,540,30).time,'11:30')
+assert.equal(nextDate({due:'2099-01-31',repeat:'monthly'}),'2099-02-28')
+assert.equal(nextDate({due:'2099-02-28',monthDay:31,repeat:'monthly'}),'2099-03-31')
+assert.equal(nextDate({due:'2099-01-02',repeat:'weekdays'}),'2099-01-05')
+act('page:focus');act('duration:Custom');await submit({minutes:'41',kind:'focus'})
+act('start');timer.end=now()-1;tick();assert.equal(me.focusMinutes,66)
+act('duration:Custom');await submit({minutes:'12',kind:'break'})
+act('start');timer.end=now()-1;tick();assert.equal(me.focusMinutes,66)
+act('page:tasks');tasks=[make('Unique done marker')];draw()
+act('toggle:0');assert(!$('#cards').innerHTML.includes('Unique done marker'))
+filter='Done';cards();assert($('#cards').innerHTML.includes('Unique done marker'))
 console.log('All tests passed')
 })().catch(e=>{console.error(e);process.exitCode=1})`)

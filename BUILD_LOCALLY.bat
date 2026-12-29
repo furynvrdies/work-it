@@ -24,9 +24,9 @@ if %errorlevel% neq 0 (
 )
 
 echo [1/2] Installing Electron build tools (first time takes 1-2 minutes)...
-call npm install
+call npm ci
 if %errorlevel% neq 0 (
-    echo [ERROR] npm install failed. Check your internet connection and try again.
+    echo [ERROR] npm ci failed. Check your internet connection and try again.
     pause
     exit /b 1
 )

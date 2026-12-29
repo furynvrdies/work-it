@@ -79,7 +79,12 @@ function createWindow() {
     if (key.key === "F11") { event.preventDefault(); win.setFullScreen(!win.isFullScreen()) }
   })
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
-  win.webContents.on('will-navigate', event => event.preventDefault());
+  win.webContents.on('will-navigate', (event,url) => {
+    event.preventDefault()
+    if (['mailto:workfury.net@gmail.com','mailto:workfury.net@gmail.com?subject=Unsubscribe'].includes(url)) {
+      require('electron').shell.openExternal(url)
+    }
+  });
   session.defaultSession.setPermissionRequestHandler((sender, permission, callback, details) => {
     const audioOnly = details.mediaTypes?.length === 1 && details.mediaTypes[0] === 'audio';
     callback(sender === win.webContents && permission === 'media' && audioOnly);

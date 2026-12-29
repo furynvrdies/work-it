@@ -1,6 +1,6 @@
 {
   "name": "work-it",
-  "version": "2.5.0",
+  "version": "2.6.0",
   "description": "Work It - Offline task planner and focus timer",
   "main": "main.js",
   "scripts": {
@@ -44,6 +44,11 @@
     "electron-builder": "^26.0.0"
   },
   "dependencies": {
-    "@huggingface/transformers": "3.7.2"
+    "@huggingface/transformers": "4.4.0"
+  },
+  "overrides": {
+    "minimatch@>=7": "^11.0.8",
+    "semver@>=7": "^7.8.6",
+    "tar@>=7": "^8.0.2"
   }
 }

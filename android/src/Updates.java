@@ -1,4 +1,4 @@
-package com.workit.tracker.mobile;
+package com.furynvrdies.workit;
 import android.app.*;
 import android.content.*;
 
@@ -35,7 +35,7 @@ public final class Updates {
   new Thread(()->{
    try{
     ByteArrayOutputStream body=new ByteArrayOutputStream();
-    fetch("version.json",body,4096);
+    fetch("fury-version.json",body,4096);
     JSONObject data=new JSONObject(body.toString("UTF-8"));
     int code=data.getInt("code");
     int current=activity.getPackageManager().getPackageInfo(activity.getPackageName(),0).versionCode;
@@ -78,7 +78,7 @@ public final class Updates {
 
  private void download(String version,int code){
   try{
-   Intent intent=new Intent(Intent.ACTION_VIEW,Uri.parse(BASE+"Work-It-"+version+".apk"));
+   Intent intent=new Intent(Intent.ACTION_VIEW,Uri.parse(BASE+"Work-It-Fury-"+version+".apk"));
    intent.addCategory(Intent.CATEGORY_BROWSABLE);
    activity.startActivity(intent);
    later(code);

@@ -1,4 +1,4 @@
-package com.workit.tracker.mobile;
+package com.furynvrdies.workit;
 
 import android.app.Activity;
 import android.content.Intent;
@@ -80,7 +80,15 @@ public final class MainActivity extends Activity {
         settings.setJavaScriptCanOpenWindowsAutomatically(false);
         if(Build.VERSION.SDK_INT>=33) settings.setAlgorithmicDarkeningAllowed(false);
         web.setWebViewClient(new WebViewClient(){
-            @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest req){return true;}
+            @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest req){
+                String url=req.getUrl().toString();
+                if(req.isForMainFrame() && req.hasGesture() &&
+                   (url.equals("mailto:workfury.net@gmail.com") || url.equals("mailto:workfury.net@gmail.com?subject=Unsubscribe"))){
+                    try{startActivity(new Intent(Intent.ACTION_SENDTO,req.getUrl()));}
+                    catch(ActivityNotFoundException e){notifyUser("Email workfury.net@gmail.com");}
+                }
+                return true;
+            }
             @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail detail){
                 host.removeView(v);v.destroy();web=null;recreate();return true;
             }
