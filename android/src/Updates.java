@@ -35,7 +35,7 @@ public final class Updates {
   new Thread(()->{
    try{
     ByteArrayOutputStream body=new ByteArrayOutputStream();
-    fetch("fury-version.json",body,4096);
+    fetch("work-it-version.json",body,4096);
     JSONObject data=new JSONObject(body.toString("UTF-8"));
     int code=data.getInt("code");
     int current=activity.getPackageManager().getPackageInfo(activity.getPackageName(),0).versionCode;
@@ -45,7 +45,7 @@ public final class Updates {
      if(!active||activity.isFinishing()){busy=false;return;}
 
      new AlertDialog.Builder(activity).setTitle("Update available")
-       .setMessage("Work It "+data.optString("version")+" is ready. Open the signed APK in your browser, then review the Android installation prompt.")
+       .setMessage("WORK IT "+data.optString("version")+" is ready. Open the signed APK in your browser, then review the Android installation prompt.")
        .setPositiveButton("Download update",(d,i)->download(data.optString("version"),code))
        .setNegativeButton("Later",(d,i)->later(code)).setOnCancelListener(d->later(code)).show();
     });
@@ -78,7 +78,7 @@ public final class Updates {
 
  private void download(String version,int code){
   try{
-   Intent intent=new Intent(Intent.ACTION_VIEW,Uri.parse(BASE+"Work-It-Fury-"+version+".apk"));
+   Intent intent=new Intent(Intent.ACTION_VIEW,Uri.parse(BASE+"Work-It-"+version+".apk"));
    intent.addCategory(Intent.CATEGORY_BROWSABLE);
    activity.startActivity(intent);
    later(code);

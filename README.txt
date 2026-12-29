@@ -1,4 +1,4 @@
-WORK IT 2.7
+WORK IT 2.8
 Offline task planner for desktop and mobile browsers
 
 QUICK START
@@ -154,7 +154,7 @@ period of the same length. Tap a point or a calendar day to see tasks.
 The current goal is used when comparing historical completion counts.
 
 VERSION 2.6
-Work It by Fury uses com.furynvrdies.workit. It installs separately from
+WORK IT uses com.furynvrdies.workit. It installs separately from
 Work It 2.5. Keep the old app while migrating. Export an encrypted backup
 from Profile, create or select a destination workspace in the new app,
 and use Profile > Import tasks. Enter the backup passphrase. Local login
@@ -169,7 +169,7 @@ Open Profile for policies, storage choices, contact and local deletion.
 See DEPENDENCIES.md for the SDK review and remaining limitations.
 
 VERSION 2.7
-Use the GitHub Pages app or the signed Work It by Fury Android app.
+Use the GitHub Pages app or the signed WORK IT Android app.
 On the original device open Profile > Connect planner. Choose a cloud ID
 and a unique password of at least 12 characters. Keep the password safe.
 Local profiles remain separate. New users can opt into cloud access at
@@ -179,3 +179,14 @@ The focus countdown pauses when imported. Offline edits retry on return.
 Cloud deletion removes the server record and current cache. Other
 devices and exported files can retain copies. Sign out on shared devices.
 For a one-time local transfer use Open encrypted backup at sign-in.
+
+VERSION 2.8
+WORK IT uses the existing signed 2.7 installation. Do not remove a 2.5
+installation until you have exported and verified its planner.
+The web and Android sign-in form uses a shared ID and password by default.
+Local sign-in opens older on-device profiles. Use Profile > Connect planner
+to move a local copy to the shared service. New accounts share display
+name and join date with the administrator. Legacy accounts have a random-
+looking reference only. Admin access requires one-time owner activation
+and is checked by the server for each page of results. The private activation
+code and signing material must never be added to this repository.

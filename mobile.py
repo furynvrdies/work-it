@@ -29,14 +29,14 @@ if(window.requestAnimationFrame){""")
 s=s.replace('</style>',"""@supports (-webkit-touch-callout:none){dialog[open]{max-height:calc(96dvh - var(--keyboard,0px));bottom:var(--keyboard,0px)}}
 </style>""")
 web=s.replace("script-src 'unsafe-inline'", "script-src 'unsafe-inline'; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://workit-fury-sync.onwardmile512.chatgpt.site; object-src 'none'; base-uri 'none'; form-action 'none'").replace('img-src data:',"img-src 'self' data:")
-web=web.replace('<title>', '''<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Work It"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><title>''',1)
+web=web.replace('<title>', '''<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="WORK IT"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><title>''',1)
 web=web.replace('</script></body>',Path('pwa.js').read_text()+"""
 </script></body>""")
 web=secure(web)
 p=Path('pages');p.mkdir(exist_ok=True)
 (p/'index.html').write_text(web)
 (p/'.nojekyll').write_text('\n')
-manifest={'name':'Work It','short_name':'Work It','description':'Task planner, focus timer and Fury AI routine builder','display':'standalone','display_override':['fullscreen','standalone'],'start_url':'./','scope':'./','id':'./','theme_color':'#09090a','background_color':'#09090a','icons':[{'src':f'icon-{n}.png','sizes':f'{n}x{n}','type':'image/png','purpose':'any maskable'} for n in [192,512]]}
+manifest={'name':'WORK IT','short_name':'WORK IT','description':'Task planner, focus timer and Fury AI routine builder','display':'standalone','display_override':['fullscreen','standalone'],'start_url':'./','scope':'./','id':'./','theme_color':'#09090a','background_color':'#09090a','icons':[{'src':f'icon-{n}.png','sizes':f'{n}x{n}','type':'image/png','purpose':'any maskable'} for n in [192,512]]}
 (p/'manifest.webmanifest').write_text(json.dumps(manifest,indent=2))
 (p/'sw.js').write_text("""const VERSION='workit-mobile-"""+hashlib.sha256(web.encode()).hexdigest()[:12]+"""'
 const files=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png']

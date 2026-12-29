@@ -1,4 +1,4 @@
-# Work It 2.7 dependency and privacy review
+# Work It 2.8 dependency and privacy review
 
 Reviewed 29 December 2026. This is a source and dependency review. It does not certify an app store verdict or legal compliance.
 

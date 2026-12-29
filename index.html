@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; script-src 'unsafe-inline'"><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjMwIiBoZWlnaHQ9IjMwIiByeD0iOSIgZmlsbD0iIzE3MTcxOSIgc3Ryb2tlPSIjNDA0MDQ0Ii8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNCA0KSIgZD0iTTQgN2w0IDEwIDQtNyA0IDcgNC0xMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4="><title>Work It</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; script-src 'unsafe-inline'"><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjMwIiBoZWlnaHQ9IjMwIiByeD0iOSIgZmlsbD0iIzE3MTcxOSIgc3Ryb2tlPSIjNDA0MDQ0Ii8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNCA0KSIgZD0iTTQgN2w0IDEwIDQtNyA0IDcgNC0xMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4="><title>WORK IT</title>
 <!--Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -743,7 +743,7 @@ dialog form .row label{flex:1}
 dialog[open] input[type=date],dialog[open] input[type=time]{width:100%;min-width:0}
 @media(max-width:370px){#view .dashboard .week{gap:3px}#view .week button{border-radius:14px}.authbox{padding-block:20px}.quick button{font-size:11px;padding-inline:6px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
-</style>
+#activationRow[hidden]{display:none!important}</style>
 <body><div id=boot role=status aria-label="Loading Work It"><div><i></i><i></i><i></i><i></i><i></i><i></i></div></div><aside></aside><main><div id=view></div></main><dialog></dialog><div id=notice aria-live=polite role=status class=row hidden></div>
 <script>
 'use strict'
@@ -1288,9 +1288,10 @@ function presetRow(){return '<div class="row wrap">'+[0,1,2,3].map(i=>`<button c
 let chosenAvatar=''
 function strength(){
  const val=$('[name=pw]').value
- const score=[val.length>=10,/[A-Z]/.test(val),/[a-z]/.test(val),/\d/.test(val),/[^A-Za-z0-9]/.test(val)].filter(Boolean).length
+ const min=$('#activationRow')?12:10
+ const score=[val.length>=min,/[A-Z]/.test(val),/[a-z]/.test(val),/\d/.test(val),/[^A-Za-z0-9]/.test(val)].filter(Boolean).length
  $('#strength').style.width=20*score+'%'
- $('#strengthText').textContent=val?(score===5?'Strong password':score+' of 5 checks passed'):'10+ characters, mixed case, number and symbol'
+ $('#strengthText').textContent=val?(score===5?'Strong password':score+' of 5 checks passed'):min+'+ characters, mixed case, number and symbol'
  return score===5
 }
 function passwordField(name,label){
@@ -1425,13 +1426,13 @@ const documents={
  privacy:['Privacy policy',[
  ['What we save','By default tasks, notes, completion dates, focus sessions and settings stay on this device. A local profile adds a name, sign-in ID, salted password hash and any photo or recovery details you choose. Local data is not encrypted by the sign-in screen. Use guest mode without a profile.'],
  ['Shared devices','The first profile can manage other local profiles and see names, IDs, task counts and session status. Anyone with device storage access may be able to read your planner.'],
- ['Network and voice','GitHub Pages serves the web app and Android update checks. It can receive network details such as IP address, request path and browser information. Cloud sync is optional. Connecting sends an encrypted planner, hashed cloud ID, access proof and network metadata to Work It on ChatGPT Sites. The database stores ciphertext, a proof digest and revision until cloud deletion. Hashed rate-limit counters expire and are cleaned on new signups. Session keys and readable cached tasks stay on the device until sign-out. Your password stays on your device. Device or browser dictation may send audio to the recognition provider. Desktop AI can download models from Hugging Face. Review suggestions before saving.'],
+ ['Network and voice','GitHub Pages serves the web app and Android update checks. It can receive network details such as IP address, request path and browser information. Cloud sync is optional. Connecting sends an encrypted planner, hashed cloud ID, access proof and network metadata to Work It on ChatGPT Sites. New registrations share the display name and join date with the WORK IT administrator until account deletion. Other users cannot browse the directory. The database stores ciphertext, a proof digest and revision until cloud deletion. Hashed rate-limit counters expire and are cleaned on new signups. Session keys and readable cached tasks stay on the device until sign-out. Your password stays on your device. Device or browser dictation may send audio to the recognition provider. Desktop AI can download models from Hugging Face. Review suggestions before saving.'],
  ['Backups and retention','Data stays until you delete it or clear app storage. JSON exports are readable. Encrypted backups use your passphrase and may be stored with a provider you choose. Linked Android backups keep a local key for automatic saves. Delete exported copies separately.'],
  ['Your choices','Edit your data in the app. Use Profile → Delete my data to remove this workspace. Contact us for privacy requests. Support email is handled through Gmail. Send only details needed to respond. Never send passwords, signing files or private task lists.'],
  ['Young users','Saved profiles are for adults. A parent or guardian may operate a guest workspace with a child. Do not enter identifying details about children. The confirmation is local and does not verify identity.']
  ]],
  terms:['Terms of service',[
- ['Using Work It','Work It by Fury is a free personal planner. You keep ownership of your entries. Only add content you have permission to use. Do not upload another person’s private information without permission.'],
+ ['Using Work It','WORK IT is a free personal planner. You keep ownership of your entries. Only add content you have permission to use. Do not upload another person’s private information without permission.'],
  ['Availability','You control your backups. Clearing storage, switching devices or uninstalling can remove data. Voice recognition and scheduling can make mistakes. Review dates and times. Do not rely on the planner for critical alerts.'],
  ['Consent','Only adults may create a profile. Parents and guardians must supervise guest use by children. You can stop using the app and delete your data at any time. These terms do not limit rights you have under applicable law.']
  ]],
@@ -1444,7 +1445,7 @@ const documents={
  ['Optional preferences','Allow preferences to remember the speech language between visits on this device. Essentials only removes that saved preference. Both options let you use the planner. You can change your choice in Profile.']
  ]],
  about:['Business & support',[
- ['Work It by Fury','Free task planner maintained by Fury. For support, accessibility, privacy or billing concerns, email '+contact+'.'],
+ ['WORK IT','Free task planner maintained by Fury. For support, accessibility, privacy or billing concerns, email '+contact+'.'],
  ['Communications','Work It sends no marketing email or newsletters. If you received an unwanted message, use the unsubscribe contact below.'],
  ['Artwork','The interface uses drawn icons and generated geometric avatars. No stock photography is bundled. Choose only photos you have the right to use.']
  ]]
@@ -1454,7 +1455,7 @@ function policyLinks(){
 }
 function policy(id){
  const [name,parts]=documents[id]
- sheet(name,`<div class=legal><small>Work It by Fury · 29 December 2026</small>${parts.map(([title,copy])=>`<h3>${title}</h3><p>${copy}</p>`).join('')}
+ sheet(name,`<div class=legal><small>WORK IT · 29 December 2026</small>${parts.map(([title,copy])=>`<h3>${title}</h3><p>${copy}</p>`).join('')}
  <p>Email <a href="mailto:${contact}">${contact}</a></p><a href="mailto:${contact}?subject=Unsubscribe">Unsubscribe request</a></div>`)
 }
 function storageNotice(){
@@ -1510,7 +1511,7 @@ const cloudEnabled=!!(window.WorkItPhone||window.location?.origin==='https://fur
 var cloud=session?.cloud, syncing=false, pendingSync, cloudNotice=''
 async function credentials(name,password){
  const login=name.trim().normalize('NFKC').toLowerCase()
- if(!login||password.length<12)throw Error('Enter a cloud ID and a password of at least 12 characters.')
+ if(!login||password.length<12)throw Error('Enter an email or ID and a password of at least 12 characters.')
  const id=await hash(login,'WorkIt/cloud/id/1',false)
  const root=await hash(password,'WorkIt/cloud/key/1/'+id,true)
  const token=await hash(root,'WorkIt/access/1',false)
@@ -1529,11 +1530,11 @@ async function cryptCloud(c,box,data){
  result.set(iv);result.set(new Uint8Array(cipher),12)
  return encode64(result)
 }
-async function cloudRequest(c,action,box){
+async function cloudRequest(c,action,box,options={}){
  const ctrl=new AbortController(), timeout=setTimeout(()=>ctrl.abort(),15000)
  try{
- const res=await fetch(syncURL,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:ctrl.signal,body:JSON.stringify({id:c.id,token:c.token,rev:c.rev,action,box})})
- const errors={401:'Check your cloud ID and password. Local profiles need to be connected first.',409:action==='create'?'Cloud ID taken. Sign in or choose another ID.':'Both devices changed. Choose a copy in Profile.',413:'Planner too large. Reduce photo size or archive tasks.',429:'Too many attempts. Try again after one minute.'}
+ const res=await fetch(syncURL,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:ctrl.signal,body:JSON.stringify({...options,id:c.id,token:c.token,rev:c.rev,action,box})})
+ const errors={403:'Admin access denied. Check the one-time code or sign in to the existing account.',401:'Check your email or ID and password. For an older local account, choose Local sign-in.',409:action==='create'?'Account already exists. Sign in or choose another ID.':'Both devices changed. Choose a copy in Profile.',413:'Planner too large. Reduce photo size or archive tasks.',429:'Too many attempts. Try again after one minute.'}
  if(!res.ok)throw Object.assign(Error(errors[res.status]||'Sync service unavailable. Try again later.'),{status:res.status})
  const response=await res.json()
  if(!Number.isSafeInteger(response.rev))throw Error()
@@ -1551,11 +1552,12 @@ function installPlanner(data,user){
  return incoming
  }finally{me=previous;timer=previousTimer}
 }
-async function openCloud(name,password,create,newName){
+async function openCloud(name,password,create,newName,activation){
  if(!cloudEnabled)throw Error('Cloud access is available in the web and Android editions.')
  const c=await credentials(name,password)
  const data=newName?{workIt:2,profile:{username:newName,avatar:chosenAvatar,dailyGoal:5},tasks:[]}:create?profileCopy():null
- const response=await cloudRequest(c,create?'create':'read',create?await cryptCloud(c,null,data):undefined)
+ const response=await cloudRequest(c,create?'create':'read',create?await cryptCloud(c,null,data):undefined,create?{activation:activation?.trim(),label:data.profile.username}:{})
+ c.admin=response.admin===true
  c.rev=response.rev;c.connectedAt=now()
  const profile={id:uid(),username:'Planner',email:name.trim()}
  const list=installPlanner(data||await cryptCloud(c,response.box),profile)
@@ -1568,10 +1570,13 @@ function connectPlanner(){
  <label>Cloud ID<input name=login required maxlength=120 autocomplete=username value="${esc(me.email||'')}"></label>
  ${passwordField('cloudNew','Cloud password · 12+ characters').replace('current-password','new-password')}
  <label>Confirm password<input type=password name=again required autocomplete=new-password></label>
+ ${activationField()}
+ <small>Your display name and join date are visible to the administrator.</small>
  <label class=consent><input type=checkbox required>I’m 18 or older and agree to upload an encrypted copy of my tasks, photo, settings and focus history for sync.</label>`,'Connect and sync',async f=>{
  if(f.again!==f.cloudNew)throw Error('Passwords do not match.')
- await openCloud(f.login,f.cloudNew,true)
+ await openCloud(f.login,f.cloudNew,true,null,f.activation)
  })
+ bindActivation($('dialog [name=login]'))
 }
 function statusCloud(message){
  cloudNotice=message
@@ -1622,7 +1627,7 @@ async function syncNow(choice){
 }
 function cloudPanel(){
  if(!cloudEnabled)return ''
- if(!cloud)return read('guardian',false)?'':'<section class="box stack"><h3>Use on another device</h3><p>Connect your planner once, then use Cloud sign-in on Android or the web.</p><button class=primary data-act=connectCloud>Connect planner</button></section>'
+ if(!cloud)return read('guardian',false)?'':'<section class="box stack"><h3>Use on another device</h3><p>Connect your planner once, then use Sign in on Android or the web.</p><button class=primary data-act=connectCloud>Connect planner</button></section>'
  return `<section class="box stack"><h3>Cloud sync</h3><p id=cloudStatus role=status>${esc(cloudNotice||(cloud.dirty?'Changes pending':'Checking sync…'))}</p>
  ${cloud.conflict?'<p>Two versions exist. Back up this device before replacing either copy.</p><button class=out data-act=resolve:load>Use cloud copy</button><button class=out data-act=resolve:keep>Use this device</button>':'<button class=out data-act=sync>Sync now</button>'}
  <button class="out danger" data-act=cloudDelete>Delete cloud planner</button></section>`
@@ -1666,6 +1671,46 @@ function transfer(){
  })
 }
 
+function ownerPrompt(){
+ sheet('Activate admin access',`<p>Enter your private one-time WORK IT code to link this account.</p>
+ <label>Activation code<input type=password required autocomplete=off name=activation></label>`,'Activate',async f=>{
+ await cloudRequest(cloud,'activate',undefined,{activation:f.activation.trim()})
+ cloud.admin=true;put('session',session)
+ setTimeout(()=>directory(),80)
+ })
+}
+async function directory(cursor=''){
+ if(!cloud?.admin)return
+ sheet('Admin panel','<p id=directoryStatus role=status>Loading accounts…</p>')
+ const target=$('#directoryStatus')
+ try{
+ const result=await cloudRequest(cloud,'directory',undefined,{cursor})
+ if(!target.isConnected||!modal.open)return
+ const rows=result.users.map(user=>`<div class="spread private" style="gap:12px;padding:15px 0;border-bottom:1px solid #8884">
+ <div style="min-width:0;overflow-wrap:anywhere"><strong>${esc(user.name||'Account '+user.ref)}</strong><br><small>${user.owner?'Administrator':'#'+esc(user.ref)}</small></div>
+ <small style="flex-shrink:0">${user.joined?new Date(user.joined).toLocaleDateString():'Legacy'}</small></div>`).join('')
+ sheet('Admin panel',`<div class="spread"><div><h2>${Number(result.total)}</h2><small>Cloud accounts</small></div>
+ <button type=button class=out data-act=directory>Refresh</button></div>
+ <small>Display name · Joined</small><div>${rows}</div>
+ <div class="row wrap">${cursor?'<button type=button class=out data-act=directory>First page</button>':''}
+ ${result.next?'<button type=button class=out data-act="directory:'+esc(result.next)+'">Next page</button>':''}</div>
+ <small>Local profiles and guest planners are excluded. Older accounts may only have a reference number.</small>`)
+ }catch(e){if(target.isConnected)target.textContent=e.message}
+}
+function activationField(){
+ return '<label id=activationRow hidden>One-time admin code<input name=activation type=password autocomplete=off placeholder="From your private activation file"></label>'
+}
+function bindActivation(field){
+ if(!field||!$('#activationRow'))return
+ const refresh=()=>{
+ const owner=field.value.trim().normalize('NFKC').toLowerCase()===contact
+ $('#activationRow').hidden=!owner
+ const input=$('#activationRow input')
+ input.required=owner;input.disabled=!owner
+ }
+ field.addEventListener('input',refresh);refresh()
+}
+
 function gate(mode){
  window.scrollTo(0,0)
  notice.hidden=true
@@ -1673,24 +1718,31 @@ function gate(mode){
  authScreen=true;chosenAvatar=''
  $('aside').hidden=true;$('main').classList.add('gates')
  view.classList.add('narrow')
- const create=mode==='signup',reset=mode==='recover',remote=cloudEnabled&&mode==='cloud'
+ const create=mode==='signup',reset=mode==='recover',remote=cloudEnabled&&mode!=='local'&&!reset
  view.innerHTML=`<div class="authbox enter">${brand()}<small class=kicker>Minimal work tracker</small>
  <form class="box" id=access>
- ${remote?'<h2>Cloud sign-in</h2><p>Already connected? Use your cloud ID and password. On your original device, use Profile → Connect planner first.</p>':reset?'<h2>Reset password</h2>':pills(['Sign in','Create account'],create?'Create account':'Sign in','auth')}
+ ${reset?'<h2>Reset local password</h2>':cloudEnabled&&!remote?'<h2>Local sign-in</h2>':pills(['Sign in','Create account'],create?'Create account':'Sign in','auth')}
  ${create?'<label>Display name<input required maxlength=42 name=username autocomplete=nickname></label><details><summary>Profile picture</summary>'+photoPicker(true)+'</details>':''}
- ${cloudEnabled&&!remote&&!create&&!reset?`<button class=out type=button data-act=cloud>Cloud sign-in · another device</button>`:""}
- <label>${remote?"Cloud":create&&cloudEnabled?"":"Local"} sign-in ID<input name=email required type=text maxlength=120 autocomplete=username placeholder="Nickname or existing email"></label>
+ <label>${remote?'Email or ID':'Local sign-in ID'}<input name=email required type=text maxlength=120 autocomplete=username autocapitalize=none spellcheck=false placeholder="${remote?'Email or existing ID':'Local ID'}"></label>
+ ${create&&remote?activationField():''}
  ${reset?'<label>Saved recovery code<input name=code required></label>':''}
  ${create||reset?passwordField('pw','New password')+`<div><div class=meter><i id=strength></i></div><small id=strengthText>10+ characters, mixed case, number and symbol</small><button type=button class=mini data-act=generate>Generate strong password</button></div>`:passwordField('current','Password')}
- ${create&&cloudEnabled?'<label class=consent><input type=checkbox name=shared>Create a cloud planner for web and Android. I agree to encrypted sync. Use 12+ characters and save the password. No password reset.</label>':''}
- ${create&&!users.length?'<small>The first local account manages profiles on this device.</small>':''}
+ ${create&&remote?'<small>Use at least 12 characters. No password reset. Your planner syncs encrypted across devices. The administrator can see your display name and join date.</small>':''}
+ ${create&&!remote&&!users.length?'<small>The first local account manages profiles on this device.</small>':''}
  ${passedCheck?'':'<label>Quick check<span class="challenge"><b id=sum></b><input id=answer inputmode=numeric maxlength=2 autocomplete=off placeholder="Answer" aria-label="Answer to quick check"><button class=mini type=button data-act=refreshCheck>New sum</button></span></label>'}
  ${consentFields(create)}
  <p class=danger role=alert id=error hidden></p><button class=primary>${create?'Create account':reset?'Save password':'Sign in'}</button>
- ${remote?'<button type=button class=mini data-act=login>Back to local sign-in</button>':create?'':`<button type=button class=mini data-act="${reset?'login':'recover'}">${reset?'Back to sign in':'Forgot password?'}</button>`}
+ ${!create&&cloudEnabled?'<button type=button class=mini data-act="'+(remote?'local':'login')+'">'+(remote?'Local sign-in on this device':'Back to sign in')+'</button>':''}
+ ${!remote&&!create&&!reset?'<button type=button class=mini data-act=recover>Forgot local password?</button>':''}
+ ${reset&&!cloudEnabled?'<button type=button class=mini data-act=login>Back to sign in</button>':''}
  ${!reset&&!create?`<button class=out type=button data-act=transfer>Open encrypted backup</button>`:""}
  </form><button class=mini style="margin:17px auto" data-act=guest>Continue as guest</button>
  <div class="hint muted">${remote?'Keep your cloud password safe. There is no reset.':'Local IDs work only on this device.'}</div>${policyLinks()}<div class=credit>Design by Fury</div></div>`
+ if(create&&remote){
+ bindActivation($('#access [name=email]'))
+ $('#access [name=pw]').minLength=12
+ strength()
+ }
  if(!passedCheck)refreshCheck()
  showBanner()
  if(prev&&$('#access .slider')){const s=$('#access .slider');s.style.transform=prev;s.style.width='48%';s.getBoundingClientRect()}
@@ -1702,16 +1754,16 @@ function gate(mode){
  const b=$('#access .primary');loading(b,true)
  try{
  const f=Object.fromEntries(new FormData(e.target))
- if((create||reset)&&!strength())throw Error('Use 10+ characters with upper and lower case, a number and a symbol.')
+ if((create||reset)&&!strength())throw Error('Use '+(remote?12:10)+'+ characters with upper and lower case, a number and a symbol.')
  if(reset){
  const u=users.find(x=>x.email===f.email.trim().toLowerCase())
  if(!u?.recovery||await hash(f.code.trim(),u.recovery.salt,true)!==u.recovery.hash)throw Error('Check your sign-in ID and recovery code.')
  await setPassword(u,f.pw);delete u.recovery;u.resetSessionAt=now();put('users',users);logEvent('Password reset','security')
  gate('login');toast('Password updated. Create a new recovery code after signing in.');return
  }
- if(create&&f.shared&&cloudEnabled){
+ if(create&&remote){
   if(!f.username.trim())throw Error('Enter a display name.')
-  return await openCloud(f.email,f.pw,true,f.username.trim())
+  return await openCloud(f.email,f.pw,true,f.username.trim(),f.activation)
  }
  if(remote)return await openCloud(f.email,f.current,false)
  await authenticate(mode,f)
@@ -1768,7 +1820,8 @@ function profile(){
  <label class=goalControl><span class=spread>Daily goal <output id=goalCount>${me.dailyGoal||5} ${me.dailyGoal===1?'task':'tasks'}</output></span><input type=range min=1 max=30 id=goal style="--fill:${((me.dailyGoal||5)-1)*100/29}%" value="${Number(me.dailyGoal)||5}"><span class=spread><small>1</small><small>30</small></span></label>
  ${[['light','Light theme'],['soundEnabled','Sound'],['hapticEnabled','Vibration on supported devices'],['reduce','Reduce motion']].map(([k,x])=>`<label class=spread>${x}<input type=checkbox data-pref="${k}" ${(me[k]??k.endsWith('Enabled'))?'checked':''}></label>`).join('')}
  <div class="row wrap">${cloud?'<button class=out data-act=logout>Sign out</button>':me===guest?'<button class=primary data-act=login>Sign in</button><button class=out data-act=signup>Create account</button>':'<button class=out data-act=password>Change password</button><button class=out data-act=recovery>Recovery code</button><button class=out data-act=logout>Sign out</button>'}
- ${me.owner?'<button class=out data-act=admin>Manage users</button>':''}</div>
+ ${me.owner?'<button class=out data-act=admin>Manage local profiles</button>':''}
+ ${cloud?.admin?'<button class=primary data-act=directory>Admin panel</button>':cloud&&me.email.toLowerCase()===contact?'<button class=out data-act=activate>Activate admin access</button>':''}</div>
  <small>${cloud?'Cloud planner · Sign out to clear this cached copy.':'Guest tasks and local profiles stay separate.'} Anyone with access to this device’s storage can read local data.</small></div>
  ${cloudPanel()}
  <div class="box stack"><h3>Encrypted backup</h3>
@@ -1779,7 +1832,7 @@ function profile(){
  <section class="box stack controls"><h3>Privacy & support</h3>
  ${policyLinks()}<button class=out data-act=choices>Storage choices · ${read('optional',false)?'Preferences allowed':'Essentials only'}</button>
  <button class="out danger" data-act=erase>Delete my data</button></section>
- ${installCard()}<small>Work It 2.7.0</small>
+ ${installCard()}<small>WORK IT 2.8.0</small>
  <small>Shortcuts · N for a task · / to search · F for focus · Esc to close</small>`
 }
 function backup(){
@@ -2319,7 +2372,9 @@ document.addEventListener('click',e=>{
  if(a==='generate'){const box=$('[name=pw]');box.value='Aa4!'+uid().slice(0,16);box.type='text';strength();box.select();return}
  if(modal.open)modal.close()
  switch(a){
- case 'cloud':gate('cloud');break
+ case 'local':gate('local');break
+ case 'directory':directory(v);break
+ case 'activate':ownerPrompt();break
  case 'connectCloud':connectPlanner();break
  case 'sync':syncNow('manual');break
  case 'resolve':sheet('Replace planner?',`<p>Replace the ${v==='load'?'device':'cloud'} copy with the other version? This cannot be undone.</p>`,'Replace',()=>{setTimeout(()=>syncNow(v),50)});break
@@ -2429,6 +2484,8 @@ if(cloud){
 }
 if(me===guest&&!read('guestActive',false)&&(!tasks.some(t=>!t.sample)||users.length||read('guestActive',null)===false))gate('login')
 else{draw();tick();showBanner()}
+if(cloud?.admin)directory()
+else if(cloud&&me.email.toLowerCase()===contact)ownerPrompt()
 presence();setInterval(presence,30000)
 if(window.requestAnimationFrame){
  const boot=$('#boot')

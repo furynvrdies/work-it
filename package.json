@@ -1,6 +1,6 @@
 {
   "name": "work-it",
-  "version": "2.7.0",
+  "version": "2.8.0",
   "description": "Work It - Offline task planner and focus timer",
   "main": "main.js",
   "scripts": {
