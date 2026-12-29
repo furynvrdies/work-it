@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; script-src 'sha256-KqZB8lekfLr/It93m/l/44S1FMaLcOt1ML60g/iD6fY='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://workit-fury-sync.onwardmile512.chatgpt.site; object-src 'none'; base-uri 'none'; form-action 'none'"><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjMwIiBoZWlnaHQ9IjMwIiByeD0iOSIgZmlsbD0iIzE3MTcxOSIgc3Ryb2tlPSIjNDA0MDQ0Ii8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNCA0KSIgZD0iTTQgN2w0IDEwIDQtNyA0IDcgNC0xMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4="><meta name="theme-color" content="#09090a"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="WORK IT"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><title>WORK IT</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; script-src 'sha256-q9Pq1Dn12vrITDwVDPjzTPfsR2E/oOqMeO0Twr/WwSQ='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://workit-fury-sync.onwardmile512.chatgpt.site; object-src 'none'; base-uri 'none'; form-action 'none'"><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjMwIiBoZWlnaHQ9IjMwIiByeD0iOSIgZmlsbD0iIzE3MTcxOSIgc3Ryb2tlPSIjNDA0MDQ0Ii8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNCA0KSIgZD0iTTQgN2w0IDEwIDQtNyA0IDcgNC0xMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4="><meta name="theme-color" content="#09090a"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="WORK IT"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><title>WORK IT</title>
 <!--Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -743,14 +743,50 @@ dialog form .row label{flex:1}
 dialog[open] input[type=date],dialog[open] input[type=time]{width:100%;min-width:0}
 @media(max-width:370px){#view .dashboard .week{gap:3px}#view .week button{border-radius:14px}.authbox{padding-block:20px}.quick button{font-size:11px;padding-inline:6px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
-#activationRow[hidden]{display:none!important}html{min-height:100%;background-color:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px);overscroll-behavior-y:contain;touch-action:manipulation}
+#activationRow[hidden]{display:none!important}body:before{content:"";position:fixed;z-index:42;pointer-events:none;inset:0 0 auto;height:calc(var(--statusInset,env(safe-area-inset-top,0px)) + 37px);background:linear-gradient(to bottom,#09090ab5,#09090a44 64%,transparent);-webkit-backdrop-filter:blur(15px);backdrop-filter:blur(15px);-webkit-mask-image:linear-gradient(black 0%,black 32%,transparent 100%);mask-image:linear-gradient(black 0%,black 32%,transparent 100%)}
+.light body:before{background:linear-gradient(to bottom,#f3f3f4db,#f3f3f43d,transparent)}
+body{padding-top:var(--statusInset,env(safe-area-inset-top,0px))}
+dialog[open]{max-height:calc(96dvh - var(--statusInset,env(safe-area-inset-top,0px)));overflow:auto}
+button.leave,button[data-act=logout]{border:1px solid #ff524f61!important;color:#ff8380!important;background:#ff383816!important;border-radius:40px;min-height:46px;font-weight:650}
+.light button.leave,.light button[data-act=logout]{color:#a4161c!important}
+button[data-act=logout]{width:100%;margin:8px 0 18px}
+button.leave:active,button[data-act=logout]:active{background:#ff383836!important}
+.adminStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.adminStats>div{border:1px solid var(--line);border-radius:20px;background:var(--rail);padding:14px 7px;text-align:center;overflow-wrap:anywhere}
+.adminStats strong{font-size:clamp(16px,4vw,22px);letter-spacing:-.045em;line-height:1.25}
+.adminStats small,.accountRow small{display:block;font-size:11px;margin-top:4px;color:var(--muted)}
+.adminTools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px}
+.adminTools .consent{margin:0;white-space:nowrap}
+.accountRow{padding:0;border:0;border-bottom:1px solid var(--line);border-radius:0}
+.accountRow>summary{display:grid;align-items:center;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;padding:15px 0;list-style:none;cursor:pointer}
+.accountRow summary::-webkit-details-marker{display:none}
+.accountRow strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.accountRow b{font-size:13px;font-variant-numeric:tabular-nums}
+.accountRow b:after{content:'⌄';margin-left:6px;color:var(--muted)}
+.accountRow[open] b:after{content:'⌃'}
+.accountRow dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;background:var(--rail);padding:14px;border-radius:18px;font-size:13px;margin:0 0 14px}
+.accountRow dt{color:var(--muted)}
+.accountRow dd{margin:0;text-align:right;overflow-wrap:anywhere}
+.accountRow dd details{border:0;background:none;padding:0}
+.accountBadge{display:grid;place-items:center;background:var(--soft);width:36px;height:36px;border:1px solid var(--line);border-radius:50%;position:relative}
+.accountBadge.live:after{content:"";position:absolute;bottom:0;right:0;border:2px solid var(--panel);width:9px;height:9px;border-radius:50%;background:#38ce89}
+.streakFire{display:inline-block;width:19px;height:23px;margin-right:4px;overflow:visible;vertical-align:middle;filter:drop-shadow(0 1px 5px #ff30265c)}
+.streakFire path{transform-box:fill-box;transform-origin:50% 95%;animation:flameDance 860ms ease-in-out infinite alternate}
+.streakFire path:nth-child(2){animation-duration:550ms;animation-delay:-.4s}
+.streakFire path:nth-child(3){animation-duration:680ms;animation-delay:-.27s}
+.streakFire circle{animation:sparkRise 1.45s ease-out infinite}
+.streakFire circle:last-child{animation-delay:-.75s}
+@keyframes flameDance{0%{transform:scale(.95,1.04) skewX(-5deg)}42%{transform:scale(1.04,.91) skewX(2deg)}73%{transform:scale(.98,1.08) skewX(-2deg)}100%{transform:scale(1,.99) skewX(5deg)}}
+@keyframes sparkRise{0%{opacity:0;transform:translateY(3px)}34%{opacity:.9}100%{opacity:0;transform:translate(1px,-6px) scale(.86)}}
+@media(prefers-reduced-motion:reduce){.streakFire *{animation:none!important}}
+html{min-height:100%;background-color:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{padding:var(--statusInset,env(safe-area-inset-top,0px)) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px);overscroll-behavior-y:contain;touch-action:manipulation}
 body:has(dialog[open]) .dock{visibility:hidden}
 main{padding-bottom:calc(118px + env(safe-area-inset-bottom,0px))}
 .dock{bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(94vw,500px)}
 #notice{bottom:calc(93px + env(safe-area-inset-bottom,0px))}
 dialog{overscroll-behavior:contain}
-dialog[open]{max-height:calc(100dvh - env(safe-area-inset-top,0px) - 10px);padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+dialog[open]{max-height:calc(100dvh - var(--statusInset,env(safe-area-inset-top,0px)) - 10px);padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
 input,select,textarea{max-width:100%;scroll-margin-block:70px}
 input[type=date],input[type=time]{min-height:44px;min-width:0}
 .form,label,.voicebar,.stack{min-width:0}
@@ -766,7 +802,7 @@ input[type=date],input[type=time]{min-height:44px;min-width:0}
  .toolbar .icon:after{inset:-3px}
  .check{width:24px;height:24px}
  .gates,.authbox{min-width:0}
- .gates{min-height:calc(100dvh - env(safe-area-inset-top,0px));padding-bottom:env(safe-area-inset-bottom,0px)}
+ .gates{min-height:calc(100dvh - var(--statusInset,env(safe-area-inset-top,0px)));padding-bottom:env(safe-area-inset-bottom,0px)}
  .authbox{padding:24px 0}
  .pills button{min-height:36px}
  nav button{min-height:52px}
@@ -818,6 +854,7 @@ input[type=date],input[type=time]{min-height:44px;min-width:0}
 <body><div id=boot role=status aria-label="Loading Work It"><div><i></i><i></i><i></i><i></i><i></i><i></i></div></div><aside></aside><main><div id=view></div></main><dialog></dialog><div id=notice aria-live=polite role=status class=row hidden></div>
 <script>
 'use strict'
+if(window.WorkItPhone?.topInset)document.documentElement.style.setProperty('--statusInset',window.WorkItPhone.topInset()+'px')
 if(!window.structuredClone)window.structuredClone=x=>JSON.parse(JSON.stringify(x))
 if(!Array.prototype.at)Object.defineProperty(Array.prototype,'at',{value:function(i){return this[i<0?this.length+i:i]}})
 
@@ -1015,6 +1052,9 @@ function setProgress(n,goal){
  $('#dueToday').textContent=dueText()
  $('#streak').textContent=history().streak+' day streak'
 }
+function streakFire(){
+ return '<svg class="streakFire" aria-hidden="true" viewBox="0 0 24 30"><path fill="#ff302b" d="M11 29C2 29-2 18 6 10c0 3 1 4 2 4C7 8 13 6 12 1c6 4 9 10 7 15 2-1 2-3 3-4 4 9-2 17-11 17Z"/><path fill="#ff682d" d="M12 28c-6 0-9-6-6-11 1 2 2 3 3 3-1-4 5-7 5-11 6 8 7 19-2 19Z"/><path fill="#ffda79" d="M12 28c-4 0-5-4-3-6 1 1 1 1 2 1 0-3 2-4 2-6 5 7 3 11-1 11Z"/><circle cx="5" cy="8" r="1.1" fill="#ff6040"/><circle cx="19" cy="6" r="1" fill="#ff332b"/></svg>'
+}
 function history(){
  const days={}
  tasks.forEach(t=>{if(t.completed&&t.completedAt){const d=day(0,new Date(t.completedAt));days[d]=(days[d]||0)+1}})
@@ -1026,7 +1066,7 @@ let weekOffset=0
 function summary(n,goal){
  const start=7*weekOffset-((new Date().getDay()+6)%7)
  return `<div class=summary><div class="box progressbox">
- <div class=spread><div class=kicker>Daily progress</div><span class=chip>${icon('fire',14)}<span id=streak></span></span></div>
+ <div class=spread><div class=kicker>Daily progress</div><span class=chip>${streakFire()}<span id=streak></span></span></div>
  <div class=number><strong></strong><small></small><button id=remainingGoal class=mini data-act="page:user" aria-label="Adjust daily goal"></button></div>
  <div id=goalMeter role=progressbar aria-label="Daily goal" aria-valuemin="0" aria-valuemax="100"><i id=goalFill></i><span>${Array.from({length:goal-1},(_,i)=>`<i style="left:${(i+1)*100/goal}%"></i>`).join('')}</span></div>
  <button class=mini id=dueToday data-act="date:${day()}"></button>
@@ -1341,7 +1381,7 @@ function insights(){
  </div>
  <section class="box calendar"><div class=spread><h3>Consistency</h3><small>Last 28 days</small></div>
  <div class=tiles>${trail.map(d=>`<button class=heatCell style="--level:${days[d] ? .23+.77*days[d]/high:0}" data-act="details:${d}" aria-label="${shortDate(d)}, ${days[d]||0} completed">${+d.slice(-2)}</button>`).join('')}</div>
- <div class="spread scale"><small>${streak} day streak</small><span>Less ${[0,.25,.5,.75,1].map(v=>`<i style="--level:${v}"></i>`).join('')} More</span></div></section></div>
+ <div class="spread scale"><small>${streakFire()}${streak} day streak</small><span>Less ${[0,.25,.5,.75,1].map(v=>`<i style="--level:${v}"></i>`).join('')} More</span></div></section></div>
  <div class=statColumn>
  <section class="box metrics"><div class=spread><h3>Highlights</h3><small>Last ${range} days</small></div>
  <div class=quad>${[['Active days',active+' / '+range],['Daily average',(total/range).toFixed(1)],['Best day',peak?shortDate(dates[values.lastIndexOf(peak)])+' · '+peak:'—'],['Days at current goal',hit]].map(([label,v])=>`<div><small>${label}</small><b>${v}</b></div>`).join('')}</div></section>
@@ -1502,6 +1542,7 @@ const contact='workfury.net@gmail.com'
 const documents={
  privacy:['Privacy policy',[
  ['What we save','By default tasks, notes, completion dates, focus sessions and settings stay on this device. A local profile adds a name, sign-in ID, salted password hash and any photo or recovery details you choose. Local data is not encrypted by the sign-in screen. Use guest mode without a profile.'],
+ ['Optional activity sharing','Off by default. Profile → Activity sharing lets you share estimated foreground time, last use, platform and version with the administrator across your signed-in devices. You may separately allow your most recent network IP address. These fields are outside the encrypted planner. Opt out while online to erase them. Turning off IP sharing removes the address. Network processing for security and rate limiting continues.'],
  ['Shared devices','The first profile can manage other local profiles and see names, IDs, task counts and session status. Anyone with device storage access may be able to read your planner.'],
  ['Network and voice','GitHub Pages serves the web app and Android update checks. It can receive network details such as IP address, request path and browser information. Cloud sync is optional. Connecting sends an encrypted planner, hashed cloud ID, access proof and network metadata to Work It on ChatGPT Sites. New registrations share the display name and join date with the WORK IT administrator until account deletion. Other users cannot browse the directory. The database stores ciphertext, a proof digest and revision until cloud deletion. Hashed rate-limit counters expire and are cleaned on new signups. Session keys and readable cached tasks stay on the device until sign-out. Your password stays on your device. Device or browser dictation may send audio to the recognition provider. Desktop AI can download models from Hugging Face. Review suggestions before saving.'],
  ['Backups and retention','Data stays until you delete it or clear app storage. JSON exports are readable. Encrypted backups use your passphrase and may be stored with a provider you choose. Linked Android backups keep a local key for automatic saves. Delete exported copies separately.'],
@@ -1610,7 +1651,7 @@ async function cryptCloud(c,box,data){
 async function cloudRequest(c,action,box,options={}){
  const ctrl=new AbortController(), timeout=setTimeout(()=>ctrl.abort(),15000)
  try{
- const res=await fetch(syncURL,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:ctrl.signal,body:JSON.stringify({...options,id:c.id,token:c.token,rev:c.rev,action,box})})
+ const res=await fetch(syncURL,{method:'POST',keepalive:action==='activity',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:ctrl.signal,body:JSON.stringify({...options,id:c.id,token:c.token,rev:c.rev,action,box})})
  const errors={403:'Admin access denied. Check the one-time code or sign in to the existing account.',401:'Check your email or ID and password. For an older local account, choose Local sign-in.',409:action==='create'?'Account already exists. Sign in or choose another ID.':'Both devices changed. Choose a copy in Profile.',413:'Planner too large. Reduce photo size or archive tasks.',429:'Too many attempts. Try again after one minute.'}
  if(!res.ok)throw Object.assign(Error(errors[res.status]||'Sync service unavailable. Try again later.'),{status:res.status})
  const response=await res.json()
@@ -1634,7 +1675,7 @@ async function openCloud(name,password,create,newName,activation){
  const c=await credentials(name,password)
  const data=newName?{workIt:2,profile:{username:newName,avatar:chosenAvatar,dailyGoal:5},tasks:[]}:create?profileCopy():null
  const response=await cloudRequest(c,create?'create':'read',create?await cryptCloud(c,null,data):undefined,create?{activation:activation?.trim(),label:data.profile.username}:{})
- c.admin=response.admin===true
+ c.admin=response.admin===true;c.sharing=response.sharing||0;c.consentRev=response.consentRev||0
  c.rev=response.rev;c.connectedAt=now()
  const profile={id:uid(),username:'Planner',email:name.trim()}
  const list=installPlanner(data||await cryptCloud(c,response.box),profile)
@@ -1677,6 +1718,7 @@ async function syncNow(choice){
  const current=choice==='load'?{...cloud,rev:0}:choice==='keep'?{...cloud,rev:cloud.conflict}:cloud
  const result=await cloudRequest(current,write?'save':'read',write?await cryptCloud(cloud,null,profileCopy()):undefined)
  if(read('session',{})?.id!==me.id)return
+ if(!write)setSharing(result)
  if(result.box){
  const data=await cryptCloud(cloud,result.box)
  if(mark!==cloud.dirty||modal.open||timer.end||document.activeElement?.matches('input,textarea,select')){
@@ -1710,6 +1752,7 @@ function cloudPanel(){
  <button class="out danger" data-act=cloudDelete>Delete cloud planner</button></section>`
 }
 function exitCloud(){
+ sendActivity(true);clearInterval(activityTimer);foregroundAt=0
  clearTimeout(pendingSync);clearTimeout(vaultTimeout)
  window.WorkItPhone?.unlinkBackup?.(me.id)
  for(const k of ['goal_','vault_','backupDate_'])localStorage.removeItem('workit_v4_'+k+me.id)
@@ -1756,24 +1799,112 @@ function ownerPrompt(){
  setTimeout(()=>directory(),80)
  })
 }
-async function directory(cursor=''){
+let foregroundAt=0,activityBusy=false,activityTimer=0
+function activityPlatform(){
+ if(window.WorkItPhone)return 'Android'
+ return /iP(ad|hone|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iOS':'Web'
+}
+function resetActivity(){
+ clearInterval(activityTimer)
+ foregroundAt=0
+ if(!cloud?.sharing)return
+ if(!document.hidden&&document.hasFocus())foregroundAt=performance.now()
+ activityTimer=setInterval(()=>sendActivity(false),30000)
+}
+function setSharing(data){
+ if(!Number.isInteger(data.consentRev)||data.consentRev<=(cloud.consentRev??-1)||read('session',{})?.id!==me.id)return
+ cloud.sharing=data.sharing;cloud.consentRev=data.consentRev
+ put('session',session)
+ resetActivity()
+ if(page==='user'&&!modal.open)draw()
+}
+async function sendActivity(ending){
+ if(!cloud?.sharing||!foregroundAt||activityBusy||read('session',{})?.id!==me.id)return
+ const stamp=performance.now(),seconds=Math.min(60,Math.floor((stamp-foregroundAt)/1000))
+ if(seconds<=0)return
+ foregroundAt=ending?0:stamp
+ activityBusy=true
+ try{
+ await cloudRequest(cloud,'activity',undefined,{seconds,platform:activityPlatform(),version:'2.9.0',consentRev:cloud.consentRev})
+ }catch(e){
+ if(e.status===409){clearInterval(activityTimer);foregroundAt=0;syncNow()}
+ }finally{activityBusy=false}
+}
+function visibilityActivity(){
+ if(!cloud?.sharing)return
+ if(document.hidden||!document.hasFocus()){sendActivity(true);foregroundAt=0}
+ else if(!foregroundAt)foregroundAt=performance.now()
+}
+function sharingCard(){
+ if(!cloud)return ''
+ const active=cloud.sharing>0
+ return `<section class="box stack"><div class=spread><h3>Activity sharing</h3><span class=chip>${active?'On':'Off'}</span></div>
+ <small>${active?'The administrator can see foreground time, last use, platform and app version'+(cloud.sharing===2?' plus the latest IP address.':'. IP sharing is off.'):'Optional across your account. Sync works with sharing off.'}</small>
+ <button class=out data-act=sharing>Manage sharing</button>
+ ${active?'<button class="out leave" data-act=optout>Opt out & erase activity</button>':''}</section>`
+}
+function sharingSettings(erase=false){
+ const revision=cloud.consentRev||0
+ sheet(erase?'Opt out of sharing?':'Activity sharing',erase?'<p>Stop sharing on all devices and erase your recorded usage and IP address. Your tasks and account stay intact.</p>':`<p>Choose what the WORK IT administrator can see across your signed-in devices. These optional statistics are stored separately from encrypted tasks.</p>
+ <label class=consent><input type=checkbox name=usage ${cloud.sharing?'checked':''}>Share estimated foreground time, last use, platform and app version</label>
+ <label class=consent><input type=checkbox name=ip ${cloud.sharing===2?'checked':''}>Also share my latest IP address, which may reveal my approximate location</label>
+ <small>Turning off IP sharing clears the address. Turning off activity clears all usage statistics. You can opt out anytime without losing sync.</small>`,erase?'Opt out & erase':'Save choices',async f=>{
+ if(f.ip&&!f.usage)throw Error('Select activity sharing first or uncheck IP sharing.')
+ const sharing=f.ip?2:f.usage?1:0
+ let data
+ try{data=await cloudRequest(cloud,'privacy',undefined,{sharing,consentRev:revision})}
+ catch(e){if(e.status===409)throw Error('Settings changed on another device. Close this panel and sync before trying again.');throw e}
+ setSharing(data);draw();toast(sharing?'Activity settings saved':'Sharing off · activity erased')
+ })
+ if(!erase){
+ const usage=$('dialog [name=usage]'),ip=$('dialog [name=ip]')
+ ip.disabled=!usage.checked
+ usage.onchange=()=>{ip.disabled=!usage.checked;if(ip.disabled)ip.checked=false}
+ }
+}
+function usageTime(s){
+ if(!s)return '0m'
+ if(s<60)return '<1m'
+ return (s>=3600?Math.floor(s/3600)+'h ':'')+Math.floor(s%3600/60)+'m'
+}
+function adminDate(ts,clock=false){
+ return ts?new Date(ts).toLocaleString(undefined,{day:'numeric',month:'short',year:'numeric',...(clock?{hour:'numeric',minute:'2-digit'}:{})}):'—'
+}
+let filtersAdmin={page:0,search:'',recent:false,sort:'last'}
+async function directory(action){
  if(!cloud?.admin)return
+ const q=action?{...filtersAdmin}:{page:0,search:'',recent:false,sort:'last'}
+ if(action==='next')q.page++
+ if(action==='prev')q.page=Math.max(0,q.page-1)
  sheet('Admin panel','<p id=directoryStatus role=status>Loading accounts…</p>')
  const target=$('#directoryStatus')
  try{
- const result=await cloudRequest(cloud,'directory',undefined,{cursor})
+ const result=await cloudRequest(cloud,'directory',undefined,q)
  if(!target.isConnected||!modal.open)return
- const rows=result.users.map(user=>`<div class="spread private" style="gap:12px;padding:15px 0;border-bottom:1px solid #8884">
- <div style="min-width:0;overflow-wrap:anywhere"><strong>${esc(user.name||'Account '+user.ref)}</strong><br><small>${user.owner?'Administrator':'#'+esc(user.ref)}</small></div>
- <small style="flex-shrink:0">${user.joined?new Date(user.joined).toLocaleDateString():'Legacy'}</small></div>`).join('')
- sheet('Admin panel',`<div class="spread"><div><h2>${Number(result.total)}</h2><small>Cloud accounts</small></div>
- <button type=button class=out data-act=directory>Refresh</button></div>
- <small>Display name · Joined</small><div>${rows}</div>
- <div class="row wrap">${cursor?'<button type=button class=out data-act=directory>First page</button>':''}
- ${result.next?'<button type=button class=out data-act="directory:'+esc(result.next)+'">Next page</button>':''}</div>
- <small>Local profiles and guest planners are excluded. Older accounts may only have a reference number.</small>`)
+ filtersAdmin=q
+ const rows=result.users.map(user=>{
+ const u=user.usage,live=u?.last&&Date.now()-u.last<90000
+ return `<details class="accountRow private"><summary><span class="accountBadge ${live?'live':''}">${esc(Array.from(user.name||'#')[0].toUpperCase())}</span>
+ <span><strong>${esc(user.name||'Account '+user.ref)}</strong><small>${user.owner?'Administrator · ':''}${live?'Active recently':u?.last?adminDate(u.last,true):u?'No activity yet':'Activity private'}</small></span>
+ <b>${u?esc(usageTime(u.seconds)):'—'}</b></summary>
+ <dl><dt>Reference</dt><dd>${esc(user.ref)}</dd><dt>Joined</dt><dd>${adminDate(user.joined)}</dd>
+ ${u?`<dt>Last used</dt><dd>${adminDate(u.last,true)}</dd><dt>App time</dt><dd>${esc(usageTime(u.seconds))} · ${u.seconds%60}s</dd><dt>Platform</dt><dd>${esc(u.platform||'—')} ${esc(u.version||'')}</dd><dt>Latest IP</dt><dd>${u.ip?`<details><summary>Reveal</summary>${esc(u.ip)}</details>`:'Unavailable'}</dd>`:''}</dl></details>`
+ }).join('')
+ sheet('Admin panel',`<div class="adminStats"><div><strong>${result.total}</strong><small>Cloud accounts</small></div><div><strong>${result.recent}</strong><small>Last 24h</small></div><div><strong>${esc(usageTime(result.seconds))}</strong><small>App time</small></div></div>
+ <input type=search name=search maxlength=42 value="${esc(q.search)}" placeholder="Search display names" aria-label="Search display names">
+ <div class="spread adminTools"><select name=sort aria-label="Sort accounts"><option value=last>Last used</option><option value=time>Most time</option><option value=joined>Newest</option></select>
+ <label class=consent><input type=checkbox name=recent ${q.recent?'checked':''}>Last 24h</label></div>
+ <div class=row><button type=submit class=primary>Apply</button><button type=button class=out data-act=directory>Reset</button><button type=button class=out data-act=directory:refresh>Refresh</button></div>
+ <div>${rows||'<p>No matching accounts</p>'}</div>
+ <div class="spread">${q.page?'<button type=button class=out data-act=directory:prev>Previous</button>':''}<small>Page ${q.page+1}</small>
+ ${result.next?'<button type=button class=out data-act=directory:next>Next</button>':''}</div>
+ <small>Usage totals include only shared activity. App time estimates foreground use since opt-in. Open a row for details.</small>`,'',f=>{
+ filtersAdmin={search:f.search.trim(),recent:!!f.recent,sort:f.sort,page:0};directory('apply');return false
+ })
+ $('dialog [name=sort]').value=q.sort
  }catch(e){if(target.isConnected)target.textContent=e.message}
 }
+
 function activationField(){
  return '<label id=activationRow hidden>One-time admin code<input name=activation type=password autocomplete=off placeholder="From your private activation file"></label>'
 }
@@ -1896,11 +2027,11 @@ function profile(){
  ${photoPicker(false)}
  <label class=goalControl><span class=spread>Daily goal <output id=goalCount>${me.dailyGoal||5} ${me.dailyGoal===1?'task':'tasks'}</output></span><input type=range min=1 max=30 id=goal style="--fill:${((me.dailyGoal||5)-1)*100/29}%" value="${Number(me.dailyGoal)||5}"><span class=spread><small>1</small><small>30</small></span></label>
  ${[['light','Light theme'],['soundEnabled','Sound'],['hapticEnabled','Vibration on supported devices'],['reduce','Reduce motion']].map(([k,x])=>`<label class=spread>${x}<input type=checkbox data-pref="${k}" ${(me[k]??k.endsWith('Enabled'))?'checked':''}></label>`).join('')}
- <div class="row wrap">${cloud?'<button class=out data-act=logout>Sign out</button>':me===guest?'<button class=primary data-act=login>Sign in</button><button class=out data-act=signup>Create account</button>':'<button class=out data-act=password>Change password</button><button class=out data-act=recovery>Recovery code</button><button class=out data-act=logout>Sign out</button>'}
+ <div class="row wrap">${cloud?'':me===guest?'<button class=primary data-act=login>Sign in</button><button class=out data-act=signup>Create account</button>':'<button class=out data-act=password>Change password</button><button class=out data-act=recovery>Recovery code</button>'}
  ${me.owner?'<button class=out data-act=admin>Manage local profiles</button>':''}
  ${cloud?.admin?'<button class=primary data-act=directory>Admin panel</button>':cloud&&me.email.toLowerCase()===contact?'<button class=out data-act=activate>Activate admin access</button>':''}</div>
  <small>${cloud?'Cloud planner · Sign out to clear this cached copy.':'Guest tasks and local profiles stay separate.'} Anyone with access to this device’s storage can read local data.</small></div>
- ${cloudPanel()}
+ ${cloudPanel()}${sharingCard()}
  <div class="box stack"><h3>Encrypted backup</h3>
  <p class=muted>Save tasks, focus history, profile and settings. ${window.WorkItPhone?'Choose a Drive file to automatically save changes from this phone.':'Save a copy to Files or iCloud Drive after making changes.'} Use Import tasks to restore it. Login credentials stay local.</p>
  ${window.WorkItPhone&&read('vault_'+me.id,null)?'<small id=stamp>Last saved '+new Date(read('backupDate_'+me.id,Date.now())).toLocaleString()+'</small><button class=out data-act=unlink>Stop automatic backups</button>':'<button class=out data-act=vault>Create encrypted backup</button>'}</div>
@@ -1909,7 +2040,8 @@ function profile(){
  <section class="box stack controls"><h3>Privacy & support</h3>
  ${policyLinks()}<button class=out data-act=choices>Storage choices · ${read('optional',false)?'Preferences allowed':'Essentials only'}</button>
  <button class="out danger" data-act=erase>Delete my data</button></section>
- ${installCard()}<small>WORK IT 2.8.0</small>
+ ${me!==guest?'<button class=out data-act=logout>Sign out</button>':''}
+ ${installCard()}<small>WORK IT 2.9.0</small>
  <small>Slide across the dock to switch tabs. Tap the microphone to open Fury AI.</small>`
 }
 function backup(){
@@ -2451,6 +2583,8 @@ document.addEventListener('click',e=>{
  switch(a){
  case 'local':gate('local');break
  case 'directory':directory(v);break
+ case 'sharing':sharingSettings();break
+ case 'optout':sharingSettings(true);break
  case 'activate':ownerPrompt();break
  case 'connectCloud':connectPlanner();break
  case 'sync':syncNow('manual');break
@@ -2552,6 +2686,11 @@ window.addEventListener('storage',e=>{
  }
 })
 if(cloud){
+ resetActivity()
+ document.addEventListener('visibilitychange',visibilityActivity)
+ window.addEventListener('focus',visibilityActivity)
+ window.addEventListener('blur',visibilityActivity)
+ window.addEventListener('pagehide',()=>sendActivity(true))
  const check=()=>{if(!document.hidden&&!authScreen)syncNow()}
  if(!cloud.dirty&&now()-cloud.connectedAt<5000)cloudNotice='Synced just now'
  else setTimeout(check,350)
