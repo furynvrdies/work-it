@@ -1,11 +1,11 @@
 html{min-height:100%;background-color:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px);overscroll-behavior-y:contain;touch-action:manipulation}
+body{padding:var(--statusInset,env(safe-area-inset-top,0px)) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px);overscroll-behavior-y:contain;touch-action:manipulation}
 body:has(dialog[open]) .dock{visibility:hidden}
 main{padding-bottom:calc(118px + env(safe-area-inset-bottom,0px))}
 .dock{bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(94vw,500px)}
 #notice{bottom:calc(93px + env(safe-area-inset-bottom,0px))}
 dialog{overscroll-behavior:contain}
-dialog[open]{max-height:calc(100dvh - env(safe-area-inset-top,0px) - 10px);padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+dialog[open]{max-height:calc(100dvh - var(--statusInset,env(safe-area-inset-top,0px)) - 10px);padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
 input,select,textarea{max-width:100%;scroll-margin-block:70px}
 input[type=date],input[type=time]{min-height:44px;min-width:0}
 .form,label,.voicebar,.stack{min-width:0}
@@ -21,7 +21,7 @@ input[type=date],input[type=time]{min-height:44px;min-width:0}
  .toolbar .icon:after{inset:-3px}
  .check{width:24px;height:24px}
  .gates,.authbox{min-width:0}
- .gates{min-height:calc(100dvh - env(safe-area-inset-top,0px));padding-bottom:env(safe-area-inset-bottom,0px)}
+ .gates{min-height:calc(100dvh - var(--statusInset,env(safe-area-inset-top,0px)));padding-bottom:env(safe-area-inset-bottom,0px)}
  .authbox{padding:24px 0}
  .pills button{min-height:36px}
  nav button{min-height:52px}

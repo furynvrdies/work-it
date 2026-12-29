@@ -23,16 +23,13 @@ public final class MainActivity extends Activity {
     private static final int OPEN=10, SAVE=11, SPEAK=12;
     private WebView web;
     private Updates updates;
+    private volatile int statusInset;
     @Override public void onWindowFocusChanged(boolean focused){
         super.onWindowFocusChanged(focused);
-        if(!focused)return;
-        if(Build.VERSION.SDK_INT>=30){
+        if(focused && Build.VERSION.SDK_INT>=30){
             WindowInsetsController c=getWindow().getInsetsController();
-            if(c!=null){
-                c.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
-                c.hide(WindowInsets.Type.systemBars());
-            }
-        }else getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY|View.SYSTEM_UI_FLAG_FULLSCREEN|View.SYSTEM_UI_FLAG_HIDE_NAVIGATION);
+            if(c!=null)c.show(WindowInsets.Type.systemBars());
+        }
     }
     private FrameLayout host;
     private String html, export;
@@ -123,9 +120,15 @@ public final class MainActivity extends Activity {
 
     private void setupInsets(){
         getWindow().setDecorFitsSystemWindows(false);
+        getWindow().setStatusBarColor(Color.TRANSPARENT);
         host.setOnApplyWindowInsetsListener((view,windowInsets)->{
             Insets i=windowInsets.getInsets(WindowInsets.Type.systemBars()|WindowInsets.Type.displayCutout()|WindowInsets.Type.ime());
-            view.setPadding(i.left,i.top,i.right,i.bottom);
+            view.setPadding(i.left,0,i.right,i.bottom);
+            int top=Math.round(i.top/getResources().getDisplayMetrics().density);
+            if(statusInset!=top){
+                statusInset=top;
+                if(web!=null)web.evaluateJavascript("document.documentElement.style.setProperty('--statusInset','"+top+"px')",null);
+            }
             return WindowInsets.CONSUMED;
         });
         host.requestApplyInsets();
@@ -148,6 +151,7 @@ public final class MainActivity extends Activity {
     }
     private void notifyUser(String text){runOnUiThread(()->Toast.makeText(this,text,Toast.LENGTH_LONG).show());}
     private final class Phone {
+        @JavascriptInterface public int topInset(){return statusInset;}
         @JavascriptInterface public void reloadApp(){runOnUiThread(MainActivity.this::loadHome);}
         @JavascriptInterface public void tap(){runOnUiThread(()->{
             if(web==null)return;

@@ -10,6 +10,7 @@ s=Path('index.html').read_text()
 s=s.replace('width=device-width,initial-scale=1','width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content')
 s=s.replace('</style>',Path('mobile.css').read_text()+'</style>')
 s=s.replace("'use strict'", """'use strict'
+if(window.WorkItPhone?.topInset)document.documentElement.style.setProperty('--statusInset',window.WorkItPhone.topInset()+'px')
 if(!window.structuredClone)window.structuredClone=x=>JSON.parse(JSON.stringify(x))
 if(!Array.prototype.at)Object.defineProperty(Array.prototype,'at',{value:function(i){return this[i<0?this.length+i:i]}})
 """,1)
@@ -36,7 +37,7 @@ web=secure(web)
 p=Path('pages');p.mkdir(exist_ok=True)
 (p/'index.html').write_text(web)
 (p/'.nojekyll').write_text('\n')
-manifest={'name':'WORK IT','short_name':'WORK IT','description':'Task planner, focus timer and Fury AI routine builder','display':'standalone','display_override':['fullscreen','standalone'],'start_url':'./','scope':'./','id':'./','theme_color':'#09090a','background_color':'#09090a','icons':[{'src':f'icon-{n}.png','sizes':f'{n}x{n}','type':'image/png','purpose':'any maskable'} for n in [192,512]]}
+manifest={'name':'WORK IT','short_name':'WORK IT','description':'Task planner, focus timer and Fury AI routine builder','display':'standalone','display_override':['standalone'],'start_url':'./','scope':'./','id':'./','theme_color':'#09090a','background_color':'#09090a','icons':[{'src':f'icon-{n}.png','sizes':f'{n}x{n}','type':'image/png','purpose':'any maskable'} for n in [192,512]]}
 (p/'manifest.webmanifest').write_text(json.dumps(manifest,indent=2))
 (p/'sw.js').write_text("""const VERSION='workit-mobile-"""+hashlib.sha256(web.encode()).hexdigest()[:12]+"""'
 const files=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png']

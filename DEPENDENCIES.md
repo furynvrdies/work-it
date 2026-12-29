@@ -1,4 +1,4 @@
-# Work It 2.8 dependency and privacy review
+# Work It 2.9 dependency and privacy review
 
 Reviewed 29 December 2026. This is a source and dependency review. It does not certify an app store verdict or legal compliance.
 
@@ -24,3 +24,14 @@ Run npm ci and npm audit on a trusted build machine and review dependency change
 ## Optional cloud access
 
 The web and Android editions use the same HTTPS service on ChatGPT Sites with D1. Each normalized ID supplies a distinct password derivation salt. Web Crypto derives separate access and AES-GCM encryption keys from a PBKDF2-SHA256 result. The service checks a digest of the bearer proof and uses conditional revision updates. Device storage contains a usable session key and readable tasks until sign-out. Use a strong unique password and a trusted device. Local profile recovery does not unlock cloud data. IP and planner request counters use SQL. Google OAuth and Redis are not configured.
+
+## Optional account statistics
+
+No analytics SDK or extra Android permission was added. Only opted-in
+cloud accounts send foreground duration samples. The server caps each
+sample at 60 seconds and limits credit to elapsed time between updates.
+Each sample requires the current account consent revision. IP sharing
+uses the network address presented by the hosting provider when available.
+Only the latest address is kept. Disabling IP sharing clears it. Opting
+out of activity clears all statistics. Account deletion removes the row.
+The admin directory requires the server-bound owner proof.

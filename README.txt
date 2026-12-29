@@ -1,4 +1,4 @@
-WORK IT 2.8
+WORK IT 2.9
 Offline task planner for desktop and mobile browsers
 
 QUICK START
@@ -190,3 +190,14 @@ name and join date with the administrator. Legacy accounts have a random-
 looking reference only. Admin access requires one-time owner activation
 and is checked by the server for each page of results. The private activation
 code and signing material must never be added to this repository.
+
+VERSION 2.9
+Use Profile > Activity sharing to share foreground time, last use,
+platform and version with the administrator. Sharing starts off. IP
+sharing requires a second explicit choice. Opting out online erases
+activity and the latest address across the account. Timings estimate
+foreground use and may omit offline time or short sessions.
+The administrator can search display names, sort by usage or join
+date, filter recent activity and expand individual accounts.
+WORK IT leaves system navigation visible. Web and iOS use the same
+standalone web app. Android follows work-it-version.json.
